@@ -1,36 +1,263 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مخطّط | محرّر ميكانيكيات الريد</title>
 <style>
-:root{--ink:#191f23;--muted:#606a70;--line:#dedfd8;--paper:#f5f5ef;--panel:#fbfbf7;--purple:#6144a8;--accent:#ece4ff;--dark:#151a25}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'Segoe UI',Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button,select,input[type=color]{cursor:pointer}button,input,select,textarea{border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}button{padding:7px 11px;font-weight:600;white-space:nowrap}button:hover{border-color:#8f7ab8;background:#f1ebfd}button.active,button[aria-pressed=true]{color:#50328f;background:var(--accent);border-color:#b9a3e8}.primary{background:#26213c;color:white;border-color:#26213c}.primary:hover{background:#443465;color:white}.subtle{background:transparent}.danger{color:#a52d47}.icon{min-width:33px;padding:6px}.row{display:flex;align-items:center;gap:7px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.muted,small{color:var(--muted)}[hidden]{display:none!important}:focus-visible{outline:2px solid #8b66cf;outline-offset:2px}
+:root{--ink:#191f23;--muted:#606a70;--line:#dedfd8;--paper:#f5f5ef;--panel:#fbfbf7;--purple:#6144a8;--accent:#ece4ff;--dark:#151a25}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'Segoe UI',Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button,select,input[type=color]{cursor:pointer}#language{padding:7px 9px;font-weight:600}button,input,select,textarea{border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}button{padding:7px 11px;font-weight:600;white-space:nowrap}button:hover{border-color:#8f7ab8;background:#f1ebfd}button.active,button[aria-pressed=true]{color:#50328f;background:var(--accent);border-color:#b9a3e8}.primary{background:#26213c;color:white;border-color:#26213c}.primary:hover{background:#443465;color:white}.subtle{background:transparent}.danger{color:#a52d47}.icon{min-width:33px;padding:6px}.row{display:flex;align-items:center;gap:7px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.muted,small{color:var(--muted)}[hidden]{display:none!important}:focus-visible{outline:2px solid #8b66cf;outline-offset:2px}
 header{min-height:68px;padding:11px 22px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{gap:10px}.brand b{display:block;font-size:21px;line-height:1.08}.brand small{font-size:11px}.mark{width:39px;height:39px;display:grid;place-items:center;color:#f0eaff;background:#2c2544;border-radius:11px;font-size:23px}.divider{border-inline-start:1px solid var(--line);height:29px;margin:0 7px}#projectName{background:transparent;font-weight:600;padding:7px;width:clamp(130px,18vw,250px)}
-.layout{display:grid;grid-template-columns:232px minmax(340px,1fr) 250px;height:calc(100dvh - 68px);min-height:580px;align-items:stretch}.side{background:var(--panel);min-width:0;overflow-y:auto}.tools{border-inline-end:1px solid var(--line);padding:16px 13px}.inspector{border-inline-start:1px solid var(--line);padding:16px 13px}.section{margin:0 0 16px}.section+.section{padding-top:14px;border-top:1px solid var(--line)}h2,h3{font-size:14px;margin:0 0 10px}h3{font-size:12px;color:#465057}.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.toolgrid button{text-align:right;padding:5px 7px;font-size:12px;display:flex;align-items:center;gap:5px}.glyph{display:inline-grid;place-items:center;width:19px;font-size:16px;color:var(--purple);flex:none}.layers{display:grid;gap:3px;max-height:305px;overflow:auto}.layer{display:flex;align-items:center;gap:6px;text-align:right;font-size:12px;overflow:hidden;padding:5px 7px}.layer span:last-child{overflow:hidden;text-overflow:ellipsis}.dot{height:8px;width:8px;border-radius:50%;flex:none}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 7px}.fields label{font-size:11px;display:grid;gap:4px;color:#485258;min-width:0}.fields input,.fields select,.fields textarea{width:100%;min-width:0;padding:6px 7px;color:var(--ink)}.fields input[type=color]{padding:3px;min-height:31px}.fields textarea{resize:vertical;min-height:46px}.full{grid-column:1/-1}.note{font-size:11px;line-height:1.6;margin:8px 0}.inspector h2{display:inline;margin:0}.inspector .section:first-child .row{margin-bottom:9px}.inspector button{font-size:11px}.inspector .selection-actions{margin-top:10px}.inspector .section:last-child{margin-bottom:0}
+.layout{display:grid;grid-template-columns:232px minmax(340px,1fr) 250px;height:calc(100dvh - 68px);min-height:580px;align-items:stretch}.side{background:var(--panel);min-width:0;overflow-y:auto}.tools{border-inline-end:1px solid var(--line);padding:16px 13px}.inspector{border-inline-start:1px solid var(--line);padding:16px 13px}.section{margin:0 0 16px}.section+.section{padding-top:14px;border-top:1px solid var(--line)}h2,h3{font-size:14px;margin:0 0 10px}h3{font-size:12px;color:#465057}.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.toolgrid button{text-align:start;padding:5px 7px;font-size:12px;display:flex;align-items:center;gap:5px}.glyph{display:inline-grid;place-items:center;width:19px;font-size:16px;color:var(--purple);flex:none}.layers{display:grid;gap:3px;max-height:305px;overflow:auto}.layer{display:flex;align-items:center;gap:6px;text-align:start;font-size:12px;overflow:hidden;padding:5px 7px}.layer span:last-child{overflow:hidden;text-overflow:ellipsis}.dot{height:8px;width:8px;border-radius:50%;flex:none}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 7px}.fields label{font-size:11px;display:grid;gap:4px;color:#485258;min-width:0}.fields input,.fields select,.fields textarea{width:100%;min-width:0;padding:6px 7px;color:var(--ink)}.fields input[type=color]{padding:3px;min-height:31px}.fields textarea{resize:vertical;min-height:46px}.full{grid-column:1/-1}.note{font-size:11px;line-height:1.6;margin:8px 0}.inspector h2{display:inline;margin:0}.inspector .section:first-child .row{margin-bottom:9px}.inspector button{font-size:11px}.inspector .selection-actions{margin-top:10px}.inspector .section:last-child{margin-bottom:0}
 .workspace{min-width:0;display:flex;flex-direction:column}.stagebar{padding:10px 13px;min-height:47px;border-bottom:1px solid var(--line)}.stagebar strong{font-size:13px}.stagebar button,.stagebar select{font-size:11px;padding:5px 8px}.stage{background:#eaeae4;min-height:230px;display:grid;place-items:center;padding:15px;flex:1;position:relative}.stage canvas{width:min(100%, calc((100dvh - 340px) * 1.4545));min-width:min(100%,440px);height:auto;display:block;border-radius:11px;box-shadow:0 10px 28px #1b20342b;touch-action:none;outline-offset:4px}.stage canvas.placing{cursor:crosshair}.stage canvas.dragging{cursor:grabbing}.timeline{background:var(--panel);border-top:1px solid var(--line);padding:9px 12px 12px;min-width:0}.timeline button,.timeline select{font-size:11px;padding:5px 8px}.timeline input[type=number]{width:53px;padding:4px;direction:ltr}.timeline .controls{margin-bottom:8px}.time{font:12px Consolas,monospace;color:#51417c;min-width:84px;text-align:center}.tracks{direction:ltr;position:relative;max-height:152px;overflow:auto;border:1px solid var(--line);border-radius:7px;background:#fff;--label:110px}.trackrow{display:grid;grid-template-columns:var(--label) minmax(0,1fr);height:23px;border-bottom:1px solid #eeefe9}.trackrow.selected{background:#f3edff}.tracklabel{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;text-align:left;overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:500}.trackline{position:relative;cursor:crosshair;background:repeating-linear-gradient(90deg,#dcdde6 0 1px,transparent 1px 10%)}.ruler{position:sticky;top:0;z-index:3;background:#f2f1ee;font-size:10px}.tick{position:absolute;top:4px;transform:translateX(-50%);pointer-events:none;background:#f2f1ee;color:#676474}.clip{position:absolute;top:9px;height:5px;border-radius:10px;opacity:.35;pointer-events:none}.trackline .key{cursor:grab;touch-action:none;position:absolute;top:5px;width:13px;height:13px;min-width:0;padding:0;border-radius:3px;transform:translateX(-50%) rotate(45deg);background:#fff;border:2px solid #8364c1;z-index:2}.key.active,.key.dragging{background:#8364c1;z-index:4}.key.dragging{cursor:grabbing}.key:focus-visible{z-index:4}.trackline{touch-action:pan-y}.position{position:absolute;top:0;bottom:0;width:1px;background:#6f43cb;z-index:1;pointer-events:none}.ruler .position{width:2px}.empty{padding:10px}.modal{width:min(410px,92vw);border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:19px;box-shadow:0 15px 80px #26213c44}.modal::backdrop{background:#16152288}.modal footer{margin-top:15px}.toast{position:fixed;bottom:16px;left:16px;z-index:5;background:#29223d;color:white;padding:10px 14px;border-radius:8px;max-width:90vw;font-size:13px}.toast.error{background:#8d283d}progress{width:100%;accent-color:var(--purple)}#exportStatus{min-height:25px}
 @media(max-width:1100px){.layout{grid-template-columns:188px minmax(300px,1fr) 215px}header{padding-inline:12px}.tools,.inspector{padding-inline:9px}}
 @media(max-width:850px){header{flex-wrap:wrap}.layout{grid-template-columns:1fr 1fr;height:auto;min-height:0}.workspace{grid-column:1/-1;grid-row:1}.tools,.inspector{grid-row:2;border-top:1px solid var(--line)}.stage canvas{width:min(100%,580px)}.stage{min-height:210px}.brand small,.divider{display:none}#projectName{width:140px}}
 </style></head><body>
 <header>
-<div class="row brand"><span class="mark" aria-hidden="true">▧</span><div><b>مخطّط</b><small>محرّر ميكانيكيات الريد</small></div><span class="divider"></span><input id="projectName" aria-label="اسم المشروع" maxlength="60"></div>
-<div class="row wrap"><button id="newProject" class="subtle">مشروع جديد</button><button id="sample" class="subtle">قالب لودرا</button><button id="open" class="subtle">فتح</button><button id="save">حفظ المشروع</button><button id="showExport" class="primary">تصدير ↓</button><input type="file" id="projectFile" accept=".json,application/json" hidden></div>
+<div class="row brand"><span class="mark" aria-hidden="true">▧</span><div><b><span data-copy="مخطّط">مخطّط</span></b><small><span data-copy="محرّر ميكانيكيات الريد">محرّر ميكانيكيات الريد</span></small></div><span class="divider"></span><input id="projectName" dir="auto" aria-label="اسم المشروع" data-copy-aria-label="اسم المشروع" maxlength="60"></div>
+<div class="row wrap"><select id="language" aria-label="اللغة / Language" dir="ltr"><option value="ar">العربية</option><option value="en">English</option></select><button id="newProject" class="subtle"><span data-copy="مشروع جديد">مشروع جديد</span></button><button id="sample" class="subtle"><span data-copy="قالب لودرا">قالب لودرا</span></button><button id="open" class="subtle"><span data-copy="فتح">فتح</span></button><button id="save"><span data-copy="حفظ المشروع">حفظ المشروع</span></button><button id="showExport" class="primary"><span data-copy="تصدير ↓">تصدير ↓</span></button><input type="file" id="projectFile" accept=".json,application/json" hidden></div>
 </header>
 <main class="layout">
 <aside class="side tools">
-<section class="section"><div class="row spread"><h2>عناصر الساحة</h2><button id="selectTool" class="icon active" title="أداة التحديد (V)" aria-label="تحديد">↖</button></div><div id="toolGrid" class="toolgrid"></div><p id="toolHelp" class="note muted">اسحب العنصر لتحريكه، أو اسحب إحدى زواياه لتغيير حجمه.</p></section>
-<section class="section"><div class="row spread"><h2>الطبقات <small id="layerCount"></small></h2><div class="row"><button id="raise" class="icon" title="تقديم الطبقة">↑</button><button id="lower" class="icon" title="إرجاع الطبقة">↓</button></div></div><div id="layers" class="layers"></div></section>
+<section class="section"><div class="row spread"><h2><span data-copy="عناصر الساحة">عناصر الساحة</span></h2><button id="selectTool" class="icon active" title="أداة التحديد (V)" data-copy-title="أداة التحديد (V)" aria-label="تحديد" data-copy-aria-label="تحديد">↖</button></div><div id="toolGrid" class="toolgrid"></div><p id="toolHelp" class="note muted"><span data-copy="اسحب العنصر لتحريكه، أو اسحب إحدى زواياه لتغيير حجمه.">اسحب العنصر لتحريكه، أو اسحب إحدى زواياه لتغيير حجمه.</span></p></section>
+<section class="section"><div class="row spread"><h2><span data-copy="الطبقات">الطبقات</span> <small id="layerCount"></small></h2><div class="row"><button id="raise" class="icon" title="تقديم الطبقة" data-copy-title="تقديم الطبقة">↑</button><button id="lower" class="icon" title="إرجاع الطبقة" data-copy-title="إرجاع الطبقة">↓</button></div></div><div id="layers" class="layers"></div></section>
 </aside>
 <section class="workspace">
-<div class="stagebar row spread wrap"><div class="row"><strong>معاينة الساحة</strong><small id="modeLabel"></small></div><div class="row"><button id="undo" title="تراجع (Ctrl+Z)">↶</button><button id="redo" title="إعادة (Ctrl+Shift+Z)">↷</button><button id="snap" aria-pressed="false">محاذاة للشبكة</button><button id="preview">عرض فقط</button></div></div>
-<div class="stage"><canvas id="stage" width="960" height="660" tabindex="0" aria-label="ساحة الريد التفاعلية"></canvas></div>
-<div class="timeline"><div class="row spread wrap controls"><div class="row wrap"><strong>الخط الزمني</strong><button id="timelineRemoveKey" title="حدّد نقطة حركة لحذفها" disabled>حذف النقطة</button><button id="play" aria-label="تشغيل أو إيقاف">▶ تشغيل</button><button id="reset" title="العودة للبداية">↺</button><span class="time" dir="ltr"><input id="currentTime" type="number" min="0" step=".01" aria-label="وقت المعاينة بالثواني"> <span id="clock"></span></span><select id="speed" aria-label="سرعة المعاينة"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="loop" aria-pressed="true">تكرار</button></div><div class="row"><label for="duration">المدة</label><input type="number" id="duration" min="1" max="120" step=".1" aria-label="مدة المشروع بالثواني"><small>ث</small></div></div><div id="tracks" class="tracks" tabindex="0" aria-label="مسارات الحركة"></div></div>
+<div class="stagebar row spread wrap"><div class="row"><strong><span data-copy="معاينة الساحة">معاينة الساحة</span></strong><small id="modeLabel"></small></div><div class="row"><button id="undo" title="تراجع (Ctrl+Z)" data-copy-title="تراجع (Ctrl+Z)">↶</button><button id="redo" title="إعادة (Ctrl+Shift+Z)" data-copy-title="إعادة (Ctrl+Shift+Z)">↷</button><button id="snap" aria-pressed="false"><span data-copy="محاذاة للشبكة">محاذاة للشبكة</span></button><button id="preview"><span data-copy="عرض فقط">عرض فقط</span></button></div></div>
+<div class="stage"><canvas id="stage" width="960" height="660" tabindex="0" aria-label="ساحة الريد التفاعلية" data-copy-aria-label="ساحة الريد التفاعلية"></canvas></div>
+<div class="timeline"><div class="row spread wrap controls"><div class="row wrap"><strong><span data-copy="الخط الزمني">الخط الزمني</span></strong><button id="timelineRemoveKey" title="حدّد نقطة حركة لحذفها" data-copy-title="حدّد نقطة حركة لحذفها" disabled><span data-copy="حذف النقطة">حذف النقطة</span></button><button id="play" aria-label="تشغيل أو إيقاف" data-copy-aria-label="تشغيل أو إيقاف"><span data-copy="▶ تشغيل">▶ تشغيل</span></button><button id="reset" title="العودة للبداية" data-copy-title="العودة للبداية">↺</button><span class="time" dir="ltr"><input id="currentTime" type="number" min="0" step=".01" aria-label="وقت المعاينة بالثواني" data-copy-aria-label="وقت المعاينة بالثواني"> <span id="clock"></span></span><select id="speed" aria-label="سرعة المعاينة" data-copy-aria-label="سرعة المعاينة"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="loop" aria-pressed="true"><span data-copy="تكرار">تكرار</span></button></div><div class="row"><label for="duration"><span data-copy="المدة">المدة</span></label><input type="number" id="duration" min="1" max="120" step=".1" aria-label="مدة المشروع بالثواني" data-copy-aria-label="مدة المشروع بالثواني"><small><span data-copy="ث">ث</span></small></div></div><div id="tracks" class="tracks" tabindex="0" aria-label="مسارات الحركة" data-copy-aria-label="مسارات الحركة"></div></div>
 </section>
 <aside class="side inspector">
-<section class="section"><div class="row spread"><h2>خصائص العنصر</h2><small id="selectedType"></small></div><p id="noSelection" class="muted note">حدّد عنصرًا من الساحة أو قائمة الطبقات.</p><div id="elementProps" hidden><div class="fields" id="propFields"></div><div class="row wrap selection-actions"><button id="addKey" title="تثبيت وضع العنصر في الوقت الحالي">◆ نقطة حركة</button><button id="removeKey" title="حذف نقطة الحركة الحالية">حذف النقطة</button><button id="duplicate">نسخ</button><button id="delete" class="danger">حذف العنصر</button></div><p class="note muted">غيّر الوقت ثم اسحب العنصر أو إحدى زواياه لإنشاء نقطة حركة. اضغط Shift أثناء التكبير للحفاظ على النسبة.</p></div></section>
-<section class="section"><h2>إعدادات الساحة</h2><div class="fields" id="arenaFields"></div><div class="row wrap selection-actions"><button id="background">رفع صورة ساحة</button><button id="clearBG" hidden>مسح الصورة</button><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden></div></section>
+<section class="section"><div class="row spread"><h2><span data-copy="خصائص العنصر">خصائص العنصر</span></h2><small id="selectedType"></small></div><p id="noSelection" class="muted note"><span data-copy="حدّد عنصرًا من الساحة أو قائمة الطبقات.">حدّد عنصرًا من الساحة أو قائمة الطبقات.</span></p><div id="elementProps" hidden><div class="fields" id="propFields"></div><div class="row wrap selection-actions"><button id="addKey" title="تثبيت وضع العنصر في الوقت الحالي" data-copy-title="تثبيت وضع العنصر في الوقت الحالي"><span data-copy="◆ نقطة حركة">◆ نقطة حركة</span></button><button id="removeKey" title="حذف نقطة الحركة الحالية" data-copy-title="حذف نقطة الحركة الحالية"><span data-copy="حذف النقطة">حذف النقطة</span></button><button id="duplicate" title="نسخ مستقل باللون والنص والحركة (Ctrl+D)" data-copy-title="نسخ مستقل باللون والنص والحركة (Ctrl+D)"><span data-copy="نسخ العنصر">نسخ العنصر</span></button><button id="delete" class="danger"><span data-copy="حذف العنصر">حذف العنصر</span></button></div><p class="note muted"><span data-copy="غيّر الوقت ثم اسحب العنصر أو إحدى زواياه لإنشاء نقطة حركة. اضغط Shift أثناء التكبير للحفاظ على النسبة.">غيّر الوقت ثم اسحب العنصر أو إحدى زواياه لإنشاء نقطة حركة. اضغط Shift أثناء التكبير للحفاظ على النسبة.</span></p></div></section>
+<section class="section"><h2><span data-copy="إعدادات الساحة">إعدادات الساحة</span></h2><div class="fields" id="arenaFields"></div><div class="row wrap selection-actions"><button id="background"><span data-copy="رفع صورة ساحة">رفع صورة ساحة</span></button><button id="clearBG" hidden><span data-copy="مسح الصورة">مسح الصورة</span></button><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden></div></section>
 </aside></main>
-<dialog id="exportDialog" class="modal"><h2>تصدير الأنميشن</h2><div class="fields"><label>الصيغة<select id="exportFormat"><option value="gif">GIF</option><option value="video">فيديو (MP4 أو WebM)</option><option value="png">صورة PNG للإطار الحالي</option></select></label><label>الدقة<select id="exportWidth"><option value="480">480 × 330</option><option value="640" selected>640 × 440</option><option value="960">960 × 660</option><option value="1440">1440 × 990</option></select></label><label>الإطارات / ثانية<select id="exportFPS"><option>8</option><option selected>12</option><option>20</option><option>30</option></select></label></div><p class="note muted" id="exportHint"></p><progress id="exportProgress" max="1" value="0" hidden></progress><div id="exportStatus" role="status" class="note"></div><footer class="row"><button id="runExport" class="primary">تصدير</button><button id="closeExport">إغلاق</button></footer></dialog>
+<dialog id="exportDialog" class="modal"><h2><span data-copy="تصدير الأنميشن">تصدير الأنميشن</span></h2><div class="fields"><label><span data-copy="الصيغة">الصيغة</span><select id="exportFormat"><option value="gif">GIF</option><option value="video" data-copy="فيديو (MP4 أو WebM)">فيديو (MP4 أو WebM)</option><option value="png" data-copy="صورة PNG للإطار الحالي">صورة PNG للإطار الحالي</option></select></label><label><span data-copy="الدقة">الدقة</span><select id="exportWidth"><option value="480">480 × 330</option><option value="640" selected>640 × 440</option><option value="960">960 × 660</option><option value="1440">1440 × 990</option></select></label><label><span data-copy="الإطارات / ثانية">الإطارات / ثانية</span><select id="exportFPS"><option>8</option><option selected>12</option><option>20</option><option>30</option></select></label></div><p class="note muted" id="exportHint"></p><progress id="exportProgress" max="1" value="0" hidden></progress><div id="exportStatus" role="status" class="note"></div><footer class="row"><button id="runExport" class="primary"><span data-copy="تصدير">تصدير</span></button><button id="closeExport"><span data-copy="إغلاق">إغلاق</span></button></footer></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
+const english={
+ "مخطّط": "Mukhattat",
+ "مخطّط ⟐ محرّر ميكانيكيات الريد": "Mukhattat ⟐ Raid Mechanics Planner",
+ "محرّر ميكانيكيات الريد": "Raid Mechanics Planner",
+ "اسم المشروع": "Project name",
+ "مشروع جديد": "New project",
+ "قالب لودرا": "Ludra template",
+ "فتح": "Open",
+ "حفظ المشروع": "Save project",
+ "تصدير ↓": "Export ↓",
+ "عناصر الساحة": "Arena tools",
+ "أداة التحديد (V)": "Select tool (V)",
+ "تحديد": "Select",
+ "اسحب العنصر لتحريكه، أو اسحب إحدى زواياه لتغيير حجمه.": "Drag an element to move it or drag a corner to resize it.",
+ "الطبقات": "Layers",
+ "تقديم الطبقة": "Bring layer forward",
+ "إرجاع الطبقة": "Send layer backward",
+ "معاينة الساحة": "Arena preview",
+ "تراجع (Ctrl+Z)": "Undo (Ctrl+Z)",
+ "إعادة (Ctrl+Shift+Z)": "Redo (Ctrl+Shift+Z)",
+ "محاذاة للشبكة": "Snap to grid",
+ "عرض فقط": "Preview only",
+ "ساحة الريد التفاعلية": "Interactive raid arena",
+ "الخط الزمني": "Timeline",
+ "حدّد نقطة حركة لحذفها": "Select a keyframe to delete it",
+ "حذف النقطة": "Delete keyframe",
+ "تشغيل أو إيقاف": "Play or pause",
+ "▶ تشغيل": "▶ Play",
+ "العودة للبداية": "Back to start",
+ "وقت المعاينة بالثواني": "Preview time in seconds",
+ "سرعة المعاينة": "Playback speed",
+ "تكرار": "Loop",
+ "المدة": "Duration",
+ "مدة المشروع بالثواني": "Project duration in seconds",
+ "ث": "s",
+ "مسارات الحركة": "Animation tracks",
+ "خصائص العنصر": "Element properties",
+ "حدّد عنصرًا من الساحة أو قائمة الطبقات.": "Select an element on the arena or in the layer list.",
+ "تثبيت وضع العنصر في الوقت الحالي": "Save the element's current pose",
+ "◆ نقطة حركة": "◆ Keyframe",
+ "حذف نقطة الحركة الحالية": "Delete the current keyframe",
+ "نسخ العنصر": "Duplicate element",
+ "نسخ مستقل باللون والنص والحركة (Ctrl+D)": "Make an independent copy with its color, text, and animation (Ctrl+D)",
+ "حذف العنصر": "Delete element",
+ "غيّر الوقت ثم اسحب العنصر أو إحدى زواياه لإنشاء نقطة حركة. اضغط Shift أثناء التكبير للحفاظ على النسبة.": "Change the time, then drag the element or a corner to create a keyframe. Hold Shift to keep the aspect ratio.",
+ "إعدادات الساحة": "Arena settings",
+ "رفع صورة ساحة": "Upload arena image",
+ "مسح الصورة": "Remove image",
+ "تصدير الأنميشن": "Export animation",
+ "الصيغة": "Format",
+ "فيديو (MP4 أو WebM)": "Video (MP4 or WebM)",
+ "صورة PNG للإطار الحالي": "PNG of the current frame",
+ "الدقة": "Resolution",
+ "الإطارات / ثانية": "Frames per second",
+ "تصدير": "Export",
+ "إغلاق": "Close",
+ "لاعب": "Player",
+ "بوس": "Boss",
+ "مربع شبكة": "Grid tile",
+ "مستطيل": "Rectangle",
+ "دائرة AoE": "AoE circle",
+ "حلقة Donut": "Donut",
+ "مخروط": "Cone",
+ "ليزر": "Laser",
+ "مسار / سهم": "Path / arrow",
+ "أورب": "Orb",
+ "منطقة آمنة": "Safe zone",
+ "نص": "Text",
+ "بدون": "None",
+ "عدّ تنازلي وضربة": "Countdown and impact",
+ "نبض متكرر": "Pulse",
+ "تمدّد": "Expand",
+ "دوران مستمر": "Continuous rotation",
+ "قفزة متكررة": "Repeat jump",
+ "ظهور تدريجي": "Fade in",
+ "مستطيلة": "Rectangle",
+ "دائرية": "Circle",
+ "ثمانية الأضلاع": "Octagon",
+ "اسم الطبقة": "Layer name",
+ "النص العربي / الإنجليزي": "Arabic / English text",
+ "النص على الساحة": "Arena label",
+ "الدور": "Role",
+ "اللون": "Color",
+ "الخط": "Font",
+ "حجم الخط": "Font size",
+ "سماكة الخط": "Font weight",
+ "عادي": "Regular",
+ "عريض": "Bold",
+ "ثقيل": "Heavy",
+ "اتجاه النص": "Text direction",
+ "تلقائي": "Auto",
+ "يمين ← يسار": "Right to left",
+ "يسار → يمين": "Left to right",
+ "المحاذاة": "Alignment",
+ "وسط": "Center",
+ "يسار": "Left",
+ "يمين": "Right",
+ "التأثير": "Effect",
+ "ظل": "Shadow",
+ "حد خارجي": "Outline",
+ "توهج": "Glow",
+ "لون التأثير": "Effect color",
+ "شدة التأثير": "Effect strength",
+ "أنميشن جاهز": "Animation preset",
+ "مدة الحركة / الدورة (ث)": "Animation / cycle (s)",
+ "الموضع X": "Position X",
+ "الموضع Y": "Position Y",
+ "عرض النص": "Text width",
+ "العرض": "Width",
+ "الارتفاع": "Height",
+ "الدوران °": "Rotation °",
+ "الشفافية %": "Opacity %",
+ "تعبئة اللون %": "Fill %",
+ "حد متقطّع": "Dashed outline",
+ "الفراغ الداخلي %": "Inner opening %",
+ "زاوية المخروط °": "Cone angle °",
+ "وقت الظهور (ث)": "Start time (s)",
+ "وقت الاختفاء (ث)": "End time (s)",
+ "الحركة بين النقاط": "Keyframe easing",
+ "ناعمة": "Smooth",
+ "ثابتة السرعة": "Linear",
+ "انتقال فوري": "Hold",
+ "شكل الساحة": "Arena shape",
+ "إظهار الشبكة": "Show grid",
+ "إحداثيات الشبكة": "Grid coordinates",
+ "الأعمدة": "Columns",
+ "الصفوف": "Rows",
+ "خلفية المشهد": "Scene background",
+ "لون الساحة": "Arena color",
+ "لون الشبكة": "Grid color",
+ "عتامة صورة الساحة %": "Image opacity %",
+ "أضف عنصرًا إلى الساحة.": "Add an element to the arena.",
+ "يحتاج العنصر إلى نقطة واحدة على الأقل": "An element needs at least one keyframe",
+ "حذف نقطة الحركة المحددة (Delete)": "Delete the selected keyframe (Delete)",
+ "نقطة حركة عند {time} ثانية": "Keyframe at {time} seconds",
+ "{time} s · اسحب لتغيير الوقت": "{time} s · drag to retime",
+ "الوقت": "Time",
+ "وصل المشروع إلى الحد الأقصى البالغ 400 عنصر.": "This project has reached the 400-element limit.",
+ "❚❚ إيقاف": "❚❚ Pause",
+ "صيغة مشروع غير مدعومة.": "Unsupported project format.",
+ "في المشروع عنصر غير صالح.": "The project contains an invalid element.",
+ "في المشروع نقطة حركة غير صالحة.": "The project contains an invalid keyframe.",
+ "حجم المشروع أكبر من 12 MB.": "The project is larger than 12 MB.",
+ "تم فتح المشروع.": "Project opened.",
+ "ملف JSON غير صالح.": "Invalid JSON file.",
+ "تم تنزيل ملف المشروع.": "Project file downloaded.",
+ "اختر صورة مدعومة بحجم أقصاه 6 MB.": "Choose a supported image up to 6 MB.",
+ "تعذّرت قراءة الصورة.": "Could not read the image.",
+ "تم إلغاء التصدير.": "Export canceled.",
+ "قلّل الدقة أو الإطارات أو مدة المشروع لتصدير GIF بهذا الحجم.": "Reduce the resolution, frame rate, or duration to export this GIF.",
+ "تجهيز الإطارات {current} / {total}": "Preparing frames {current} / {total}",
+ "تصدير الفيديو يحتاج متصفحًا يدعم تسجيل Canvas مثل Chrome أو Edge.": "Video export needs a browser with canvas capture, such as Chrome or Edge.",
+ "المتصفح لا يوفّر صيغة فيديو للتسجيل.": "This browser has no supported video recording format.",
+ "تعذّر تسجيل الفيديو.": "Could not record the video.",
+ "تسجيل الفيديو {time} / {total} ث": "Recording video {time} / {total} s",
+ "ملف الفيديو فارغ. أعد المحاولة وأبقِ النافذة مفتوحة.": "The video file is empty. Retry with the browser tab open.",
+ "صيغة MP4 عند توفرها في المتصفح، وإلا WebM. يستغرق التسجيل مدة المشهد.": "Uses MP4 when the browser supports it, or WebM. Recording takes the length of the scene.",
+ "يستخدم GIF إعداد التكرار من الخط الزمني. المقاس الأصغر أسهل للمشاركة.": "GIF uses the timeline's loop setting. Smaller exports are easier to share.",
+ "تصدير وقت المعاينة الحالي كصورة.": "Export the current preview frame as an image.",
+ "إلغاء": "Cancel",
+ "تجهيز المشهد…": "Preparing the scene…",
+ "تعذّر تصدير الصورة.": "Could not export the image.",
+ "تم تنزيل {format}.": "{format} downloaded.",
+ "تعذّر التصدير.": "Export failed.",
+ "اسحب العنصر لتحريكه أو زواياه لتغيير حجمه. اسحب ↻ للتدوير، واضغط ⧉ للنسخ أو × للحذف.": "Drag an element to move it or its corners to resize it. Drag ↻ to rotate, click ⧉ to duplicate, or click × to delete.",
+ "أضف {type} بكل ضغطة. اضغط Esc أو V للعودة للتحديد.": "Click to add another {type}. Press Esc or V to return to selection.",
+ "• عرض فقط": "• Preview only",
+ "• إضافة {type}": "• Placing {type}",
+ "اسحب للتدوير": "Drag to rotate",
+ "نسخة": "copy",
+ "عنوان المشهد": "Scene title",
+ "هجوم أمامي": "Frontal attack",
+ "AoE يمين": "Right AoE",
+ "AoE يسار": "Left AoE",
+ "ليزر من الزاوية": "Corner laser",
+ "أورب أزرق": "Blue orb",
+ "البوس": "Boss",
+ "مسار ": "Path ",
+ "تجنّب الهجوم الأمامي": "Dodge the frontal attack",
+ "اتبع الأسهم واخرج من مناطق الـ AoE.": "Follow the arrows and leave the AoE zones.",
+ "تجمّع داخل الـ Safe Zone": "Gather in the safe zone",
+ "تحرّك نحو مركز الحلقة.": "Move toward the middle of the ring.",
+ "انتبه لليزر والتقط الأورب": "Avoid the laser and collect the orb",
+ "تحرّك من المركز مع بداية الهجوم.": "Leave the center as the attack begins.",
+ "عنوان الميكانيك": "Mechanic title",
+ "خط ": "Lane ",
+ "مربع خطر": "Danger tile",
+ "نَفَس من الزاوية ": "Corner breath ",
+ "إلى السيف — ": "To the safe zone — ",
+ "توزيع الفريق": "Team formation",
+ "Melee في الخطوط الخارجية • Ranged في الخطوط الداخلية": "Melee on the outer lanes • Ranged on the inner lanes",
+ "تثبيت الـ AoE": "Bait the AoE",
+ "تحرّكوا مع عقارب الساعة بعد تثبيت مناطق الهجوم.": "Move clockwise after baiting the attacks.",
+ "البحث عن المربع الآمن": "Find the safe tile",
+ "تحرّكوا على الخطوط المحددة.": "Follow the marked lanes.",
+ "الأوربات ونَفَس لودرا": "Orbs and Ludra's breath",
+ "BLOCK للأورب الأحمر • JUMP للأزرق • راقبوا الزوايا.": "BLOCK red orbs • JUMP blue orbs • Watch the corners.",
+ "متابعة البحث": "Resume the search",
+ "ارجعوا للمسار بعد التعامل مع الأوربات.": "Return to your lane after taking the orbs.",
+ "تجمّعوا في الـ Safe Zone": "Gather in the safe zone",
+ "خذوا أقصر مسار إلى D6، حتى لو عبرتم مربعًا أحمر.": "Take the shortest route to D6, even across red tiles.",
+ "اكتمل الـ Bingo": "Bingo complete",
+ "اللاعبون العشرة في المربع الآمن.": "All ten players are on the safe tile."
+};
+let language='ar';
+try{if(localStorage.getItem('raid-planner-language')==='en')language='en';}catch{}
+function tr(label,values={}){
+ const phrase=language==='en'?(Object.hasOwn(english,label)?english[label]:label):label;
+ return phrase.replace(/\{(\w+)\}/g,(match,key)=>values[key]??match);
+}
+function localize(){
+ document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
+ document.title=tr('مخطّط ⟐ محرّر ميكانيكيات الريد');$('language').value=language;
+ for(const el of document.querySelectorAll('[data-copy]'))el.textContent=tr(el.dataset.copy);
+ for(const attr of ['title','aria-label']){
+   for(const el of document.querySelectorAll('[data-copy-'+attr+']'))el.setAttribute(attr,tr(el.getAttribute('data-copy-'+attr)));
+ }
+ for(const b of $('toolGrid').children)b.lastChild.textContent=tr(types[b.dataset.type][0]);
+ $('play').textContent=tr(playing?'❚❚ إيقاف':'▶ تشغيل');
+}
+$('language').onchange=e=>{
+ language=e.target.value;
+ try{localStorage.setItem('raid-planner-language',language);}catch{}
+ $('toast').hidden=true;
+ localize();refresh();
+};
+
 const W=960,H=660, storageKey='raid-mechanic-planner-v1';
 const types={
  player:['لاعب','●','#ab9afa',42,42],boss:['بوس','✦','#ffbf77',83,83],
@@ -51,10 +278,10 @@ const round=n=>Math.round(n*100)/100;
 const copy=structuredClone;
 const id=()=>globalThis.crypto?.randomUUID?.()??Math.random().toString(36).slice(2);
 const at=(x,y,t=0,other={})=>({t,x,y,...other});
-function blank(){return {version:1,title:'مشروع جديد',duration:12,arena:{shape:'rect',grid:true,coords:true,cols:6,rows:6,background:colors.bg,fill:colors.board,line:colors.grid,image:'',imageOpacity:75},items:[]};}
+function blank(){return {version:1,title:tr('مشروع جديد'),duration:12,arena:{shape:'rect',grid:true,coords:true,cols:6,rows:6,background:colors.bg,fill:colors.board,line:colors.grid,image:'',imageOpacity:75},items:[]};}
 function item(type,x,y,start=0,end=12,opts={}){
  const [name,,color,w,h]=types[type];
- return {id:id(),type,name,color,w,h,angle:0,opacity:100,fill:24,start,end,role:'none',text:'',
+ return {id:id(),type,name:tr(name),color,w,h,angle:0,opacity:100,fill:24,start,end,role:'none',text:'',
    font:'Tahoma',fontSize:23,weight:'700',dir:'auto',align:'center',effect:'shadow',effectColor:'#181024',
    glow:12,dash:false,inner:60,arc:70,ease:'smooth',motion:'none',motionSeconds:2,keys:[at(x,y,start)],...opts};
 }
@@ -62,15 +289,15 @@ const gridPoint=(x,y)=>[aBox.x+(x+.5)*aBox.w/6,aBox.y+(y+.5)*aBox.h/6];
 function demo(){
  const q=blank();q.title='تدريب البوس / Boss Drill';q.duration=10;q.arena.shape='octagon';
  const add=(type,x,y,start,end,opts)=>q.items.push(item(type,x,y,start,end,opts));
- add('text',480,46,0,10,{name:'عنوان المشهد',text:'B O S S   D R I L L',fontSize:28,color:'#f3d5ac'});
- add('cone',480,328,0,3.2,{name:'هجوم أمامي',color:'#ff7e84',w:465,h:410,angle:-90,fill:35,arc:90});
- add('circle',681,385,0,3.2,{name:'AoE يمين',color:'#f4b87a',w:132,h:132,dash:true,fill:19});
- add('circle',279,385,0,3.2,{name:'AoE يسار',color:'#f4b87a',w:132,h:132,dash:true,fill:19});
+ add('text',480,46,0,10,{name:tr('عنوان المشهد'),text:'B O S S   D R I L L',fontSize:28,color:'#f3d5ac'});
+ add('cone',480,328,0,3.2,{name:tr('هجوم أمامي'),color:'#ff7e84',w:465,h:410,angle:-90,fill:35,arc:90});
+ add('circle',681,385,0,3.2,{name:tr('AoE يمين'),color:'#f4b87a',w:132,h:132,dash:true,fill:19});
+ add('circle',279,385,0,3.2,{name:tr('AoE يسار'),color:'#f4b87a',w:132,h:132,dash:true,fill:19});
  add('ring',480,329,3.2,7.4,{name:'Donut',color:'#ff7e84',w:438,h:395,inner:48,fill:28});
  add('safe',480,330,3.2,7.4,{name:'Safe Zone',color:'#68e5c5',w:112,h:103,fill:26});
- add('beam',716,198,7.4,9.5,{name:'ليزر من الزاوية',color:'#ff7e84',w:304,h:39,angle:142,fill:42});
- add('orb',685,233,6.3,10,{name:'أورب أزرق',text:'ORB',color:'#65d9fe'});
- add('boss',480,328,0,10,{name:'البوس',text:'BOSS',w:69,h:69,color:'#e8b779'});
+ add('beam',716,198,7.4,9.5,{name:tr('ليزر من الزاوية'),color:'#ff7e84',w:304,h:39,angle:142,fill:42});
+ add('orb',685,233,6.3,10,{name:tr('أورب أزرق'),text:'ORB',color:'#65d9fe'});
+ add('boss',480,328,0,10,{name:tr('البوس'),text:'BOSS',w:69,h:69,color:'#e8b779'});
  const roster=[
    ['T','tank','#aeb1ff',[480,180],[560,383],[513,380],[492,445]],
    ['H','heal','#89dfc0',[585,481],[606,473],[522,312],[593,402]],
@@ -80,7 +307,7 @@ function demo(){
  for(const [text,role,color,from,avoid,safe,next] of roster){
    const arrow=(p,r,start,end)=>{
      const dx=r[0]-p[0],dy=r[1]-p[1];
-     add('arrow',(p[0]+r[0])/2,(p[1]+r[1])/2,start,end,{name:'مسار '+text,color,opacity:72,w:Math.hypot(dx,dy)-28,h:15,angle:Math.atan2(dy,dx)*180/Math.PI,dash:true});
+     add('arrow',(p[0]+r[0])/2,(p[1]+r[1])/2,start,end,{name:tr('مسار ')+text,color,opacity:72,w:Math.hypot(dx,dy)-28,h:15,angle:Math.atan2(dy,dx)*180/Math.PI,dash:true});
    };
    arrow(from,avoid,0,3.2);arrow(avoid,safe,3.2,5.7);
    add('player',...from,0,10,{name:roles[role],text,role,color,w:39,h:39,keys:[at(...from,0),at(...from,1.05),at(...avoid,3.05),at(...avoid,3.35),at(...safe,5.65),at(...safe,7.45),at(...next,9.25)]});
@@ -89,9 +316,9 @@ function demo(){
    add('text',480,607,start,end,{name:title,text:title,fontSize:25,color,w:900});
    add('text',480,636,start,end,{name:sub,text:sub,fontSize:15,weight:'400',color:'#bbc7d8',w:900});
  };
- caption('تجنّب الهجوم الأمامي','اتبع الأسهم واخرج من مناطق الـ AoE.',0,3.2,'#f3d5ac');
- caption('تجمّع داخل الـ Safe Zone','تحرّك نحو مركز الحلقة.',3.2,7.4,'#93e7d5');
- caption('انتبه لليزر والتقط الأورب','تحرّك من المركز مع بداية الهجوم.',7.4,10,'#f3d5ac');
+ caption(tr('تجنّب الهجوم الأمامي'),tr('اتبع الأسهم واخرج من مناطق الـ AoE.'),0,3.2,'#f3d5ac');
+ caption(tr('تجمّع داخل الـ Safe Zone'),tr('تحرّك نحو مركز الحلقة.'),3.2,7.4,'#93e7d5');
+ caption(tr('انتبه لليزر والتقط الأورب'),tr('تحرّك من المركز مع بداية الهجوم.'),7.4,10,'#f3d5ac');
  return q;
 }
 function sample(){
@@ -105,23 +332,23 @@ function sample(){
    add('text',[480,601],start,end,{name:str,text:str,fontSize:26,color:accent,w:880});
    add('text',[480,632],start,end,{name:sub,text:sub,fontSize:16,weight:'400',color:'#bbc7d8',w:880});
  };
- add('text',[480,44],0,16,{name:'عنوان الميكانيك',text:'L U D R A   /   H A R D   B I N G O',fontSize:25,color:'#f3d5ac',w:850});
+ add('text',[480,44],0,16,{name:tr('عنوان الميكانيك'),text:'L U D R A   /   H A R D   B I N G O',fontSize:25,color:'#f3d5ac',w:850});
  lanes.forEach((lane,i)=>{
    const col=c[Math.floor(i/2)], m=i<8&&i%2===0, label=m?'M'+(i/2+1):'R'+(Math.floor(i/2)+1+(i>=8?i-8:0));
    const p=lane.map(cell=>gridPoint(...cell));
    for(let j=0;j<2;j++){
      if(p[j][0]===p[j+1][0]&&p[j][1]===p[j+1][1])continue;
      const dx=p[j+1][0]-p[j][0],dy=p[j+1][1]-p[j][1];
-     add('arrow',[p[j][0]+dx/2,p[j][1]+dy/2],0,3.1,{name:'خط '+label,color:col,opacity:65,dash:true,w:Math.hypot(dx,dy)-30,h:14,angle:Math.atan2(dy,dx)*180/Math.PI});
+     add('arrow',[p[j][0]+dx/2,p[j][1]+dy/2],0,3.1,{name:tr('خط ')+label,color:col,opacity:65,dash:true,w:Math.hypot(dx,dy)-30,h:14,angle:Math.atan2(dy,dx)*180/Math.PI});
    }
    lane.slice(0,2).forEach((cell,j)=>{
      if(cell.join(',')===safe)return;
-     add('tile',p[j],3.0+j*2.25,16,{name:'مربع خطر',color:'#f4748a',fill:31,w:116,h:75,text:'×'});
+     add('tile',p[j],3.0+j*2.25,16,{name:tr('مربع خطر'),color:'#f4748a',fill:31,w:116,h:75,text:'×'});
    });
    add('circle',p[0],1.4,3,{name:'AoE '+label,color:'#ffc174',w:62,h:62,fill:12});
  });
  [[-0.18,-.20,32],[5.18,-.20,148],[5.18,5.19,212],[-.18,5.19,328]].forEach(([x,y,angle],i)=>{
-   add('beam',gridPoint(x,y),6.1+i*.13,7.45,{name:'نَفَس من الزاوية '+(i+1),angle,w:190,h:33,color:'#ff7c72',fill:56});
+   add('beam',gridPoint(x,y),6.1+i*.13,7.45,{name:tr('نَفَس من الزاوية ')+(i+1),angle,w:190,h:33,color:'#ff7c72',fill:56});
  });
  [[1,-.52],[5.75,1],[4,5.55],[-.65,4]].forEach((p,i)=>add('orb',gridPoint(...p),5.1,7.2,{name:i%2?'Jump':'Block',text:i%2?'JUMP':'BLOCK',color:i%2?'#6cdcfe':'#ff8497'}));
  add('safe',[sx,sy],9,16,{name:'Safe Zone D6',text:'SAFE',w:116,h:75,fill:41});
@@ -130,20 +357,20 @@ function sample(){
    const [a,b,d]=l.map(cell=>gridPoint(...cell)),phi=i*2*Math.PI/lanes.length, dest=[sx+39*Math.cos(phi),sy+24*Math.sin(phi)];
    if(l[2].join(',')!==safe){
      const dx=dest[0]-d[0],dy=dest[1]-d[1];
-     add('arrow',[d[0]+dx/2,d[1]+dy/2],9,12.7,{name:'إلى السيف — '+label,color:col,dash:true,opacity:66,angle:Math.atan2(dy,dx)*180/Math.PI,w:Math.hypot(dx,dy)-12,h:14});
+     add('arrow',[d[0]+dx/2,d[1]+dy/2],9,12.7,{name:tr('إلى السيف — ')+label,color:col,dash:true,opacity:66,angle:Math.atan2(dy,dx)*180/Math.PI,w:Math.hypot(dx,dy)-12,h:14});
    }
    const orb=[[1,-.52],[5.75,1],[4,5.55],[-.65,4]][i/2];
    const mid=m?[at(...b,5),at(...gridPoint(...orb),6.8),at(...d,8.7)]:[at(...d,6.6)];
    add('player',a,0,16,{name:label,text:label,color:col,role:m?'melee':'ranged',w:35,h:35,
      keys:[at(...a,0),at(...a,3),at(...b,4.25),...mid,at(...d,9.1),at(...dest,12.2,{w:23,h:23}),at(...dest,16,{w:23,h:23})]});
  });
- banner('توزيع الفريق','Melee في الخطوط الخارجية • Ranged في الخطوط الداخلية',0,1.4);
- banner('تثبيت الـ AoE','تحرّكوا مع عقارب الساعة بعد تثبيت مناطق الهجوم.',1.4,3);
- banner('البحث عن المربع الآمن','تحرّكوا على الخطوط المحددة.',3,5.1);
- banner('الأوربات ونَفَس لودرا','BLOCK للأورب الأحمر • JUMP للأزرق • راقبوا الزوايا.',5.1,7.45,'#ffcf9e');
- banner('متابعة البحث','ارجعوا للمسار بعد التعامل مع الأوربات.',7.45,9);
- banner('تجمّعوا في الـ Safe Zone','خذوا أقصر مسار إلى D6، حتى لو عبرتم مربعًا أحمر.',9,12.7,'#8ee8db');
- banner('اكتمل الـ Bingo','اللاعبون العشرة في المربع الآمن.',12.7,16,'#8ee8db');
+ banner(tr('توزيع الفريق'),tr('Melee في الخطوط الخارجية • Ranged في الخطوط الداخلية'),0,1.4);
+ banner(tr('تثبيت الـ AoE'),tr('تحرّكوا مع عقارب الساعة بعد تثبيت مناطق الهجوم.'),1.4,3);
+ banner(tr('البحث عن المربع الآمن'),tr('تحرّكوا على الخطوط المحددة.'),3,5.1);
+ banner(tr('الأوربات ونَفَس لودرا'),tr('BLOCK للأورب الأحمر • JUMP للأزرق • راقبوا الزوايا.'),5.1,7.45,'#ffcf9e');
+ banner(tr('متابعة البحث'),tr('ارجعوا للمسار بعد التعامل مع الأوربات.'),7.45,9);
+ banner(tr('تجمّعوا في الـ Safe Zone'),tr('خذوا أقصر مسار إلى D6، حتى لو عبرتم مربعًا أحمر.'),9,12.7,'#8ee8db');
+ banner(tr('اكتمل الـ Bingo'),tr('اللاعبون العشرة في المربع الآمن.'),12.7,16,'#8ee8db');
  return q;
 }
 let project=demo(),time=0,selected=null,tool=null,playing=false,loop=true,snap=false,preview=false,drag=null,exportJob=null;
@@ -156,7 +383,7 @@ function dirty(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStor
 function checkpoint(){past.push(copy(project));if(past.length>64)past.shift();future=[];}
 function edit(change){checkpoint();change();dirty();refresh();}
 function restore(from,to){if(!from.length)return;pause();to.push(copy(project));project=from.pop();time=clamp(time,0,project.duration);dirty();refresh();}
-function pause(){playing=false;$('play').textContent='▶ تشغيل';}
+function pause(){playing=false;$('play').textContent=tr('▶ تشغيل');}
 function seek(t,fields=true){pause();time=round(clamp(t,0,project.duration));syncClock();draw();if(fields)renderInspector();}
 function loaded(q){pause();project=q;time=0;selected=null;tool=null;preview=false;dirty();refresh();}
 function imageAsset(){if(imageURL===project.arena.image)return;imageURL=project.arena.image;backdrop=null;if(imageURL){const source=imageURL,img=new Image();img.onload=()=>{if(source===imageURL){backdrop=img;draw();}};img.src=source;}}
@@ -301,8 +528,8 @@ function quickHandles(o,s,unit){
  const anchor=rotate(0,-top-6*unit,s.angle);
  const above=s.y+anchor.y>=55*unit;
  const y=clamp(s.y+anchor.y+(above?-28:28)*unit,14*unit,H-14*unit);
- const x=clamp(s.x+anchor.x,20*unit,W-48*unit);
- return {anchor:{x:s.x+anchor.x,y:s.y+anchor.y},rotate:{x,y},delete:{x:x+29*unit,y}};
+ const x=clamp(s.x+anchor.x,20*unit,W-77*unit);
+ return {anchor:{x:s.x+anchor.x,y:s.y+anchor.y},rotate:{x,y},duplicate:{x:x+29*unit,y},delete:{x:x+58*unit,y}};
 }
 function paintSelection(g,o,s){
  const h=boxHeight(o,s),unit=screenUnit(),pad=6*unit;
@@ -318,7 +545,7 @@ function paintSelection(g,o,s){
  const handles=quickHandles(o,s,unit);
  g.save();g.strokeStyle='#eee1fc';g.lineWidth=unit;
  g.beginPath();g.moveTo(handles.anchor.x,handles.anchor.y);g.lineTo(handles.rotate.x,handles.rotate.y);g.stroke();
- for(const [action,symbol,color] of [['rotate','↻','#4e3284'],['delete','×','#962d4a']]){
+ for(const [action,symbol,color] of [['rotate','↻','#4e3284'],['duplicate','⧉','#365580'],['delete','×','#962d4a']]){
    const p=handles[action];g.beginPath();g.arc(p.x,p.y,11*unit,0,Math.PI*2);
    g.fillStyle=color;g.fill();g.stroke();
    fillText(g,symbol,p.x,p.y,{size:17*unit,color:'#ffffff',font:'Segoe UI'});
@@ -339,10 +566,10 @@ function render(g,t,editing=false){
  if(picked)paintSelection(g,picked,state(picked,t));
 }
 function draw(){render(ctx,time,!preview&&!playing);}
-const opt=(data,value)=>Object.entries(data).map(([k,label])=>{const e=new Option(label,k);e.selected=String(value)===k;return e;});
+const opt=(data,value)=>Object.entries(data).map(([k,label])=>{const e=new Option(tr(label),k);e.selected=String(value)===k;return e;});
 function field(root,label,value,kind,change,opts={}){
  const l=document.createElement('label'),e=document.createElement(opts.choices?'select':kind==='textarea'?'textarea':'input');
- l.textContent=label;if(opts.full)l.className='full';
+ l.textContent=tr(label);if(opts.full)l.className='full';
  if(opts.choices)e.replaceChildren(...opt(opts.choices,value));
  else if(kind==='textarea'){e.value=value;e.maxLength=1000;e.dir='auto';}
  else{e.type=kind;if(kind==='checkbox')e.checked=value;else e.value=value;for(const k of ['min','max','step','maxLength'])if(opts[k]!=null)e[k]=opts[k];}
@@ -359,7 +586,7 @@ function field(root,label,value,kind,change,opts={}){
  l.append(e);root.append(l);
 }
 function renderInspector(){
- const o=getSelected();$('noSelection').hidden=!!o;$('elementProps').hidden=!o;$('selectedType').textContent=o?types[o.type][0]:'';
+ const o=getSelected();$('noSelection').hidden=!!o;$('elementProps').hidden=!o;$('selectedType').textContent=o?tr(types[o.type][0]):'';
  if(!o)return;
  const root=$('propFields'),s=state(o,time);root.replaceChildren();
  const add=(label,k,kind,opts={})=>field(root,label,o[k],kind,v=>{
@@ -412,8 +639,9 @@ function arenaInspector(){
 }
 function toolPanel(){
  $('selectTool').classList.toggle('active',!tool);
- $('modeLabel').textContent=preview?'• عرض فقط':tool?'• إضافة '+types[tool][0]:'';
- $('toolHelp').textContent=tool?'أضف '+types[tool][0]+' بكل ضغطة. اضغط Esc أو V للعودة للتحديد.':'اسحب العنصر لتحريكه أو زواياه لتغيير حجمه. اسحب ↻ للتدوير واضغط × للحذف.';
+ const type=tool&&tr(types[tool][0]);
+ $('modeLabel').textContent=preview?tr('• عرض فقط'):tool?tr('• إضافة {type}',{type}):'';
+ $('toolHelp').textContent=tool?tr('أضف {type} بكل ضغطة. اضغط Esc أو V للعودة للتحديد.',{type}):tr('اسحب العنصر لتحريكه أو زواياه لتغيير حجمه. اسحب ↻ للتدوير، واضغط ⧉ للنسخ أو × للحذف.');
  $('preview').classList.toggle('active',preview);stage.classList.toggle('placing',!!tool&&!preview);if(!drag)stage.style.cursor='';
  for(const b of $('toolGrid').children)b.classList.toggle('active',b.dataset.type===tool);
 }
@@ -424,7 +652,7 @@ function choose(o,atTime){
 }
 function renderLayers(){
  const root=$('layers');root.replaceChildren();$('layerCount').textContent=project.items.length;
- if(!project.items.length){const empty=document.createElement('small');empty.textContent='أضف عنصرًا إلى الساحة.';root.append(empty);}
+ if(!project.items.length){const empty=document.createElement('small');empty.textContent=tr('أضف عنصرًا إلى الساحة.');root.append(empty);}
  for(const o of [...project.items].reverse()){
    const b=document.createElement('button'),d=document.createElement('span'),n=document.createElement('span');
    b.className='layer'+(o.id===selected?' active':'');b.dataset.id=o.id;d.className='dot';d.style.background=o.color;n.textContent=o.name;
@@ -438,7 +666,7 @@ function syncKeyActions(){
  const disabled=playing||!hasKey||o.keys.length<=1;
  $('removeKey').disabled=disabled;
  $('timelineRemoveKey').disabled=disabled;
- $('timelineRemoveKey').title=hasKey&&o.keys.length===1?'يحتاج العنصر إلى نقطة واحدة على الأقل':'حذف نقطة الحركة المحددة (Delete)';
+ $('timelineRemoveKey').title=tr(hasKey&&o.keys.length===1?'يحتاج العنصر إلى نقطة واحدة على الأقل':'حذف نقطة الحركة المحددة (Delete)');
  $('addKey').classList.toggle('active',hasKey);
 }
 function syncClock(){
@@ -466,8 +694,8 @@ function registerKey(b,line,o,key){
  let gesture=null;
  function label(){
    b.dataset.t=key.t;b.style.left=clamp(key.t/project.duration*100,1,99)+'%';
-   b.setAttribute('aria-label','نقطة حركة عند '+key.t+' ثانية');
-   b.title=key.t+' s · اسحب لتغيير الوقت';
+   b.setAttribute('aria-label',tr('نقطة حركة عند {time} ثانية',{time:key.t}));
+   b.title=tr('{time} s · اسحب لتغيير الوقت',{time:key.t});
  }
  function apply(t){
    key.t=t;o.keys.sort((a,b)=>a.t-b.t);label();
@@ -522,7 +750,7 @@ function renderTracks(){
    if(o)l.onclick=()=>choose(o);
    return t;
  }
- const ruler=row('الوقت',null);
+ const ruler=row(tr('الوقت'),null);
  for(let i=0;i<=10;i++){
    const tick=document.createElement('span');tick.className='tick';tick.style.left=(i===0?1.5:i===10?98:10*i)+'%';tick.textContent=round(i*project.duration/10);ruler.append(tick);
  }
@@ -543,7 +771,7 @@ function refresh(){
 }
 for(const [type,[name,glyph]] of Object.entries(types)){
  const b=document.createElement('button'),s=document.createElement('span');
- b.dataset.type=type;s.className='glyph';s.textContent=glyph;s.setAttribute('aria-hidden','true');b.append(s,name);
+ b.dataset.type=type;s.className='glyph';s.textContent=glyph;s.setAttribute('aria-hidden','true');b.append(s,tr(name));
  b.onclick=()=>{pause();tool=tool===type?null:type;preview=false;toolPanel();draw();};$('toolGrid').append(b);
 }
 function choosePosition(x,y,force=false){
@@ -567,7 +795,7 @@ function handleAt(o,s,p){
 }
 function quickActionAt(o,s,p){
  const unit=screenUnit(),handles=quickHandles(o,s,unit);
- return ['rotate','delete'].find(action=>Math.hypot(p.x-handles[action].x,p.y-handles[action].y)<=12*unit);
+ return ['rotate','duplicate','delete'].find(action=>Math.hypot(p.x-handles[action].x,p.y-handles[action].y)<=12*unit);
 }
 function resizeCursor(c,s){
  const dirs=['ew-resize','nwse-resize','ns-resize','nesw-resize'];
@@ -601,7 +829,7 @@ stage.onpointerdown=e=>{
  const p=pointer(e);pause();time=round(time);stage.focus();
  const current=getSelected(),s=current&&state(current,time);
  const action=current&&quickActionAt(current,s,p),corner=!action&&current&&handleAt(current,s,p);
- if(action==='delete'){
+ if(action==='delete'||action==='duplicate'){
    drag={o:current,action,id:e.pointerId};
    stage.setPointerCapture(e.pointerId);
    return;
@@ -614,10 +842,10 @@ stage.onpointerdown=e=>{
    return;
  }
  if(tool){
-   if(project.items.length>=400){notify('وصل المشروع إلى الحد الأقصى البالغ 400 عنصر.',true);return;}
+   if(project.items.length>=400){notify(tr('وصل المشروع إلى الحد الأقصى البالغ 400 عنصر.'),true);return;}
    const type=tool,t=Math.min(time,project.duration-.1),pos=choosePosition(p.x,p.y,type==='tile');
    const o=item(type,pos.x,pos.y,t,project.duration);
-   if(type==='text'){o.text='نص جديد / New text';o.color='#f3d5ac';}
+   if(type==='text'){o.text=language==='en'?'New text':'نص جديد';o.color='#f3d5ac';}
    if(type==='tile'){o.w=round(aBox.w/project.arena.cols-5);o.h=round(aBox.h/project.arena.rows-5);}
    if(type==='circle'||type==='ring')o.motion='warn';
    edit(()=>{project.items.push(o);selected=o.id;});
@@ -637,10 +865,11 @@ stage.onpointermove=e=>{
  if(!drag){
    if(preview||playing||exportJob){stage.style.cursor='';return;}
    const o=getSelected(),s=o&&state(o,time),action=o&&quickActionAt(o,s,p),corner=o&&handleAt(o,s,p);
-   stage.style.cursor=action==='delete'?'pointer':action==='rotate'?'grab':corner?resizeCursor(corner,s):!tool&&itemAt(p,o)?'move':'';
+   stage.title=action?tr({delete:'حذف العنصر',duplicate:'نسخ العنصر',rotate:'اسحب للتدوير'}[action]):'';
+   stage.style.cursor=action==='rotate'?'grab':action?'pointer':corner?resizeCursor(corner,s):!tool&&itemAt(p,o)?'move':'';
    return;
  }
- if(e.pointerId!==drag.id||drag.action==='delete')return;
+ if(e.pointerId!==drag.id||drag.action==='delete'||drag.action==='duplicate')return;
  const {origin,corner,o,action}=drag,dx=p.x-drag.pointer.x,dy=p.y-drag.pointer.y;
  if(!drag.changed){
    if(Math.hypot(dx,dy)<3*screenUnit())return;
@@ -660,16 +889,16 @@ stage.onpointermove=e=>{
  setKey(o,time,changes);draw();
 };
 stage.onpointerup=e=>{
- if(drag?.action!=='delete'||drag.id!==e.pointerId)return;
- const o=drag.o;
- if(quickActionAt(o,state(o,time),pointer(e))==='delete')$('delete').click();
+ if(!drag||drag.id!==e.pointerId)return;
+ const {o,action}=drag;
+ if((action==='delete'||action==='duplicate')&&quickActionAt(o,state(o,time),pointer(e))===action)$(action).click();
 };
 stage.onlostpointercapture=e=>{
  if(!drag||e.pointerId!==drag.id)return;
  const changed=drag.changed;drag=null;stage.style.cursor='';
  if(changed){dirty();refresh();}
 };
-stage.onpointerleave=()=>{if(!drag)stage.style.cursor='';};
+stage.onpointerleave=()=>{stage.title='';if(!drag)stage.style.cursor='';};
 $('selectTool').onclick=()=>{tool=null;toolPanel();};
 $('preview').onclick=()=>{preview=!preview;toolPanel();draw();};
 $('snap').onclick=()=>{snap=!snap;$('snap').setAttribute('aria-pressed',snap);};
@@ -677,7 +906,7 @@ $('loop').onclick=()=>{loop=!loop;$('loop').setAttribute('aria-pressed',loop);};
 $('undo').onclick=()=>restore(past,future);$('redo').onclick=()=>restore(future,past);
 $('reset').onclick=()=>seek(0);
 $('currentTime').onchange=e=>{seek(Number(e.target.value)||0);e.target.value=time.toFixed(2);};
-function togglePlay(){if(exportJob)return;if(playing){pause();renderInspector();draw();return;}if(time>=project.duration)time=0;playing=true;$('play').textContent='❚❚ إيقاف';lastClock=performance.now();}
+function togglePlay(){if(exportJob)return;if(playing){pause();renderInspector();draw();return;}if(time>=project.duration)time=0;playing=true;$('play').textContent=tr('❚❚ إيقاف');lastClock=performance.now();}
 $('play').onclick=togglePlay;
 function animation(now){
  if(playing){
@@ -703,7 +932,21 @@ function removeKey(){
 $('removeKey').onclick=removeKey;
 $('timelineRemoveKey').onclick=removeKey;
 $('delete').onclick=()=>{const o=getSelected();if(o)edit(()=>{project.items.splice(project.items.indexOf(o),1);selected=null;});};
-$('duplicate').onclick=()=>{const o=getSelected();if(o)edit(()=>{const d=copy(o);d.id=id();d.name=(d.name+' (نسخة)').slice(0,65);d.keys.forEach(k=>{k.x=clamp(k.x+14,0,W);k.y=clamp(k.y+14,0,H);});project.items.push(d);selected=d.id;});};
+function duplicateSelected(){
+ const o=getSelected();
+ if(!o)return;
+ if(project.items.length>=400){notify(tr('وصل المشروع إلى الحد الأقصى البالغ 400 عنصر.'),true);return;}
+ const d=copy(o);d.id=id();
+ const suffix=' ('+tr('نسخة')+')';d.name=d.name.slice(0,65-suffix.length)+suffix;
+ const offset=(axis,limit)=>{
+   const values=d.keys.map(key=>key[axis]);
+   return limit-Math.max(...values)>=14?14:-Math.min(14,Math.min(...values));
+ };
+ const dx=offset('x',W),dy=offset('y',H);
+ for(const key of d.keys){key.x=round(key.x+dx);key.y=round(key.y+dy);}
+ pause();edit(()=>{project.items.push(d);selected=d.id;});
+}
+$('duplicate').onclick=duplicateSelected;
 $('duration').onchange=e=>{
  const d=round(clamp(Number(e.target.value)||project.duration,1,120));if(d===project.duration){e.target.value=d;return;}
  pause();edit(()=>{
@@ -718,7 +961,7 @@ $('duration').onchange=e=>{
    project.duration=d;time=Math.min(time,d);
  });
 };
-$('projectName').onchange=e=>{const name=e.target.value.trim()||'مشروع جديد';if(name!==project.title)edit(()=>project.title=name);};
+$('projectName').onchange=e=>{const name=e.target.value.trim()||tr('مشروع جديد');if(name!==project.title)edit(()=>project.title=name);};
 function swap(next){checkpoint();loaded(next);}
 $('newProject').onclick=()=>swap(blank());$('sample').onclick=()=>swap(sample());
 document.addEventListener('keydown',e=>{
@@ -737,11 +980,14 @@ document.addEventListener('keydown',e=>{
    }else $('delete').click();
  }
  else if(e.key==='Escape'){tool=null;choose(null);}
+ else if((e.ctrlKey||e.metaKey)&&e.code==='KeyD'&&getSelected()){
+   e.preventDefault();if(!e.repeat)duplicateSelected();
+ }
  else if(e.code==='KeyV'&&!e.ctrlKey) $('selectTool').click();
  else if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();restore(e.shiftKey?future:past,e.shiftKey?past:future);}
 });
 function parseProject(raw){
- if(!raw||raw.version!==1||!Array.isArray(raw.items)||raw.items.length>400||!raw.arena||!Number.isFinite(raw.duration))throw Error('صيغة مشروع غير مدعومة.');
+ if(!raw||raw.version!==1||!Array.isArray(raw.items)||raw.items.length>400||!raw.arena||!Number.isFinite(raw.duration))throw Error(tr('صيغة مشروع غير مدعومة.'));
  const q=blank(),number=(v,f,min,max)=>typeof v==='number'&&Number.isFinite(v)?clamp(v,min,max):f;
  const col=(v,f)=>typeof v==='string'&&/^#[\da-f]{6}$/i.test(v)?v:f;
  const string=(v,f,n)=>typeof v==='string'?v.slice(0,n):f;
@@ -754,7 +1000,7 @@ function parseProject(raw){
  a.imageOpacity=number(r.imageOpacity,75,0,100);
  if(typeof r.image==='string'&&r.image.length<8500000&&/^data:image\/(?:png|jpeg|webp|gif|bmp);base64,[a-z\d+/]+=*$/i.test(r.image))a.image=r.image;
  for(const v of raw.items){
-   if(!v||!Object.hasOwn(types,v.type)||!Array.isArray(v.keys)||!v.keys.length||v.keys.length>500)throw Error('في المشروع عنصر غير صالح.');
+   if(!v||!Object.hasOwn(types,v.type)||!Array.isArray(v.keys)||!v.keys.length||v.keys.length>500)throw Error(tr('في المشروع عنصر غير صالح.'));
    const o=item(v.type,W/2,H/2,0,q.duration);
    o.name=string(v.name,o.name,65);o.text=string(v.text,'',1000);
    for(const k of ['color','effectColor'])o[k]=col(v[k],o[k]);
@@ -765,7 +1011,7 @@ function parseProject(raw){
    o.dash=v.dash===true;o.start=number(v.start,0,0,q.duration-.01);o.end=number(v.end,q.duration,o.start+.01,q.duration);
    const keys=new Map();
    for(const k of v.keys){
-     if(!k||!Number.isFinite(k.t)||!Number.isFinite(k.x)||!Number.isFinite(k.y))throw Error('في المشروع نقطة حركة غير صالحة.');
+     if(!k||!Number.isFinite(k.t)||!Number.isFinite(k.x)||!Number.isFinite(k.y))throw Error(tr('في المشروع نقطة حركة غير صالحة.'));
      const key=at(number(k.x,W/2,0,W),number(k.y,H/2,0,H),round(clamp(k.t,0,q.duration)));
      for(const [prop,min,max] of [['w',6,1600],['h',6,1200],['angle',-1080,1080],['opacity',0,100],['fontSize',8,110]])if(Number.isFinite(k[prop]))key[prop]=number(k[prop],o[prop],min,max);
      keys.set(key.t,key);
@@ -781,18 +1027,18 @@ function download(blob,ext){
 $('open').onclick=()=>$('projectFile').click();
 $('projectFile').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
- try{if(file.size>12000000)throw Error('حجم المشروع أكبر من 12 MB.');swap(parseProject(JSON.parse(await file.text())));notify('تم فتح المشروع.');}
- catch(err){notify(err instanceof SyntaxError?'ملف JSON غير صالح.':err.message,true);}
+ try{if(file.size>12000000)throw Error(tr('حجم المشروع أكبر من 12 MB.'));swap(parseProject(JSON.parse(await file.text())));notify(tr('تم فتح المشروع.'));}
+ catch(err){notify(err instanceof SyntaxError?tr('ملف JSON غير صالح.'):err.message,true);}
 };
-$('save').onclick=()=>{download(new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),'json');notify('تم تنزيل ملف المشروع.');};
+$('save').onclick=()=>{download(new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),'json');notify(tr('تم تنزيل ملف المشروع.'));};
 $('background').onclick=()=>$('imageFile').click();
 $('clearBG').onclick=()=>edit(()=>project.arena.image='');
 $('imageFile').onchange=e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
- if(!/^image\/(png|jpeg|webp|gif|bmp)$/i.test(file.type)||file.size>6000000){notify('اختر صورة مدعومة بحجم أقصاه 6 MB.',true);return;}
+ if(!/^image\/(png|jpeg|webp|gif|bmp)$/i.test(file.type)||file.size>6000000){notify(tr('اختر صورة مدعومة بحجم أقصاه 6 MB.'),true);return;}
  const r=new FileReader();r.onload=()=>{
-   const img=new Image();img.onload=()=>edit(()=>project.arena.image=r.result);img.onerror=()=>notify('تعذّرت قراءة الصورة.',true);img.src=r.result;
- };r.onerror=()=>notify('تعذّرت قراءة الصورة.',true);r.readAsDataURL(file);
+   const img=new Image();img.onload=()=>edit(()=>project.arena.image=r.result);img.onerror=()=>notify(tr('تعذّرت قراءة الصورة.'),true);img.src=r.result;
+ };r.onerror=()=>notify(tr('تعذّرت قراءة الصورة.'),true);r.readAsDataURL(file);
 };
 function gifPalette(){
  const table=[];
@@ -855,7 +1101,7 @@ function gifEncoder(width,height,table,repeat){
 }
 const waitFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,Math.max(0,ms)));
-function cancelled(job){if(job.cancelled)throw new DOMException('تم إلغاء التصدير.','AbortError');}
+function cancelled(job){if(job.cancelled)throw new DOMException(tr('تم إلغاء التصدير.'),'AbortError');}
 function progress(p,label){$('exportProgress').value=p;$('exportStatus').textContent=label;}
 function exportCanvas(width){
  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=Math.round(width*H/W/2)*2;
@@ -863,18 +1109,18 @@ function exportCanvas(width){
 }
 async function makeGIF(canvas,g,fps,job){
  const n=Math.ceil(project.duration*fps);
- if(n*canvas.width*canvas.height>265000000)throw Error('قلّل الدقة أو الإطارات أو مدة المشروع لتصدير GIF بهذا الحجم.');
+ if(n*canvas.width*canvas.height>265000000)throw Error(tr('قلّل الدقة أو الإطارات أو مدة المشروع لتصدير GIF بهذا الحجم.'));
  const gif=gifEncoder(canvas.width,canvas.height,gifPalette(),loop);
  for(let i=0;i<n;i++){
    cancelled(job);render(g,i/fps);
    const delay=Math.max(1,Math.round(Math.min(project.duration,(i+1)/fps)*100)-Math.round(i/fps*100));
    gif.frame(g.getImageData(0,0,canvas.width,canvas.height).data,delay);
-   if(i%3===0){progress((i+1)/n,'تجهيز الإطارات '+(i+1)+' / '+n);await waitFrame();}
+   if(i%3===0){progress((i+1)/n,tr('تجهيز الإطارات {current} / {total}',{current:i+1,total:n}));await waitFrame();}
  }
  cancelled(job);return {blob:gif.finish(),ext:'gif'};
 }
 async function makeVideo(canvas,g,fps,job){
- if(!canvas.captureStream||typeof MediaRecorder==='undefined')throw Error('تصدير الفيديو يحتاج متصفحًا يدعم تسجيل Canvas مثل Chrome أو Edge.');
+ if(!canvas.captureStream||typeof MediaRecorder==='undefined')throw Error(tr('تصدير الفيديو يحتاج متصفحًا يدعم تسجيل Canvas مثل Chrome أو Edge.'));
  const formats=['video/mp4;codecs=avc1.420034','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
  render(g,0);
  const stream=canvas.captureStream(fps),parts=[];
@@ -883,11 +1129,11 @@ async function makeVideo(canvas,g,fps,job){
    for(const mimeType of formats.filter(v=>MediaRecorder.isTypeSupported(v))){
      try{recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:4500000});break;}catch{}
    }
-   if(!recorder)throw Error('المتصفح لا يوفّر صيغة فيديو للتسجيل.');
+   if(!recorder)throw Error(tr('المتصفح لا يوفّر صيغة فيديو للتسجيل.'));
    let recordError;
    done=new Promise(resolve=>{
      recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data);};
-     recorder.onerror=e=>{recordError=e.error??Error('تعذّر تسجيل الفيديو.');resolve();};
+     recorder.onerror=e=>{recordError=e.error??Error(tr('تعذّر تسجيل الفيديو.'));resolve();};
      recorder.onstop=resolve;
    });
    recorder.start();
@@ -895,12 +1141,12 @@ async function makeVideo(canvas,g,fps,job){
    for(let i=0;i<n;i++){
      cancelled(job);if(recordError)throw recordError;
      const t=i/fps;await sleep(started+t*1000-performance.now());
-     cancelled(job);render(g,t);progress((i+1)/n,'تسجيل الفيديو '+t.toFixed(1)+' / '+project.duration+' ث');
+     cancelled(job);render(g,t);progress((i+1)/n,tr('تسجيل الفيديو {time} / {total} ث',{time:t.toFixed(1),total:project.duration}));
    }
    await sleep(started+project.duration*1000-performance.now());
    if(recorder.state!=='inactive')recorder.stop();await done;
    cancelled(job);if(recordError)throw recordError;
-   if(!parts.length)throw Error('ملف الفيديو فارغ. أعد المحاولة وأبقِ النافذة مفتوحة.');
+   if(!parts.length)throw Error(tr('ملف الفيديو فارغ. أعد المحاولة وأبقِ النافذة مفتوحة.'));
    const type=recorder.mimeType||parts[0].type||'video/webm';return {blob:new Blob(parts,{type}),ext:type.includes('mp4')?'mp4':'webm'};
  }finally{
    if(recorder&&recorder.state!=='inactive')recorder.stop();
@@ -910,7 +1156,7 @@ async function makeVideo(canvas,g,fps,job){
 const dialog=$('exportDialog');
 function exportHint(){
  const value=$('exportFormat').value;$('exportFPS').disabled=value==='png';
- $('exportHint').textContent=value==='video'?'صيغة MP4 عند توفرها في المتصفح، وإلا WebM. يستغرق التسجيل مدة المشهد.':value==='gif'?'يستخدم GIF إعداد التكرار من الخط الزمني. المقاس الأصغر أسهل للمشاركة.':'تصدير وقت المعاينة الحالي كصورة.';
+ $('exportHint').textContent=value==='video'?tr('صيغة MP4 عند توفرها في المتصفح، وإلا WebM. يستغرق التسجيل مدة المشهد.'):value==='gif'?tr('يستخدم GIF إعداد التكرار من الخط الزمني. المقاس الأصغر أسهل للمشاركة.'):tr('تصدير وقت المعاينة الحالي كصورة.');
 }
 $('exportFormat').onchange=exportHint;
 $('showExport').onclick=()=>{pause();renderInspector();draw();exportHint();$('exportStatus').textContent='';dialog.showModal();};
@@ -919,20 +1165,20 @@ dialog.oncancel=e=>{if(exportJob){e.preventDefault();exportJob.cancelled=true;}}
 $('runExport').onclick=async()=>{
  if(exportJob)return;
  const job={cancelled:false},kind=$('exportFormat').value,fps=Number($('exportFPS').value);
- exportJob=job;$('closeExport').textContent='إلغاء';$('exportProgress').hidden=false;
+ exportJob=job;$('closeExport').textContent=tr('إلغاء');$('exportProgress').hidden=false;
  const controls=['runExport','exportFormat','exportWidth','exportFPS'];controls.forEach(key=>$(key).disabled=true);
- progress(0,'تجهيز المشهد…');
+ progress(0,tr('تجهيز المشهد…'));
  try{
    const {canvas,g}=exportCanvas(Number($('exportWidth').value));let result;
    if(kind==='gif')result=await makeGIF(canvas,g,fps,job);
    else if(kind==='video')result=await makeVideo(canvas,g,fps,job);
-   else{render(g,time);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('تعذّر تصدير الصورة.');result={blob,ext:'png'};}
-   cancelled(job);download(result.blob,result.ext);progress(1,'تم تنزيل '+result.ext.toUpperCase()+'.');
- }catch(e){progress(0,e.message||'تعذّر التصدير.');}
- finally{exportJob=null;controls.forEach(key=>$(key).disabled=false);$('closeExport').textContent='إغلاق';exportHint();}
+   else{render(g,time);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error(tr('تعذّر تصدير الصورة.'));result={blob,ext:'png'};}
+   cancelled(job);download(result.blob,result.ext);progress(1,tr('تم تنزيل {format}.',{format:result.ext.toUpperCase()}));
+ }catch(e){progress(0,e.message||tr('تعذّر التصدير.'));}
+ finally{exportJob=null;controls.forEach(key=>$(key).disabled=false);$('closeExport').textContent=tr('إغلاق');exportHint();}
 };
 try{const saved=localStorage.getItem(storageKey);if(saved)project=parseProject(JSON.parse(saved));}catch{}
-refresh();requestAnimationFrame(animation);
+localize();refresh();requestAnimationFrame(animation);
 </script></body></html>
 
 
