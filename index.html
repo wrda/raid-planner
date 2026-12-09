@@ -1,36 +1,96 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مخطّط | محرّر ميكانيكيات الريد</title>
 <style>
-:root{--ink:#191f23;--muted:#606a70;--line:#dedfd8;--paper:#f5f5ef;--panel:#fbfbf7;--purple:#6144a8;--accent:#ece4ff;--dark:#151a25}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'Segoe UI',Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button,select,input[type=color]{cursor:pointer}#language{padding:7px 9px;font-weight:600}button,input,select,textarea{border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}button{padding:7px 11px;font-weight:600;white-space:nowrap}button:hover{border-color:#8f7ab8;background:#f1ebfd}button.active,button[aria-pressed=true]{color:#50328f;background:var(--accent);border-color:#b9a3e8}.primary{background:#26213c;color:white;border-color:#26213c}.primary:hover{background:#443465;color:white}.subtle{background:transparent}.danger{color:#a52d47}.icon{min-width:33px;padding:6px}.row{display:flex;align-items:center;gap:7px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.muted,small{color:var(--muted)}[hidden]{display:none!important}:focus-visible{outline:2px solid #8b66cf;outline-offset:2px}
+:root{--ink:#191f23;--muted:#606a70;--line:#dedfd8;--paper:#f5f5ef;--panel:#fbfbf7;--purple:#6144a8;--accent:#ece4ff;--dark:#151a25}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'Segoe UI',Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button,select,input[type=color]{cursor:pointer}.language-picker{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:3px 5px 3px 9px;background:#f2eff9;border:1px solid #d9cfe9;border-radius:9px}.language-picker label{font-size:12px;font-weight:700;color:#352654;cursor:pointer}.language-picker .globe{margin-inline-end:4px}#language{padding:4px 6px;font-size:12px;font-weight:600;border-color:#d9cfe9}button,input,select,textarea{border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}button{padding:7px 11px;font-weight:600;white-space:nowrap}button:hover{border-color:#8f7ab8;background:#f1ebfd}button.active,button[aria-pressed=true]{color:#50328f;background:var(--accent);border-color:#b9a3e8}.primary{background:#26213c;color:white;border-color:#26213c}.primary:hover{background:#443465;color:white}.subtle{background:transparent}.danger{color:#a52d47}.icon{min-width:33px;padding:6px}.row{display:flex;align-items:center;gap:7px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.muted,small{color:var(--muted)}[hidden]{display:none!important}:focus-visible{outline:2px solid #8b66cf;outline-offset:2px}
 header{min-height:68px;padding:11px 22px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{gap:10px}.brand b{display:block;font-size:21px;line-height:1.08}.brand small{font-size:11px}.mark{width:39px;height:39px;display:grid;place-items:center;color:#f0eaff;background:#2c2544;border-radius:11px;font-size:23px}.divider{border-inline-start:1px solid var(--line);height:29px;margin:0 7px}#projectName{background:transparent;font-weight:600;padding:7px;width:clamp(130px,18vw,250px)}
-.layout{display:grid;grid-template-columns:232px minmax(340px,1fr) 250px;height:calc(100dvh - 68px);min-height:580px;align-items:stretch}.side{background:var(--panel);min-width:0;overflow-y:auto}.tools{border-inline-end:1px solid var(--line);padding:16px 13px}.inspector{border-inline-start:1px solid var(--line);padding:16px 13px}.section{margin:0 0 16px}.section+.section{padding-top:14px;border-top:1px solid var(--line)}h2,h3{font-size:14px;margin:0 0 10px}h3{font-size:12px;color:#465057}.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.toolgrid button{text-align:start;padding:5px 7px;font-size:12px;display:flex;align-items:center;gap:5px}.glyph{display:inline-grid;place-items:center;width:19px;font-size:16px;color:var(--purple);flex:none}.layers{display:grid;gap:3px;max-height:305px;overflow:auto}.layer{display:flex;align-items:center;gap:6px;text-align:start;font-size:12px;overflow:hidden;padding:5px 7px}.layer span:last-child{overflow:hidden;text-overflow:ellipsis}.dot{height:8px;width:8px;border-radius:50%;flex:none}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 7px}.fields label{font-size:11px;display:grid;gap:4px;color:#485258;min-width:0}.fields input,.fields select,.fields textarea{width:100%;min-width:0;padding:6px 7px;color:var(--ink)}.fields input[type=color]{padding:3px;min-height:31px}.fields textarea{resize:vertical;min-height:46px}.full{grid-column:1/-1}.note{font-size:11px;line-height:1.6;margin:8px 0}.inspector h2{display:inline;margin:0}.inspector .section:first-child .row{margin-bottom:9px}.inspector button{font-size:11px}.inspector .selection-actions{margin-top:10px}.inspector .section:last-child{margin-bottom:0}
+.layout{display:grid;grid-template-columns:232px minmax(340px,1fr) 250px;height:calc(100dvh - 68px);min-height:580px;align-items:stretch}.side{background:var(--panel);min-width:0;overflow-y:auto}.tools{border-inline-end:1px solid var(--line);padding:16px 13px}.inspector{border-inline-start:1px solid var(--line);padding:16px 13px}.section{margin:0 0 16px}.section+.section{padding-top:14px;border-top:1px solid var(--line)}h2,h3{font-size:14px;margin:0 0 10px}h3{font-size:12px;color:#465057}.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.planning-tools button{justify-content:center;text-align:center;white-space:normal;min-height:32px}.toolgrid button{text-align:start;padding:5px 7px;font-size:12px;display:flex;align-items:center;gap:5px}.glyph{display:inline-grid;place-items:center;width:19px;font-size:16px;color:var(--purple);flex:none}.layers{display:grid;gap:3px;max-height:305px;overflow:auto}.layer{display:flex;align-items:center;gap:6px;text-align:start;font-size:12px;overflow:hidden;padding:5px 7px}.layer span:last-child{overflow:hidden;text-overflow:ellipsis}.dot{height:8px;width:8px;border-radius:50%;flex:none}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 7px}.fields label{font-size:11px;display:grid;gap:4px;color:#485258;min-width:0}.fields input,.fields select,.fields textarea{width:100%;min-width:0;padding:6px 7px;color:var(--ink)}.fields input[type=color]{padding:3px;min-height:31px}.fields textarea{resize:vertical;min-height:46px}.full{grid-column:1/-1}.note{font-size:11px;line-height:1.6;margin:8px 0}.inspector h2{display:inline;margin:0}.inspector .section:first-child .row{margin-bottom:9px}.inspector button{font-size:11px}.inspector .selection-actions{margin-top:10px}.inspector .section:last-child{margin-bottom:0}
 .workspace{min-width:0;display:flex;flex-direction:column}.stagebar{padding:10px 13px;min-height:47px;border-bottom:1px solid var(--line)}.stagebar strong{font-size:13px}.stagebar button,.stagebar select{font-size:11px;padding:5px 8px}.stage{background:#eaeae4;min-height:230px;display:grid;place-items:center;padding:15px;flex:1;position:relative}.stage canvas{width:min(100%, calc((100dvh - 340px) * 1.4545));min-width:min(100%,440px);height:auto;display:block;border-radius:11px;box-shadow:0 10px 28px #1b20342b;touch-action:none;outline-offset:4px}.stage canvas.placing{cursor:crosshair}.stage canvas.dragging{cursor:grabbing}.timeline{background:var(--panel);border-top:1px solid var(--line);padding:9px 12px 12px;min-width:0}.timeline button,.timeline select{font-size:11px;padding:5px 8px}.timeline input[type=number]{width:53px;padding:4px;direction:ltr}.timeline .controls{margin-bottom:8px}.time{font:12px Consolas,monospace;color:#51417c;min-width:84px;text-align:center}.tracks{direction:ltr;position:relative;max-height:152px;overflow:auto;border:1px solid var(--line);border-radius:7px;background:#fff;--label:110px}.trackrow{display:grid;grid-template-columns:var(--label) minmax(0,1fr);height:23px;border-bottom:1px solid #eeefe9}.trackrow.selected{background:#f3edff}.tracklabel{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;text-align:left;overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:500}.trackline{position:relative;cursor:crosshair;background:repeating-linear-gradient(90deg,#dcdde6 0 1px,transparent 1px 10%)}.ruler{position:sticky;top:0;z-index:3;background:#f2f1ee;font-size:10px}.tick{position:absolute;top:4px;transform:translateX(-50%);pointer-events:none;background:#f2f1ee;color:#676474}.clip{position:absolute;top:9px;height:5px;border-radius:10px;opacity:.35;pointer-events:none}.trackline .key{cursor:grab;touch-action:none;position:absolute;top:5px;width:13px;height:13px;min-width:0;padding:0;border-radius:3px;transform:translateX(-50%) rotate(45deg);background:#fff;border:2px solid #8364c1;z-index:2}.key.active,.key.dragging{background:#8364c1;z-index:4}.key.dragging{cursor:grabbing}.key:focus-visible{z-index:4}.trackline{touch-action:pan-y}.position{position:absolute;top:0;bottom:0;width:1px;background:#6f43cb;z-index:1;pointer-events:none}.ruler .position{width:2px}.empty{padding:10px}.modal{width:min(410px,92vw);border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:19px;box-shadow:0 15px 80px #26213c44}.modal::backdrop{background:#16152288}.modal footer{margin-top:15px}.toast{position:fixed;bottom:16px;left:16px;z-index:5;background:#29223d;color:white;padding:10px 14px;border-radius:8px;max-width:90vw;font-size:13px}.toast.error{background:#8d283d}progress{width:100%;accent-color:var(--purple)}#exportStatus{min-height:25px}
 @media(max-width:1100px){.layout{grid-template-columns:188px minmax(300px,1fr) 215px}header{padding-inline:12px}.tools,.inspector{padding-inline:9px}}
 @media(max-width:850px){header{flex-wrap:wrap}.layout{grid-template-columns:1fr 1fr;height:auto;min-height:0}.workspace{grid-column:1/-1;grid-row:1}.tools,.inspector{grid-row:2;border-top:1px solid var(--line)}.stage canvas{width:min(100%,580px)}.stage{min-height:210px}.brand small,.divider{display:none}#projectName{width:140px}}
+
+.presentation{width:min(1230px,97vw);max-width:none;max-height:96dvh;overflow:auto;padding:12px;background:#f9f7fc}
+body:has(.presentation[open]){overflow:hidden}
+.presentation:fullscreen{width:100%;max-height:none;padding:12px;overflow:auto}
+.presentation h2{margin:0}.present-head,.present-controls,.present-ink{gap:8px;display:flex;align-items:center;flex-wrap:wrap}
+.present-head{justify-content:space-between;margin-bottom:8px}.present-controls,.present-ink{margin-top:8px}
+.present-controls button,.present-ink button{font-size:12px;padding:6px 9px}
+.present-step{direction:ltr;display:flex;align-items:center;gap:5px}
+.present-meter{flex:1;min-width:175px;display:flex;align-items:center;gap:8px;direction:ltr}
+.present-meter input{min-width:85px;width:100%;accent-color:#7353bb}.present-meter output{white-space:nowrap;font:12px monospace}
+.present-stage{position:relative;width:min(100%,calc((100dvh - 310px) * 1.4545));min-width:min(100%,350px);margin-inline:auto;background:#101620;aspect-ratio:16/11;border-radius:9px;overflow:hidden}
+.present-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.present-stage canvas+canvas{touch-action:none;cursor:crosshair}
+.present-ink label{display:flex;align-items:center;gap:4px;font-size:12px}.present-ink input[type=color]{width:32px;height:30px;padding:2px}.present-ink input[type=range]{width:76px;accent-color:#7353bb}
+.present-chapter{background:#eee8f8;border-radius:7px;padding:8px;margin-block:8px;color:#302247}
+.present-chapter strong,.present-chapter p{white-space:pre-line;overflow-wrap:anywhere;margin:0}
+.present-chapter-editor{border-top:1px solid #dfd8ed;margin-top:8px;padding-top:8px}.present-chapter-editor summary{cursor:pointer;font-weight:600}
+.present-chapter-editor .fields{margin-block:8px}.present-note{font-size:11px;margin:6px 0}
+
+
+
+.layer-row{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:4px}
+.layer-lock{font-size:12px;padding:3px}.layer-lock[aria-pressed=true]{background:#f3e6ea;color:#87374f}
+.link-list{display:grid;gap:6px;font-size:12px;max-height:150px;overflow:auto}
+.phase-row{height:28px;background:#f6f0fd}.phase-row .tracklabel{padding:5px 8px}.phase-row .trackline{background-color:#f7f2fd}
+.phase-bar{position:absolute;top:3px;height:21px;min-width:10px;padding:2px 6px;overflow:hidden;text-overflow:ellipsis;cursor:grab;touch-action:none;text-align:start;z-index:2;background:#dcd0f7;color:#3f2769;border-color:#b5a0d9;border-radius:6px}
+.phase-bar.dragging{cursor:grabbing;background:#bea6ee;z-index:4}
+.viewer-only>header,.viewer-only>main,.viewer-only #presentClose,.viewer-only #chapterEditor,.viewer-only #inkSaveChapter{display:none!important}
+.viewer-only{background:#0f1423}.viewer-only .presentation{width:min(1320px,98vw)}.viewer-only .presentation::backdrop{background:#0f1423}
+
+
 </style></head><body>
 <header>
 <div class="row brand"><span class="mark" aria-hidden="true">▧</span><div><b><span data-copy="مخطّط">مخطّط</span></b><small><span data-copy="محرّر ميكانيكيات الريد">محرّر ميكانيكيات الريد</span></small></div><span class="divider"></span><input id="projectName" dir="auto" aria-label="اسم المشروع" data-copy-aria-label="اسم المشروع" maxlength="60"></div>
-<div class="row wrap"><select id="language" aria-label="اللغة / Language" dir="ltr"><option value="ar">العربية</option><option value="en">English</option></select><button id="newProject" class="subtle"><span data-copy="مشروع جديد">مشروع جديد</span></button><button id="sample" class="subtle"><span data-copy="قالب لودرا">قالب لودرا</span></button><button id="open" class="subtle"><span data-copy="فتح">فتح</span></button><button id="save"><span data-copy="حفظ المشروع">حفظ المشروع</span></button><button id="showExport" class="primary"><span data-copy="تصدير ↓">تصدير ↓</span></button><input type="file" id="projectFile" accept=".json,application/json" hidden></div>
+<div class="row wrap"><div class="language-picker" dir="ltr"><label for="language"><span class="globe" aria-hidden="true">🌐</span>Language / <span lang="ar" dir="rtl">اللغة</span></label><select id="language"><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option></select></div><button id="newProject" class="subtle"><span data-copy="مشروع جديد">مشروع جديد</span></button><button id="sample" class="subtle"><span data-copy="قالب لودرا">قالب لودرا</span></button><button id="open" class="subtle"><span data-copy="فتح">فتح</span></button><button type="button" id="myProjects" ><span data-copy="مشاريعي">مشاريعي</span></button><button id="save"><span data-copy="حفظ المشروع">حفظ المشروع</span></button><button id="showExport" class="primary"><span data-copy="تصدير ↓">تصدير ↓</span></button><input type="file" id="projectFile" accept=".json,application/json" hidden></div>
 </header>
 <main class="layout">
 <aside class="side tools">
 <section class="section"><div class="row spread"><h2><span data-copy="عناصر الساحة">عناصر الساحة</span></h2><button id="selectTool" class="icon active" title="أداة التحديد (V)" data-copy-title="أداة التحديد (V)" aria-label="تحديد" data-copy-aria-label="تحديد">↖</button></div><div id="toolGrid" class="toolgrid"></div><p id="toolHelp" class="note muted"><span data-copy="اسحب العنصر لتحريكه، أو اسحب إحدى زواياه لتغيير حجمه.">اسحب العنصر لتحريكه، أو اسحب إحدى زواياه لتغيير حجمه.</span></p></section>
+<section class="section"><h2><span data-copy="أدوات التخطيط السريع">أدوات التخطيط السريع</span></h2><div class="toolgrid planning-tools"><button type="button" id="boxSelect"><span data-copy="تحديد بالمربع">تحديد بالمربع</span></button><button type="button" id="groupMove"><span data-copy="تحرّكوا إلى هنا">تحرّكوا إلى هنا</span></button><button type="button" id="drawPath"><span data-copy="رسم مسار">رسم مسار</span></button><button type="button" id="applyPath"><span data-copy="طبّق المسار">طبّق المسار</span></button><button type="button" id="stagger"><span data-copy="نسخ بتأخير">نسخ بتأخير</span></button><button type="button" id="groups" ><span data-copy="المجموعات">المجموعات</span></button><button type="button" id="templates"><span data-copy="القوالب">القوالب</span></button><button type="button" id="closePolygon" hidden><span data-copy="إغلاق الشكل">إغلاق الشكل</span></button><button type="button" id="undoWaypoint" hidden><span data-copy="إزالة آخر نقطة">إزالة آخر نقطة</span></button></div><label id="boxFilter" class="row note" hidden><input id="playersOnly" type="checkbox"><span data-copy="اللاعبون فقط">اللاعبون فقط</span></label><p id="planningHint" class="note muted" aria-live="polite" hidden></p></section>
 <section class="section"><div class="row spread"><h2><span data-copy="الطبقات">الطبقات</span> <small id="layerCount"></small></h2><div class="row"><button id="raise" class="icon" title="تقديم الطبقة" data-copy-title="تقديم الطبقة">↑</button><button id="lower" class="icon" title="إرجاع الطبقة" data-copy-title="إرجاع الطبقة">↓</button></div></div><div id="layers" class="layers"></div></section>
 </aside>
 <section class="workspace">
-<div class="stagebar row spread wrap"><div class="row"><strong><span data-copy="معاينة الساحة">معاينة الساحة</span></strong><small id="modeLabel"></small></div><div class="row"><button id="undo" title="تراجع (Ctrl+Z)" data-copy-title="تراجع (Ctrl+Z)">↶</button><button id="redo" title="إعادة (Ctrl+Shift+Z)" data-copy-title="إعادة (Ctrl+Shift+Z)">↷</button><button id="snap" aria-pressed="false"><span data-copy="محاذاة للشبكة">محاذاة للشبكة</span></button><button id="preview"><span data-copy="عرض فقط">عرض فقط</span></button></div></div>
+<div class="stagebar row spread wrap"><div class="row"><strong><span data-copy="معاينة الساحة">معاينة الساحة</span></strong><small id="modeLabel"></small></div><div class="row"><button id="undo" title="تراجع (Ctrl+Z)" data-copy-title="تراجع (Ctrl+Z)">↶</button><button id="redo" title="إعادة (Ctrl+Shift+Z)" data-copy-title="إعادة (Ctrl+Shift+Z)">↷</button><button id="snap" aria-pressed="false"><span data-copy="محاذاة للشبكة">محاذاة للشبكة</span></button><button type="button" id="present" class="primary" data-copy-title="الانتقال للشرح عند الوقت الحالي" title="الانتقال للشرح عند الوقت الحالي"><span data-copy="وضع الشرح">وضع الشرح</span></button><button id="preview"><span data-copy="عرض فقط">عرض فقط</span></button></div></div>
 <div class="stage"><canvas id="stage" width="960" height="660" tabindex="0" aria-label="ساحة الريد التفاعلية" data-copy-aria-label="ساحة الريد التفاعلية"></canvas></div>
-<div class="timeline"><div class="row spread wrap controls"><div class="row wrap"><strong><span data-copy="الخط الزمني">الخط الزمني</span></strong><button id="timelineRemoveKey" title="حدّد نقطة حركة لحذفها" data-copy-title="حدّد نقطة حركة لحذفها" disabled><span data-copy="حذف النقطة">حذف النقطة</span></button><button id="play" aria-label="تشغيل أو إيقاف" data-copy-aria-label="تشغيل أو إيقاف"><span data-copy="▶ تشغيل">▶ تشغيل</span></button><button id="reset" title="العودة للبداية" data-copy-title="العودة للبداية">↺</button><span class="time" dir="ltr"><input id="currentTime" type="number" min="0" step=".01" aria-label="وقت المعاينة بالثواني" data-copy-aria-label="وقت المعاينة بالثواني"> <span id="clock"></span></span><select id="speed" aria-label="سرعة المعاينة" data-copy-aria-label="سرعة المعاينة"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="loop" aria-pressed="true"><span data-copy="تكرار">تكرار</span></button></div><div class="row"><label for="duration"><span data-copy="المدة">المدة</span></label><input type="number" id="duration" min="1" max="120" step=".1" aria-label="مدة المشروع بالثواني" data-copy-aria-label="مدة المشروع بالثواني"><small><span data-copy="ث">ث</span></small></div></div><div id="tracks" class="tracks" tabindex="0" aria-label="مسارات الحركة" data-copy-aria-label="مسارات الحركة"></div></div>
+<div class="timeline"><div class="row spread wrap controls"><div class="row wrap"><strong><span data-copy="الخط الزمني">الخط الزمني</span></strong><button type="button" id="addPhase" ><span data-copy="إضافة مرحلة">إضافة مرحلة</span></button><button id="timelineRemoveKey" title="حدّد نقطة حركة لحذفها" data-copy-title="حدّد نقطة حركة لحذفها" disabled><span data-copy="حذف النقطة">حذف النقطة</span></button><button id="play" aria-label="تشغيل أو إيقاف" data-copy-aria-label="تشغيل أو إيقاف"><span data-copy="▶ تشغيل">▶ تشغيل</span></button><button id="reset" title="العودة للبداية" data-copy-title="العودة للبداية">↺</button><span class="time" dir="ltr"><input id="currentTime" type="number" min="0" step=".01" aria-label="وقت المعاينة بالثواني" data-copy-aria-label="وقت المعاينة بالثواني"> <span id="clock"></span></span><select id="speed" aria-label="سرعة المعاينة" data-copy-aria-label="سرعة المعاينة"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="loop" aria-pressed="true"><span data-copy="تكرار">تكرار</span></button></div><div class="row"><label for="duration"><span data-copy="المدة">المدة</span></label><input type="number" id="duration" min="1" max="120" step=".1" aria-label="مدة المشروع بالثواني" data-copy-aria-label="مدة المشروع بالثواني"><small><span data-copy="ث">ث</span></small></div></div><div id="tracks" class="tracks" tabindex="0" aria-label="مسارات الحركة" data-copy-aria-label="مسارات الحركة"></div></div>
 </section>
 <aside class="side inspector">
-<section class="section"><div class="row spread"><h2><span data-copy="خصائص العنصر">خصائص العنصر</span></h2><small id="selectedType"></small></div><p id="noSelection" class="muted note"><span data-copy="حدّد عنصرًا من الساحة أو قائمة الطبقات.">حدّد عنصرًا من الساحة أو قائمة الطبقات.</span></p><div id="elementProps" hidden><div class="fields" id="propFields"></div><div class="row wrap selection-actions"><button id="addKey" title="تثبيت وضع العنصر في الوقت الحالي" data-copy-title="تثبيت وضع العنصر في الوقت الحالي"><span data-copy="◆ نقطة حركة">◆ نقطة حركة</span></button><button id="removeKey" title="حذف نقطة الحركة الحالية" data-copy-title="حذف نقطة الحركة الحالية"><span data-copy="حذف النقطة">حذف النقطة</span></button><button id="duplicate" title="نسخ مستقل باللون والنص والحركة (Ctrl+D)" data-copy-title="نسخ مستقل باللون والنص والحركة (Ctrl+D)"><span data-copy="نسخ العنصر">نسخ العنصر</span></button><button id="delete" class="danger"><span data-copy="حذف العنصر">حذف العنصر</span></button></div><p class="note muted"><span data-copy="غيّر الوقت ثم اسحب العنصر أو إحدى زواياه لإنشاء نقطة حركة. اضغط Shift أثناء التكبير للحفاظ على النسبة.">غيّر الوقت ثم اسحب العنصر أو إحدى زواياه لإنشاء نقطة حركة. اضغط Shift أثناء التكبير للحفاظ على النسبة.</span></p></div></section>
-<section class="section"><h2><span data-copy="إعدادات الساحة">إعدادات الساحة</span></h2><div class="fields" id="arenaFields"></div><div class="row wrap selection-actions"><button id="background"><span data-copy="رفع صورة ساحة">رفع صورة ساحة</span></button><button id="clearBG" hidden><span data-copy="مسح الصورة">مسح الصورة</span></button><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden></div></section>
+<section class="section"><div class="row spread"><h2><span data-copy="خصائص العنصر">خصائص العنصر</span></h2><small id="selectedType"></small></div><p id="noSelection" class="muted note"><span data-copy="حدّد عنصرًا من الساحة أو قائمة الطبقات.">حدّد عنصرًا من الساحة أو قائمة الطبقات.</span></p><div id="elementProps" hidden><div class="fields" id="propFields"></div><div class="row wrap selection-actions"><button id="addKey" title="تثبيت وضع العنصر في الوقت الحالي" data-copy-title="تثبيت وضع العنصر في الوقت الحالي"><span data-copy="◆ نقطة حركة">◆ نقطة حركة</span></button><button id="removeKey" title="حذف نقطة الحركة الحالية" data-copy-title="حذف نقطة الحركة الحالية"><span data-copy="حذف النقطة">حذف النقطة</span></button><button type="button" id="follow" ><span data-copy="ربط بعنصر">ربط بعنصر</span></button><button id="duplicate" title="نسخ مستقل باللون والنص والحركة (Ctrl+D)" data-copy-title="نسخ مستقل باللون والنص والحركة (Ctrl+D)"><span data-copy="نسخ العنصر">نسخ العنصر</span></button><button id="delete" class="danger"><span data-copy="حذف العنصر">حذف العنصر</span></button></div><p class="note muted"><span data-copy="غيّر الوقت ثم اسحب العنصر أو إحدى زواياه لإنشاء نقطة حركة. اضغط Shift أثناء التكبير للحفاظ على النسبة.">غيّر الوقت ثم اسحب العنصر أو إحدى زواياه لإنشاء نقطة حركة. اضغط Shift أثناء التكبير للحفاظ على النسبة.</span></p></div></section>
+<section class="section"><h2><span data-copy="إعدادات الساحة">إعدادات الساحة</span></h2><div class="fields" id="arenaFields"></div><div class="row wrap selection-actions"><button type="button" id="arenaLayouts" ><span data-copy="قوالب الساحات">قوالب الساحات</span></button><button id="background"><span data-copy="رفع صورة ساحة">رفع صورة ساحة</span></button><button id="clearBG" hidden><span data-copy="مسح الصورة">مسح الصورة</span></button><input id="iconFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden></div></section>
 </aside></main>
-<dialog id="exportDialog" class="modal"><h2><span data-copy="تصدير الأنميشن">تصدير الأنميشن</span></h2><div class="fields"><label><span data-copy="الصيغة">الصيغة</span><select id="exportFormat"><option value="gif">GIF</option><option value="video" data-copy="فيديو (MP4 أو WebM)">فيديو (MP4 أو WebM)</option><option value="png" data-copy="صورة PNG للإطار الحالي">صورة PNG للإطار الحالي</option></select></label><label><span data-copy="الدقة">الدقة</span><select id="exportWidth"><option value="480">480 × 330</option><option value="640" selected>640 × 440</option><option value="960">960 × 660</option><option value="1440">1440 × 990</option></select></label><label><span data-copy="الإطارات / ثانية">الإطارات / ثانية</span><select id="exportFPS"><option>8</option><option selected>12</option><option>20</option><option>30</option></select></label></div><p class="note muted" id="exportHint"></p><progress id="exportProgress" max="1" value="0" hidden></progress><div id="exportStatus" role="status" class="note"></div><footer class="row"><button id="runExport" class="primary"><span data-copy="تصدير">تصدير</span></button><button id="closeExport"><span data-copy="إغلاق">إغلاق</span></button></footer></dialog>
+<dialog id="presentation" class="modal presentation" aria-labelledby="presentTitle">
+<div class="present-head"><h2 id="presentTitle"><span data-copy="شرح المخطط">شرح المخطط</span></h2><div class="row wrap"><button type="button" id="presentFullscreen" ><span data-copy="ملء الشاشة">ملء الشاشة</span></button><button type="button" id="presentClose" ><span data-copy="إغلاق">إغلاق</span></button></div></div>
+<div class="present-stage"><canvas id="presentScene" width="960" height="660" aria-hidden="true"></canvas><canvas id="presentInk" width="960" height="660" tabindex="0" aria-label="شرح المخطط" data-copy-aria-label="شرح المخطط"></canvas></div>
+<div class="present-controls">
+<div class="present-step"><button type="button" id="presentStart" title="البداية" data-copy-title="البداية" aria-label="البداية" data-copy-aria-label="البداية">⏮</button><button type="button" id="presentBack">−5s</button><button type="button" id="presentPlay" aria-label="تشغيل أو إيقاف" data-copy-aria-label="تشغيل أو إيقاف">▶</button><button type="button" id="presentForward">+5s</button><button type="button" id="presentEnd" title="النهاية" data-copy-title="النهاية" aria-label="النهاية" data-copy-aria-label="النهاية">⏭</button></div>
+<div class="present-meter"><input id="presentSeek" type="range" min="0" step=".01" value="0" aria-label="وقت المعاينة بالثواني" data-copy-aria-label="وقت المعاينة بالثواني"><output id="presentTime"></output></div>
+<select id="presentSpeed" aria-label="سرعة المعاينة" data-copy-aria-label="سرعة المعاينة"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<select id="presentChapters" aria-label="قفز إلى نقطة شرح" data-copy-aria-label="قفز إلى نقطة شرح"></select>
+</div>
+<div class="present-ink"><button type="button" id="inkPen" aria-pressed="true"><span data-copy="القلم">القلم</span></button><button type="button" id="inkHighlight" aria-pressed="false"><span data-copy="هايلايتر">هايلايتر</span></button><button type="button" id="inkEraser" aria-pressed="false"><span data-copy="الممحاة">الممحاة</span></button>
+<label for="inkColor"><span data-copy="لون القلم">لون القلم</span><input id="inkColor" type="color" value="#ffe169"></label><label for="inkWidth"><span data-copy="حجم القلم">حجم القلم</span><input id="inkWidth" type="range" min="2" max="18" value="5"></label>
+<button type="button" id="inkUndo" ><span data-copy="تراجع الرسم">تراجع الرسم</span></button><button type="button" id="inkClear" ><span data-copy="مسح الرسم">مسح الرسم</span></button><button type="button" id="inkSnapshot" ><span data-copy="لقطة مع الرسم">لقطة مع الرسم</span></button>
+<button type="button" id="inkSaveChapter"><span data-copy="حفظ الرسم في نقطة الشرح">حفظ الرسم في نقطة الشرح</span></button></div>
+<p id="presentStatus" class="present-note muted" role="status"></p>
+<div id="chapterCallout" class="present-chapter" hidden><strong id="chapterDisplayTitle" dir="auto"></strong><p id="chapterDisplayNotes" dir="auto"></p></div>
+<details id="chapterEditor" class="present-chapter-editor"><summary><span data-copy="نقاط الشرح">نقاط الشرح</span></summary><div class="fields">
+<label><span data-copy="عنوان نقطة الشرح">عنوان نقطة الشرح</span><input type="text" id="chapterTitle" maxlength="100" dir="auto"></label>
+<label><span data-copy="ملاحظات الشرح">ملاحظات الشرح</span><textarea id="chapterNotes" maxlength="1200" dir="auto"></textarea></label>
+</div><div class="row wrap"><button type="button" id="chapterSave" class="primary"><span data-copy="حفظ عند الوقت الحالي">حفظ عند الوقت الحالي</span></button><button type="button" id="chapterDelete" ><span data-copy="حذف نقطة الشرح الحالية">حذف نقطة الشرح الحالية</span></button></div></details>
+<p class="present-note muted"><span data-copy="استخدم المسافة للتشغيل أو الإيقاف، والسهمين للتقديم والترجيع. يتوقف العرض عندما تبدأ الرسم.">استخدم المسافة للتشغيل أو الإيقاف، والسهمين للتقديم والترجيع. يتوقف العرض عندما تبدأ الرسم.</span></p>
+<p id="inkStorageHint" class="present-note muted"></p>
+</dialog>
+
+<dialog id="projectsDialog" class="modal" aria-labelledby="projectsTitle"><h2 id="projectsTitle"><span data-copy="مشاريعي">مشاريعي</span></h2><p class="note muted"><span data-copy="تُخزّن المخططات هنا لهذا المتصفح والجهاز.">تُخزّن المخططات هنا لهذا المتصفح والجهاز.</span></p><div class="fields"><label class="full"><span data-copy="اسم المخطط المحفوظ">اسم المخطط المحفوظ</span><input id="localPlanName" dir="auto" maxlength="65"></label><label class="full"><span data-copy="المخططات المحفوظة">المخططات المحفوظة</span><select id="savedPlans"></select></label></div><div class="row wrap selection-actions" style="margin-top:10px"><button type="button" id="saveLocalCopy" class="primary"><span data-copy="حفظ نسخة هنا">حفظ نسخة هنا</span></button><button type="button" id="updateLocal" ><span data-copy="تحديث المحفوظ">تحديث المحفوظ</span></button><button type="button" id="openLocal" ><span data-copy="افتح المحفوظ">افتح المحفوظ</span></button><button type="button" id="deleteLocal" class="danger"><span data-copy="حذف المحفوظ">حذف المحفوظ</span></button><button type="button" id="closeProjects" ><span data-copy="إغلاق">إغلاق</span></button></div><p class="note" id="projectsStatus" role="status"></p></dialog>
+<dialog id="planningDialog" class="modal" aria-labelledby="planningTitle"><form id="planningForm"><h2 id="planningTitle"></h2><div class="fields" id="planningFields"></div><p id="planningNote" class="note muted"></p><div id="planningStatus" role="status" class="note"></div><footer id="planningFooter" class="row wrap"></footer></form></dialog>
+<dialog id="exportDialog" class="modal"><h2><span data-copy="تصدير الأنميشن">تصدير الأنميشن</span></h2><div class="fields"><label><span data-copy="الصيغة">الصيغة</span><select id="exportFormat"><option value="gif">GIF</option><option value="html" data-copy="تصدير شرح HTML">تصدير شرح HTML</option><option value="video" data-copy="فيديو (MP4 أو WebM)">فيديو (MP4 أو WebM)</option><option value="png" data-copy="صورة PNG للإطار الحالي">صورة PNG للإطار الحالي</option></select></label><label><span data-copy="الدقة">الدقة</span><select id="exportWidth"><option value="480">480 × 330</option><option value="640" selected>640 × 440</option><option value="960">960 × 660</option><option value="1440">1440 × 990</option></select></label><label><span data-copy="الإطارات / ثانية">الإطارات / ثانية</span><select id="exportFPS"><option>8</option><option selected>12</option><option>20</option><option>30</option></select></label></div><p class="note muted" id="exportHint"></p><progress id="exportProgress" max="1" value="0" hidden></progress><div id="exportStatus" role="status" class="note"></div><footer class="row"><button id="runExport" class="primary"><span data-copy="تصدير">تصدير</span></button><button id="closeExport"><span data-copy="إغلاق">إغلاق</span></button></footer></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
+const viewerData=$('embeddedPresentation');
+const viewerMode=!!viewerData;
+const appSource=document.currentScript.textContent;
+const appMarkup=viewerMode?'':[...document.body.children].filter(el=>el!==document.currentScript&&el.id!=='embeddedPresentation').map(el=>el.outerHTML).join('\n');
 const english={
  "مخطّط": "Mukhattat",
  "مخطّط ⟐ محرّر ميكانيكيات الريد": "Mukhattat ⟐ Raid Mechanics Planner",
@@ -233,10 +293,172 @@ const english={
  "تجمّعوا في الـ Safe Zone": "Gather in the safe zone",
  "خذوا أقصر مسار إلى D6، حتى لو عبرتم مربعًا أحمر.": "Take the shortest route to D6, even across red tiles.",
  "اكتمل الـ Bingo": "Bingo complete",
- "اللاعبون العشرة في المربع الآمن.": "All ten players are on the safe tile."
+ "اللاعبون العشرة في المربع الآمن.": "All ten players are on the safe tile.",
+ "أدوات التخطيط السريع": "Quick planning",
+ "تحديد بالمربع": "Box select",
+ "اللاعبون فقط": "Players only",
+ "تحرّكوا إلى هنا": "Move group here",
+ "رسم مسار": "Draw path",
+ "طبّق المسار": "Apply path",
+ "نسخ بتأخير": "Staggered copies",
+ "القوالب": "Templates",
+ "{count} عناصر محددة": "{count} elements selected",
+ "اسحب مربعًا حول العناصر. استخدم Shift لإضافة عناصر للتحديد.": "Drag a box around elements. Hold Shift to add to the selection.",
+ "اضغط على الوجهة. إذا اخترت منطقة آمنة، ستتوزع المجموعة داخلها.": "Click a destination. Choose a safe zone to spread the group inside it.",
+ "اضغط نقاط الطريق بالترتيب ثم اضغط طبّق المسار.": "Click waypoints in order, then select Apply path.",
+ "اضغط في الساحة لوضع القالب.": "Click the arena to place the template.",
+ "مدة الحركة (ث)": "Travel time (s)",
+ "تبدأ الحركة عند مؤشر الوقت الحالي.": "Movement starts at the current playhead.",
+ "تنفيذ": "Apply",
+ "عدد النسخ الجديدة": "Number of new copies",
+ "التأخير بين النسخ (ث)": "Delay between copies (s)",
+ "الإزاحة X لكل نسخة": "X offset per copy",
+ "الإزاحة Y لكل نسخة": "Y offset per copy",
+ "ابدأ النسخة الأولى بعد مدة التأخير، ثم أضف المدة نفسها لكل نسخة لاحقة.": "Start the first copy after the delay, then add the same delay for every subsequent copy.",
+ "اسم القالب": "Template name",
+ "حفظ التحديد كقالب": "Save selection as a template",
+ "القوالب المحفوظة": "Saved templates",
+ "اختر قالبًا": "Choose a template",
+ "إضافة إلى الساحة": "Place in arena",
+ "حذف القالب": "Delete template",
+ "تُحفظ القوالب في هذا المتصفح. ضع القالب عند مؤشر الوقت الحالي.": "Templates are saved in this browser. Place them at the current playhead.",
+ "اكتب اسمًا للقالب.": "Enter a template name.",
+ "تم حفظ القالب.": "Template saved.",
+ "تعذّر حفظ القالب في هذا المتصفح.": "Could not save the template in this browser.",
+ "اختر اسمًا مختلفًا أو احذف القالب السابق.": "Choose a different name or delete the previous template.",
+ "المدة المطلوبة تتجاوز الحد الأقصى للمشروع وهو 120 ثانية.": "The requested timing exceeds the 120-second project limit.",
+ "عدد العناصر يتجاوز الحد الأقصى البالغ 400 عنصر.": "This would exceed the 400-element limit.",
+ "الحركة تتجاوز 500 نقطة للعنصر الواحد.": "This would exceed 500 keyframes for one element.",
+ "القيم غير صالحة. راجع الحقول وحاول مرة أخرى.": "Check the input values and try again.",
+ "أضف نقطة طريق واحدة على الأقل.": "Add at least one waypoint.",
+ "انتهت مدة العنصر قبل مؤشر الوقت الحالي.": "The element ends before the current playhead.",
+ "صغّر الرموز عند الحاجة لتتسع داخل المنطقة الآمنة": "Shrink markers if needed to fit inside the safe zone",
+ "تم إنشاء الحركة.": "Movement created.",
+ "تمت إضافة {count} نسخ.": "Added {count} copies.",
+ "منطقة حرة": "Custom zone",
+ "جدار / حاجز": "Wall / barrier",
+ "منصّة": "Platform",
+ "بوابة": "Portal",
+ "هدف": "Objective",
+ "نقطة ظهور": "Spawn point",
+ "إغلاق الشكل": "Close shape",
+ "إزالة آخر نقطة": "Remove last point",
+ "اضغط لتحديد زوايا المنطقة ثم اختر إغلاق الشكل.": "Click the corners of the zone, then select Close shape.",
+ "أضف ثلاث زوايا غير متراصة على خط واحد.": "Add three or more corners that do not lie on one line.",
+ "بدون إطار": "No border",
+ "دليل الساحة": "Arena guides",
+ "أرباع": "Quadrants",
+ "حلقات": "Concentric rings",
+ "ثلاثة مسارات": "Three lanes",
+ "قوالب الساحات": "Arena layouts",
+ "اختر هيكل الساحة.": "Choose the arena layout.",
+ "فارغة": "Blank board",
+ "شبكة 8 × 8": "8 × 8 grid",
+ "ساحة دائرية": "Circular arena",
+ "ساحة بأربع جهات": "Four quadrants",
+ "وضع الشرح": "Presentation",
+ "شرح المخطط": "Present the plan",
+ "الانتقال للشرح عند الوقت الحالي": "Present from the current time",
+ "البداية": "Start",
+ "النهاية": "End",
+ "رجوع {seconds} ث": "Back {seconds} s",
+ "تقديم {seconds} ث": "Forward {seconds} s",
+ "ملء الشاشة": "Full screen",
+ "خروج من ملء الشاشة": "Exit full screen",
+ "القلم": "Pen",
+ "هايلايتر": "Highlighter",
+ "الممحاة": "Eraser",
+ "لون القلم": "Ink color",
+ "حجم القلم": "Ink width",
+ "تراجع الرسم": "Undo ink",
+ "مسح الرسم": "Clear ink",
+ "لقطة مع الرسم": "Snapshot with ink",
+ "استخدم المسافة للتشغيل أو الإيقاف، والسهمين للتقديم والترجيع. يتوقف العرض عندما تبدأ الرسم.": "Press Space to play or pause and use the arrow keys to step. Playback pauses when you start drawing.",
+ "الرسومات مؤقتة أثناء الشرح. احفظ لقطة إذا تبيها مع المخطط.": "Ink stays in the presentation session. Save a snapshot to keep it with the diagram.",
+ "نقاط الشرح": "Chapters",
+ "قفز إلى نقطة شرح": "Jump to a chapter",
+ "عنوان نقطة الشرح": "Chapter title",
+ "ملاحظات الشرح": "Chapter notes",
+ "حفظ عند الوقت الحالي": "Save at current time",
+ "حذف نقطة الشرح الحالية": "Delete current chapter",
+ "أضف عنوانًا أو ملاحظة لنقطة الشرح.": "Add a title or notes for this chapter.",
+ "نقطة شرح": "Chapter",
+ "حد أقصى 100 نقطة شرح.": "Up to 100 chapters are supported.",
+ "تعذّر تفعيل ملء الشاشة.": "Could not open full screen.",
+ "صورة / أيقونة": "Image / icon",
+ "رفع أيقونة العنصر": "Upload element icon",
+ "إزالة الأيقونة": "Remove icon",
+ "تعذّرت قراءة أيقونة العنصر.": "Could not read the element icon.",
+ "اضغط في الساحة لوضع الصورة.": "Click the arena to place the image.",
+ "مشاريعي": "My projects",
+ "المخططات المحفوظة": "Saved plans",
+ "حفظ نسخة هنا": "Save a copy here",
+ "تحديث المحفوظ": "Update saved plan",
+ "اسم المخطط المحفوظ": "Saved plan name",
+ "افتح المحفوظ": "Open saved plan",
+ "حذف المحفوظ": "Delete saved plan",
+ "اضغط مرة ثانية لتأكيد الحذف": "Click again to confirm deletion",
+ "لا توجد مخططات محفوظة في هذا المتصفح.": "No plans are saved in this browser.",
+ "تُخزّن المخططات هنا لهذا المتصفح والجهاز.": "Plans are stored in this browser on this device.",
+ "جاري تحميل المخططات…": "Loading plans…",
+ "تم حفظ المخطط في مشاريعي.": "Plan saved in My projects.",
+ "تعذّر الوصول إلى تخزين المتصفح.": "Browser storage is unavailable.",
+ "سيتم استبدال المخطط المفتوح. يمكنك التراجع إذا احتجت.": "The open plan will be replaced. Use Undo to return to it.",
+ "مراحل الريد": "Raid phases",
+ "إضافة مرحلة": "Add phase",
+ "تعديل مرحلة": "Edit phase",
+ "لتغيير التوقيت مع الأحداث، اسحب المرحلة أو اختر تقديم أو تأخير مرحلة.": "To move the phase together with its events, drag it or choose Retime phase.",
+ "اسم المرحلة": "Phase name",
+ "بداية المرحلة (ث)": "Phase start (s)",
+ "نهاية المرحلة (ث)": "Phase end (s)",
+ "حفظ المرحلة": "Save phase",
+ "تقديم أو تأخير مرحلة": "Retime phase",
+ "نسخ المرحلة": "Copy phase",
+ "حذف علامة المرحلة": "Remove phase marker",
+ "بداية جديدة (ث)": "New start (s)",
+ "انسخ المرحلة بعد نهاية الأصليّة أو في مكان خالٍ.": "Copy the phase after the original or into open timeline space.",
+ "تتداخل المرحلة مع مرحلة أخرى.": "This phase overlaps another phase.",
+ "التوقيت الجديد يصطدم بحركة أو علامة موجودة.": "The new timing conflicts with an existing keyframe or marker.",
+ "المرحلة تتجاوز المؤقتات أو النطاقات المدعومة.": "The phase would put an element or event outside its valid timing range.",
+ "لحذف علامة المرحلة فقط، استخدم زر الحذف أدناه.": "Use the button below to remove the phase marker and keep its events.",
+ "اسحب لتغيير التوقيت، أو اضغط لخيارات المرحلة.": "Drag to retime or click for phase options.",
+ "اسم المرحلة الجديدة": "New phase name",
+ "تم تعديل توقيت المرحلة.": "Phase retimed.",
+ "تم نسخ المرحلة.": "Phase copied.",
+ "المجموعات": "Groups",
+ "المجموعات المحفوظة": "Saved groups",
+ "اسم المجموعة": "Group name",
+ "احفظ التحديد كمجموعة": "Save selection as a group",
+ "اختر المجموعة": "Choose group",
+ "حدد عناصر المجموعة": "Select group elements",
+ "حذف المجموعة": "Remove group",
+ "حدّد العناصر واحفظها باسم لكي تحددها لاحقًا بضغطة واحدة.": "Save a selection by name to select those elements again in one click.",
+ "المجموعة تحتوي على عناصر مقفلة؛ تم تحديد العناصر القابلة للتعديل فقط.": "Only unlocked group elements were selected.",
+ "قفل الطبقة": "Lock layer",
+ "فتح قفل الطبقة": "Unlock layer",
+ "الطبقة مقفلة": "Layer locked",
+ "ربط بعنصر": "Attach to an element",
+ "العنصر المتبوع": "Follow target",
+ "بداية التتبّع (ث)": "Follow start (s)",
+ "نهاية التتبّع (ث)": "Follow end (s)",
+ "إضافة تتبّع": "Add follow",
+ "إزالة": "Remove",
+ "يتبع إزاحة الهدف أثناء النطاق، ثم يثبت عند آخر إزاحة.": "Follows the target's movement in this range, then keeps the last offset.",
+ "اربط عنصرين مختلفين بدون سلسلة دائرية.": "Link two different elements without creating a cycle.",
+ "نطاق التتبع يتداخل مع نطاق آخر لهذا العنصر.": "This follow range overlaps another range for the element.",
+ "لا توجد روابط لهذا العنصر.": "This element has no follow links.",
+ "حفظ الرسم في نقطة الشرح": "Save ink to chapter",
+ "رسومات النقطة": "Chapter ink",
+ "تم حفظ رسم نقطة الشرح.": "Chapter ink saved.",
+ "احفظ الرسم في نقطة الشرح لاسترجاعه لاحقًا، أو احفظ لقطة PNG.": "Save ink to a chapter to show it again later, or save a PNG snapshot.",
+ "حدّد نقطة شرح موجودة أو أضف واحدة لحفظ الرسم.": "Select or create a chapter to save its ink.",
+ "تصدير شرح HTML": "Export interactive HTML",
+ "الشرح التفاعلي": "Interactive presentation",
+ "تم تنزيل الشرح التفاعلي.": "Interactive presentation downloaded.",
+ "انتقل بين نقاط الشرح أو شغّل العرض.": "Jump between chapters or play the presentation."
 };
 let language='ar';
-try{if(localStorage.getItem('raid-planner-language')==='en')language='en';}catch{}
+try{if((viewerMode?document.documentElement.lang:localStorage.getItem('raid-planner-language'))==='en')language='en';}catch{}
 function tr(label,values={}){
  const phrase=language==='en'?(Object.hasOwn(english,label)?english[label]:label):label;
  return phrase.replace(/\{(\w+)\}/g,(match,key)=>values[key]??match);
@@ -265,12 +487,17 @@ const types={
  circle:['دائرة AoE','◯','#ffa55f',125,125],ring:['حلقة Donut','◎','#fd6c86',225,225],
  cone:['مخروط','◔','#e9aa72',220,220],beam:['ليزر','━','#ff7283',260,25],
  arrow:['مسار / سهم','➜','#bfb1ff',162,26],orb:['أورب','◈','#51d7fa',33,33],
- safe:['منطقة آمنة','✚','#65e3c1',85,85],text:['نص','T','#f1e8ff',360,48]
+ safe:['منطقة آمنة','✚','#65e3c1',85,85],text:['نص','T','#f1e8ff',360,48],
+ wall:['جدار / حاجز','━','#a9b8cc',220,30],platform:['منصّة','⬡','#9fc9ef',140,115],
+ portal:['بوابة','◎','#be91ff',70,96],objective:['هدف','⚑','#f7d285',60,60],
+ spawn:['نقطة ظهور','⊕','#70d7ad',54,54],polygon:['منطقة حرة','⬠','#79baff',120,90],sprite:['صورة / أيقونة','▧','#d6c4ef',100,100]
 };
 const roles={melee:'Melee',ranged:'Ranged',tank:'Tank',heal:'Heal',dps:'DPS',none:'—'};
 const fonts={'Segoe UI':'Segoe UI','Tahoma':'Tahoma','Arial':'Arial','Verdana':'Verdana','Georgia':'Georgia','Times New Roman':'Times New Roman','Trebuchet MS':'Trebuchet MS','Consolas':'Consolas'};
 const itemMotions={none:'بدون',warn:'عدّ تنازلي وضربة',pulse:'نبض متكرر',grow:'تمدّد',sweep:'دوران مستمر',jump:'قفزة متكررة',fade:'ظهور تدريجي'};
-const shapeOptions={rect:'مستطيلة',circle:'دائرية',octagon:'ثمانية الأضلاع'};
+const iconTypes=new Set(['player','boss','spawn','objective','sprite']);
+const shapeOptions={rect:'مستطيلة',circle:'دائرية',octagon:'ثمانية الأضلاع',none:'بدون إطار'};
+const arenaGuides={none:'بدون',quadrants:'أرباع',rings:'حلقات',lanes:'ثلاثة مسارات'};
 const colors={safe:'#68e5c5',grid:'#364253',board:'#1b2533',bg:'#101620'};
 const aBox={x:115,y:87,w:730,h:486};
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -278,7 +505,7 @@ const round=n=>Math.round(n*100)/100;
 const copy=structuredClone;
 const id=()=>globalThis.crypto?.randomUUID?.()??Math.random().toString(36).slice(2);
 const at=(x,y,t=0,other={})=>({t,x,y,...other});
-function blank(){return {version:1,title:tr('مشروع جديد'),duration:12,arena:{shape:'rect',grid:true,coords:true,cols:6,rows:6,background:colors.bg,fill:colors.board,line:colors.grid,image:'',imageOpacity:75},items:[]};}
+function blank(){return {version:1,title:tr('مشروع جديد'),duration:12,arena:{shape:'rect',guide:'none',grid:true,coords:true,cols:6,rows:6,background:colors.bg,fill:colors.board,line:colors.grid,image:'',imageOpacity:75},items:[],chapters:[],phases:[],groups:[]};}
 function item(type,x,y,start=0,end=12,opts={}){
  const [name,,color,w,h]=types[type];
  return {id:id(),type,name:tr(name),color,w,h,angle:0,opacity:100,fill:24,start,end,role:'none',text:'',
@@ -375,24 +602,27 @@ function sample(){
 }
 let project=demo(),time=0,selected=null,tool=null,playing=false,loop=true,snap=false,preview=false,drag=null,exportJob=null;
 let past=[],future=[],saveTimer,toastTimer,lastClock=0;
+const groupSelection=new Set();
+let plannerMode=null,boxDrag=null,waypoints=[],placingTemplate=null,pendingSprite=null;
 const stage=$('stage'),ctx=stage.getContext('2d'),tracks=$('tracks');
 let backdrop=null,imageURL='';
 function getSelected(){return project.items.find(x=>x.id===selected);}
 function notify(msg,error=false){const el=$('toast');el.textContent=msg;el.className='toast'+(error?' error':'');el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3600);}
-function dirty(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(storageKey,JSON.stringify(project));}catch{}},300);}
+function dirty(){if(viewerMode)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(storageKey,JSON.stringify(project));}catch{}},300);}
 function checkpoint(){past.push(copy(project));if(past.length>64)past.shift();future=[];}
 function edit(change){checkpoint();change();dirty();refresh();}
-function restore(from,to){if(!from.length)return;pause();to.push(copy(project));project=from.pop();time=clamp(time,0,project.duration);dirty();refresh();}
+function restore(from,to){if(!from.length)return;clearPlanning();pause();to.push(copy(project));project=from.pop();time=clamp(time,0,project.duration);dirty();refresh();}
 function pause(){playing=false;$('play').textContent=tr('▶ تشغيل');}
 function seek(t,fields=true){pause();time=round(clamp(t,0,project.duration));syncClock();draw();if(fields)renderInspector();}
-function loaded(q){pause();project=q;time=0;selected=null;tool=null;preview=false;dirty();refresh();}
-function imageAsset(){if(imageURL===project.arena.image)return;imageURL=project.arena.image;backdrop=null;if(imageURL){const source=imageURL,img=new Image();img.onload=()=>{if(source===imageURL){backdrop=img;draw();}};img.src=source;}}
+function loaded(q){clearPlanning();resetPresentationInk();groupSelection.clear();pause();project=q;time=0;selected=null;tool=null;preview=false;dirty();refresh();}
+function imageAsset(){if(imageURL===project.arena.image)return;imageURL=project.arena.image;backdrop=null;if(imageURL){const source=imageURL,img=new Image();img.onload=()=>{if(source===imageURL){backdrop=img;draw();if($('presentation').open)drawPresentation();}};img.src=source;}}
 function state(o,t){
  const keys=o.keys;let j=keys.findIndex(k=>k.t>t);
  const a=keys[j<0?keys.length-1:Math.max(0,j-1)],b=keys[j<0?keys.length-1:j];
  let f=b.t>a.t?clamp((t-a.t)/(b.t-a.t),0,1):0;
- if(o.ease==='smooth')f=f*f*(3-2*f);
- if(o.ease==='hold')f=0;
+ const easing=a.ease??o.ease;
+ if(easing==='smooth')f=f*f*(3-2*f);
+ if(easing==='hold')f=0;
  const s={};
  for(const k of ['x','y','w','h','angle','opacity','fontSize']){const v=a[k]??o[k],z=b[k]??o[k];s[k]=v+(z-v)*f;}
  return s;
@@ -435,16 +665,37 @@ function paintArena(g){
    for(let i=1;i<a.rows;i++){const Y=y+h*i/a.rows;g.moveTo(x,Y);g.lineTo(x+w,Y);}
    g.stroke();
  }
- g.restore();pathArena(g,a.shape);g.strokeStyle=a.line;g.lineWidth=3;g.stroke();
+ if(a.guide!=='none'){
+   g.strokeStyle=a.line;g.lineWidth=2;g.setLineDash([8,7]);
+   g.beginPath();
+   if(a.guide==='rings'){
+     for(const ratio of [.22,.58,.86]){
+       const radius=h*ratio/2;g.moveTo(x+w/2+radius,y+h/2);g.arc(x+w/2,y+h/2,radius,0,Math.PI*2);
+     }
+   }else{
+     for(const f of a.guide==='lanes'?[1/3,2/3]:[.5]){g.moveTo(x,y+h*f);g.lineTo(x+w,y+h*f);}
+     if(a.guide==='quadrants'){g.moveTo(x+w/2,y);g.lineTo(x+w/2,y+h);}
+   }
+   g.stroke();
+ }
+ g.restore();if(a.shape!=='none'){pathArena(g,a.shape);g.strokeStyle=a.line;g.lineWidth=3;g.stroke();}
  if(a.grid&&a.coords&&a.shape!=='circle'){
    for(let i=0;i<a.cols;i++)fillText(g,String.fromCharCode(65+i),x+w*(i+.5)/a.cols,y-15,{color:'#9aa9be',size:12});
    for(let i=0;i<a.rows;i++)fillText(g,i+1,x-18,y+h*(i+.5)/a.rows,{color:'#9aa9be',size:12});
  }
 }
 function ellipse(g,w,h){g.ellipse(0,0,w/2,h/2,0,0,Math.PI*2);}
+const polygonDefault=[[-.5,-.4],[.5,-.3],[.36,.5],[-.42,.35]];
+const platformPoints=Array.from({length:6},(_,i)=>[.5*Math.cos(i*Math.PI/3),.5*Math.sin(i*Math.PI/3)]);
+const objectivePoints=[[0,-.5],[.5,0],[0,.5],[-.5,0]];
+function outlinePoints(o){
+ return o.type==='polygon'?o.points??polygonDefault:o.type==='platform'?platformPoints:o.type==='objective'?objectivePoints:null;
+}
 function shapePath(g,o,w,h){
  g.beginPath();
- if(['circle','orb','player','boss'].includes(o.type))ellipse(g,w,h);
+ const points=outlinePoints(o);
+ if(points){points.forEach(([x,y],i)=>i?g.lineTo(x*w,y*h):g.moveTo(x*w,y*h));g.closePath();}
+ else if(['circle','orb','player','boss','portal','spawn'].includes(o.type))ellipse(g,w,h);
  else if(o.type==='ring'){
    ellipse(g,w,h);const r=o.inner/100;g.moveTo(w*r/2,0);ellipse(g,w*r,h*r);
  }else if(o.type==='cone'){
@@ -467,15 +718,22 @@ function paintItem(g,o,s){
    const solid=['player','boss','orb'].includes(style);
    g.lineWidth=solid?2.7:2.4;g.strokeStyle=solid?alpha(color,.9):alpha(color,.84);
    if(o.dash)g.setLineDash([7,5]);
-   if(['beam','orb','safe','boss'].includes(style)){g.shadowColor=color;g.shadowBlur=style==='orb'?17:8;}
+   if(['beam','orb','safe','boss','portal'].includes(style)){g.shadowColor=color;g.shadowBlur=style==='orb'?17:8;}
    shapePath(g,o,w,h);
    g.fillStyle=style==='player'?color:alpha(color,solid?.32:o.fill/100);g.fill('evenodd');g.stroke();
    g.setLineDash([]);g.shadowBlur=0;
    if(style==='orb'){g.beginPath();ellipse(g,w*.49,h*.49);g.fillStyle=color;g.fill();}
-   if(style==='boss'){fillText(g,'✦',0,0,{size:Math.min(w,h)*.62,color});}
+   const symbol={boss:'✦',portal:'◎',spawn:'⊕',objective:'⚑',sprite:'▧'}[style];
+   const graphic=o.icon?elementIcons.get(o.icon)?.image:null;
+   if(graphic?.naturalWidth){
+     const pad=style==='sprite'?1:.72;
+     const scale=Math.min(w*pad/graphic.naturalWidth,h*pad/graphic.naturalHeight);
+     const dw=graphic.naturalWidth*scale,dh=graphic.naturalHeight*scale;
+     g.drawImage(graphic,-dw/2,-dh/2,dw,dh);
+   }else if(symbol)fillText(g,symbol,0,0,{size:Math.min(w,h)*.56,color});
    const label=o.text||(style==='player'?o.role==='none'?'•':roles[o.role]:'');
    if(label){
-     const yLabel=style==='orb'?h/2+12:style==='boss'?h/2+14:0;
+     const yLabel=style==='orb'||symbol||graphic?.naturalWidth?h/2+13:0;
      fillText(g,label,0,yLabel,{color:style==='player'?'#151525':color,size:style==='player'?Math.min(16,h*.43):13,max:style==='player'?w*.92:Math.max(w,90)});
    }
  }
@@ -554,18 +812,23 @@ function paintSelection(g,o,s){
 }
 function render(g,t,editing=false){
  paintArena(g);
- const picked=editing?getSelected():null;
+ const picked=editing?getSelected():null,worldCache=new Map();
  for(const o of project.items){
    if(!visible(o,t)&&o!==picked)continue;
    const s=state(o,t),shown=visible(o,t);
    if(!shown)s.opacity=Math.min(s.opacity,35);
    const posed=shown?motionState(o,s,t):s;
-   paintItem(g,o,posed);
-   if(shown&&o.motion==='warn')paintWarning(g,o,posed,t);
+   const rendered=movedByFollow(o,posed,t,worldCache);
+   paintItem(g,o,rendered);
+   if(shown&&o.motion==='warn')paintWarning(g,o,rendered,t);
  }
- if(picked)paintSelection(g,picked,state(picked,t));
+ if(picked&&!picked.locked&&(!groupSelection.size||groupSelection.size===1)&&!plannerMode)paintSelection(g,picked,physicalState(picked,t,worldCache));
 }
-function draw(){render(ctx,time,!preview&&!playing);}
+function draw(){
+ const editing=!preview&&!playing;
+ render(ctx,time,editing);
+ if(editing)paintPlanning();
+}
 const opt=(data,value)=>Object.entries(data).map(([k,label])=>{const e=new Option(tr(label),k);e.selected=String(value)===k;return e;});
 function field(root,label,value,kind,change,opts={}){
  const l=document.createElement('label'),e=document.createElement(opts.choices?'select':kind==='textarea'?'textarea':'input');
@@ -589,6 +852,16 @@ function renderInspector(){
  const o=getSelected();$('noSelection').hidden=!!o;$('elementProps').hidden=!o;$('selectedType').textContent=o?tr(types[o.type][0]):'';
  if(!o)return;
  const root=$('propFields'),s=state(o,time);root.replaceChildren();
+ if(iconTypes.has(o.type)){
+   const row=document.createElement('div');row.className='row wrap full';
+   const upload=document.createElement('button');upload.textContent=tr('رفع أيقونة العنصر');
+   upload.onclick=()=>pickIcon({id:o.id});row.append(upload);
+   if(o.icon){
+     const clear=document.createElement('button');clear.textContent=tr('إزالة الأيقونة');
+     clear.onclick=()=>edit(()=>delete o.icon);row.append(clear);
+   }
+   root.append(row);
+ }
  const add=(label,k,kind,opts={})=>field(root,label,o[k],kind,v=>{
    edit(()=>{
     if(k==='start'){o.start=Math.min(v,o.end-.01);return;}
@@ -598,7 +871,7 @@ function renderInspector(){
  },{key:k,...opts});
  const transform=(label,k,min,max)=>field(root,label,round(s[k]),'number',v=>edit(()=>setKey(o,time,{[k]:v})),{key:k,min,max,step:.1});
  add('اسم الطبقة','name','text',{full:true,maxLength:65});
- if(['player','boss','orb','tile','safe','text'].includes(o.type))add(o.type==='text'?'النص العربي / الإنجليزي':'النص على الساحة','text','textarea',{full:true});
+ if(['player','boss','orb','tile','safe','text','wall','platform','portal','objective','spawn','polygon','sprite'].includes(o.type))add(o.type==='text'?'النص العربي / الإنجليزي':'النص على الساحة','text','textarea',{full:true});
  if(o.type==='player')add('الدور','role','text',{choices:roles});
  add('اللون','color','color');
  if(o.type==='text'){
@@ -618,19 +891,25 @@ function renderInspector(){
  transform(o.type==='text'?'عرض النص':'العرض','w',6,1600);
  if(o.type!=='text')transform('الارتفاع','h',6,1200);
  transform('الدوران °','angle',-1080,1080);transform('الشفافية %','opacity',0,100);
- if(['tile','rect','circle','ring','cone','beam','safe'].includes(o.type))add('تعبئة اللون %','fill','number',{min:0,max:100,step:1});
+ if(['tile','rect','circle','ring','cone','beam','safe','wall','platform','portal','objective','spawn','polygon'].includes(o.type))add('تعبئة اللون %','fill','number',{min:0,max:100,step:1});
  if(!['text','orb','player','boss'].includes(o.type))add('حد متقطّع','dash','checkbox');
  if(o.type==='ring')add('الفراغ الداخلي %','inner','number',{min:5,max:95,step:1});
  if(o.type==='cone')add('زاوية المخروط °','arc','number',{min:5,max:360,step:1});
  add('وقت الظهور (ث)','start','number',{min:0,max:project.duration-.01,step:.01});
  add('وقت الاختفاء (ث)','end','number',{min:.01,max:project.duration,step:.01});
  add('الحركة بين النقاط','ease','text',{choices:{smooth:'ناعمة',linear:'ثابتة السرعة',hold:'انتقال فوري'},full:true});
+ if(o.locked){
+   const msg=document.createElement('p');msg.className='note muted full';msg.textContent=tr('الطبقة مقفلة');root.prepend(msg);
+   for(const el of root.querySelectorAll('input,button,textarea,select'))el.disabled=true;
+ }
+ for(const id of ['delete','addKey','follow'])$(id).disabled=!!o.locked;
  syncKeyActions();
 }
 function arenaInspector(){
  const root=$('arenaFields'),a=project.arena;root.replaceChildren();
  const add=(label,k,kind,opts={})=>field(root,label,a[k],kind,v=>edit(()=>a[k]=v),{key:k,...opts});
  add('شكل الساحة','shape','text',{choices:shapeOptions,full:true});
+ add('دليل الساحة','guide','text',{choices:arenaGuides,full:true});
  add('إظهار الشبكة','grid','checkbox');add('إحداثيات الشبكة','coords','checkbox');
  add('الأعمدة','cols','number',{min:1,max:20,step:1});add('الصفوف','rows','number',{min:1,max:20,step:1});
  add('خلفية المشهد','background','color');add('لون الساحة','fill','color');add('لون الشبكة','line','color');
@@ -643,27 +922,35 @@ function toolPanel(){
  $('modeLabel').textContent=preview?tr('• عرض فقط'):tool?tr('• إضافة {type}',{type}):'';
  $('toolHelp').textContent=tool?tr('أضف {type} بكل ضغطة. اضغط Esc أو V للعودة للتحديد.',{type}):tr('اسحب العنصر لتحريكه أو زواياه لتغيير حجمه. اسحب ↻ للتدوير، واضغط ⧉ للنسخ أو × للحذف.');
  $('preview').classList.toggle('active',preview);stage.classList.toggle('placing',!!tool&&!preview);if(!drag)stage.style.cursor='';
- for(const b of $('toolGrid').children)b.classList.toggle('active',b.dataset.type===tool);
+ for(const b of $('toolGrid').children)b.classList.toggle('active',b.dataset.type===tool||b.dataset.type==='polygon'&&plannerMode==='polygon'||b.dataset.type==='sprite'&&plannerMode==='sprite');
 }
 function choose(o,atTime){
+ clearPlanning();groupSelection.clear();
  selected=o?.id??null;tool=null;
  if(atTime!=null)seek(atTime,false);
- renderLayers();renderTracks();renderInspector();toolPanel();draw();
+ renderLayers();renderTracks();renderInspector();toolPanel();updatePlanning();draw();
 }
 function renderLayers(){
  const root=$('layers');root.replaceChildren();$('layerCount').textContent=project.items.length;
  if(!project.items.length){const empty=document.createElement('small');empty.textContent=tr('أضف عنصرًا إلى الساحة.');root.append(empty);}
  for(const o of [...project.items].reverse()){
    const b=document.createElement('button'),d=document.createElement('span'),n=document.createElement('span');
-   b.className='layer'+(o.id===selected?' active':'');b.dataset.id=o.id;d.className='dot';d.style.background=o.color;n.textContent=o.name;
-   b.append(d,n);b.onclick=()=>choose(o);root.append(b);
+   b.className='layer'+(o.id===selected||groupSelection.has(o.id)?' active':'');b.dataset.id=o.id;d.className='dot';d.style.background=o.color;n.textContent=o.name;
+   b.append(d,n);b.onclick=()=>choose(o);
+   const row=document.createElement('div');row.className='layer-row';
+   const lock=document.createElement('button');lock.type='button';lock.className='layer-lock';
+   lock.textContent=o.locked?'🔒':'🔓';
+   lock.title=tr(o.locked?'فتح قفل الطبقة':'قفل الطبقة');lock.setAttribute('aria-label',lock.title+' · '+o.name);
+   lock.setAttribute('aria-pressed',String(!!o.locked));
+   lock.onclick=()=>edit(()=>{o.locked=!o.locked;if(o.locked)groupSelection.delete(o.id);});
+   row.append(b,lock);root.append(row);
  }
  const pos=project.items.findIndex(o=>o.id===selected);
- $('raise').disabled=pos<0||pos===project.items.length-1;$('lower').disabled=pos<=0;
+ $('raise').disabled=pos<0||pos===project.items.length-1||project.items[pos]?.locked;$('lower').disabled=pos<=0||project.items[pos]?.locked;
 }
 function syncKeyActions(){
  const o=getSelected(),hasKey=!!(o&&keyAt(o,time));
- const disabled=playing||!hasKey||o.keys.length<=1;
+ const disabled=playing||!hasKey||o.locked||o.keys.length<=1;
  $('removeKey').disabled=disabled;
  $('timelineRemoveKey').disabled=disabled;
  $('timelineRemoveKey').title=tr(hasKey&&o.keys.length===1?'يحتاج العنصر إلى نقطة واحدة على الأقل':'حذف نقطة الحركة المحددة (Delete)');
@@ -677,7 +964,8 @@ function syncClock(){
  syncKeyActions();
 }
 function selectTrack(o,line){
- selected=o.id;tool=null;renderLayers();toolPanel();
+ clearPlanning();groupSelection.clear();
+ selected=o.id;tool=null;renderLayers();toolPanel();updatePlanning();
  for(const row of tracks.querySelectorAll('.trackrow'))row.classList.toggle('selected',row===line.parentElement);
 }
 function freeKeyTime(o,key,target,direction){
@@ -711,7 +999,7 @@ function registerKey(b,line,o,key){
  }
  label();
  b.onpointerdown=e=>{
-   if(e.button!==0||gesture)return;
+   if(e.button!==0||gesture||o.locked)return;
    const {width}=line.getBoundingClientRect();
    if(!width)return;
    gesture={id:e.pointerId,x:e.clientX,from:key.t,width,moved:false};
@@ -735,7 +1023,7 @@ function renderTracks(){
  const top=tracks.scrollTop;tracks.replaceChildren();
  function row(label,o){
    const r=document.createElement('div'),l=document.createElement(o?'button':'span'),t=document.createElement('div'),p=document.createElement('span');
-   r.className='trackrow'+(!o?' ruler':o.id===selected?' selected':'');
+   r.className='trackrow'+(!o?' ruler':o.id===selected||groupSelection.has(o.id)?' selected':'');
    l.className='tracklabel';l.textContent=label;l.dir='auto';l.title=label;
    t.className='trackline';p.className='position';t.append(p);r.append(l,t);tracks.append(r);
    let scrubbing=false;
@@ -754,25 +1042,34 @@ function renderTracks(){
  for(let i=0;i<=10;i++){
    const tick=document.createElement('span');tick.className='tick';tick.style.left=(i===0?1.5:i===10?98:10*i)+'%';tick.textContent=round(i*project.duration/10);ruler.append(tick);
  }
+ renderPhaseLane(row(tr('مراحل الريد'),null));
  for(const o of [...project.items].reverse()){
    const line=row(o.name,o),clip=document.createElement('span');
    clip.className='clip';clip.style.left=o.start/project.duration*100+'%';clip.style.width=(o.end-o.start)/project.duration*100+'%';clip.style.background=o.color;line.append(clip);
    for(const k of o.keys){
-     const b=document.createElement('button');b.className='key';b.dataset.id=o.id;
+     const b=document.createElement('button');b.className='key';b.dataset.id=o.id;b.disabled=!!o.locked;
      registerKey(b,line,o,k);line.append(b);
    }
  }
  tracks.scrollTop=top;syncClock();
 }
 function refresh(){
- imageAsset();$('projectName').value=project.title;$('duration').value=project.duration;
+ for(const id of groupSelection)if(!project.items.some(o=>o.id===id))groupSelection.delete(id);
+ imageAsset();syncElementIcons();$('projectName').value=project.title;$('duration').value=project.duration;
  $('undo').disabled=!past.length;$('redo').disabled=!future.length;
- toolPanel();arenaInspector();renderLayers();renderTracks();renderInspector();draw();
+ toolPanel();updatePlanning();arenaInspector();renderLayers();renderTracks();renderInspector();draw();
 }
 for(const [type,[name,glyph]] of Object.entries(types)){
  const b=document.createElement('button'),s=document.createElement('span');
  b.dataset.type=type;s.className='glyph';s.textContent=glyph;s.setAttribute('aria-hidden','true');b.append(s,tr(name));
- b.onclick=()=>{pause();tool=tool===type?null:type;preview=false;toolPanel();draw();};$('toolGrid').append(b);
+ b.onclick=()=>{
+   if(type==='sprite'){pickIcon({place:true});return;}
+   if(type==='polygon'){
+     if(plannerMode==='polygon')$('selectTool').click();else beginPlanning('polygon');
+     return;
+   }
+   pause();clearPlanning();groupSelection.clear();tool=tool===type?null:type;preview=false;refresh();
+ };$('toolGrid').append(b);
 }
 function choosePosition(x,y,force=false){
  if(!snap&&!force)return {x:round(x),y:round(y)};
@@ -781,8 +1078,18 @@ function choosePosition(x,y,force=false){
 }
 function pointer(e){const r=stage.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
 function hit(o,p){
- const s=state(o,time),{x,y}=localPoint(p,s);
- if(['player','boss','orb','circle','ring'].includes(o.type))return (x/(s.w/2+5))**2+(y/(s.h/2+5))**2<=1;
+ const s=physicalState(o,time),{x,y}=localPoint(p,s);
+ const points=outlinePoints(o);
+ if(points){
+   const u=x/s.w,v=y/s.h;
+   let inside=false;
+   for(let i=0,j=points.length-1;i<points.length;j=i++){
+     const [a,b]=points[i],[c,d]=points[j];
+     if((b>v)!==(d>v)&&u<(c-a)*(v-b)/(d-b)+a)inside=!inside;
+   }
+   return inside;
+ }
+ if(['player','boss','orb','circle','ring','portal','spawn'].includes(o.type))return (x/(s.w/2+5))**2+(y/(s.h/2+5))**2<=1;
  if(o.type==='cone')return x>=-5&&(x/(s.w/2+5))**2+(y/(s.h/2+5))**2<=1&&Math.abs(Math.atan2(y/s.h,x/s.w))<=o.arc*Math.PI/360+.12;
  return Math.abs(x)<=s.w/2+5&&Math.abs(y)<=boxHeight(o,s)/2+5;
 }
@@ -822,20 +1129,21 @@ function resizeItem(o,s,corner,dx,dy,proportional){
  };
 }
 function itemAt(p,current){
- return [...project.items].reverse().find(o=>visible(o,time)&&hit(o,p))??(current&&hit(current,p)?current:null);
+ return project.items.findLast(o=>!o.locked&&visible(o,time)&&hit(o,p))??(current&&!current.locked&&hit(current,p)?current:null);
 }
 stage.onpointerdown=e=>{
  if(e.button!==0||preview||exportJob||drag)return;
  const p=pointer(e);pause();time=round(time);stage.focus();
- const current=getSelected(),s=current&&state(current,time);
- const action=current&&quickActionAt(current,s,p),corner=!action&&current&&handleAt(current,s,p);
+ if(plannerMode){plannerPointerDown(e,p);return;}
+ const current=getSelected(),s=current&&!current.locked&&physicalState(current,time);
+ const action=s&&quickActionAt(current,s,p),corner=!action&&s&&handleAt(current,s,p);
  if(action==='delete'||action==='duplicate'){
    drag={o:current,action,id:e.pointerId};
    stage.setPointerCapture(e.pointerId);
    return;
  }
  if(action==='rotate'||corner){
-   drag={o:current,action,corner,origin:s,pointer:p,id:e.pointerId,changed:false,rotation:0,
+   drag={o:current,action,corner,origin:state(current,time),center:s,pointer:p,id:e.pointerId,changed:false,rotation:0,
      lastAngle:Math.atan2(p.y-s.y,p.x-s.x)};
    stage.style.cursor=corner?resizeCursor(corner,s):'grabbing';
    stage.setPointerCapture(e.pointerId);
@@ -862,9 +1170,10 @@ stage.onpointerdown=e=>{
 };
 stage.onpointermove=e=>{
  const p=pointer(e);
+ if(plannerMode){if(boxDrag?.id===e.pointerId){boxDrag.to=p;draw();}return;}
  if(!drag){
    if(preview||playing||exportJob){stage.style.cursor='';return;}
-   const o=getSelected(),s=o&&state(o,time),action=o&&quickActionAt(o,s,p),corner=o&&handleAt(o,s,p);
+   const o=getSelected(),s=o&&!o.locked&&physicalState(o,time),action=s&&quickActionAt(o,s,p),corner=s&&handleAt(o,s,p);
    stage.title=action?tr({delete:'حذف العنصر',duplicate:'نسخ العنصر',rotate:'اسحب للتدوير'}[action]):'';
    stage.style.cursor=action==='rotate'?'grab':action?'pointer':corner?resizeCursor(corner,s):!tool&&itemAt(p,o)?'move':'';
    return;
@@ -877,7 +1186,7 @@ stage.onpointermove=e=>{
  }
  let changes;
  if(action==='rotate'){
-   const angle=Math.atan2(p.y-origin.y,p.x-origin.x),diff=angle-drag.lastAngle;
+   const angle=Math.atan2(p.y-drag.center.y,p.x-drag.center.x),diff=angle-drag.lastAngle;
    drag.rotation+=Math.atan2(Math.sin(diff),Math.cos(diff))*180/Math.PI;
    drag.lastAngle=angle;
    const target=origin.angle+drag.rotation;
@@ -889,24 +1198,26 @@ stage.onpointermove=e=>{
  setKey(o,time,changes);draw();
 };
 stage.onpointerup=e=>{
+ if(boxDrag?.id===e.pointerId){finishBox(pointer(e),e.shiftKey);return;}
  if(!drag||drag.id!==e.pointerId)return;
  const {o,action}=drag;
- if((action==='delete'||action==='duplicate')&&quickActionAt(o,state(o,time),pointer(e))===action)$(action).click();
+ if((action==='delete'||action==='duplicate')&&quickActionAt(o,physicalState(o,time),pointer(e))===action)$(action).click();
 };
 stage.onlostpointercapture=e=>{
+ if(boxDrag?.id===e.pointerId){boxDrag=null;draw();}
  if(!drag||e.pointerId!==drag.id)return;
  const changed=drag.changed;drag=null;stage.style.cursor='';
  if(changed){dirty();refresh();}
 };
 stage.onpointerleave=()=>{stage.title='';if(!drag)stage.style.cursor='';};
-$('selectTool').onclick=()=>{tool=null;toolPanel();};
-$('preview').onclick=()=>{preview=!preview;toolPanel();draw();};
+$('selectTool').onclick=()=>{tool=null;clearPlanning();toolPanel();updatePlanning();draw();};
+$('preview').onclick=()=>{clearPlanning();preview=!preview;toolPanel();updatePlanning();draw();};
 $('snap').onclick=()=>{snap=!snap;$('snap').setAttribute('aria-pressed',snap);};
 $('loop').onclick=()=>{loop=!loop;$('loop').setAttribute('aria-pressed',loop);};
 $('undo').onclick=()=>restore(past,future);$('redo').onclick=()=>restore(future,past);
 $('reset').onclick=()=>seek(0);
 $('currentTime').onchange=e=>{seek(Number(e.target.value)||0);e.target.value=time.toFixed(2);};
-function togglePlay(){if(exportJob)return;if(playing){pause();renderInspector();draw();return;}if(time>=project.duration)time=0;playing=true;$('play').textContent=tr('❚❚ إيقاف');lastClock=performance.now();}
+function togglePlay(){if(exportJob)return;if(plannerMode){clearPlanning();updatePlanning();}if(playing){pause();renderInspector();draw();return;}if(time>=project.duration)time=0;playing=true;$('play').textContent=tr('❚❚ إيقاف');lastClock=performance.now();}
 $('play').onclick=togglePlay;
 function animation(now){
  if(playing){
@@ -918,25 +1229,32 @@ function animation(now){
 }
 function reorder(dir){
  const i=project.items.findIndex(o=>o.id===selected),j=i+dir;
- if(i>=0&&j>=0&&j<project.items.length)edit(()=>{[project.items[i],project.items[j]]=[project.items[j],project.items[i]];});
+ if(i>=0&&!project.items[i].locked&&j>=0&&j<project.items.length)edit(()=>{[project.items[i],project.items[j]]=[project.items[j],project.items[i]];});
 }
 $('raise').onclick=()=>reorder(1);$('lower').onclick=()=>reorder(-1);
-$('addKey').onclick=()=>{const o=getSelected();if(o){pause();edit(()=>setKey(o,time));}};
+$('addKey').onclick=()=>{const o=getSelected();if(o&&!o.locked){pause();edit(()=>setKey(o,time));}};
 function removeKey(){
  const o=getSelected(),k=o&&keyAt(o,time);
- if(!k||o.keys.length<=1||playing)return;
+ if(!k||o.locked||o.keys.length<=1||playing)return;
  const fromTimeline=tracks.contains(document.activeElement)||document.activeElement===$('timelineRemoveKey');
  edit(()=>o.keys.splice(o.keys.indexOf(k),1));
  if(fromTimeline)tracks.focus({preventScroll:true});
 }
 $('removeKey').onclick=removeKey;
 $('timelineRemoveKey').onclick=removeKey;
-$('delete').onclick=()=>{const o=getSelected();if(o)edit(()=>{project.items.splice(project.items.indexOf(o),1);selected=null;});};
+$('delete').onclick=()=>{
+ const o=getSelected();if(!o||o.locked)return;
+ edit(()=>{
+   project.items.splice(project.items.indexOf(o),1);selected=null;groupSelection.delete(o.id);
+   for(const g of project.groups)g.members=g.members.filter(id=>id!==o.id);
+   for(const item of project.items)if(item.follows)item.follows=item.follows.filter(link=>link.parent!==o.id);
+ });
+};
 function duplicateSelected(){
  const o=getSelected();
  if(!o)return;
  if(project.items.length>=400){notify(tr('وصل المشروع إلى الحد الأقصى البالغ 400 عنصر.'),true);return;}
- const d=copy(o);d.id=id();
+ const d=copy(o);d.id=id();d.locked=false;
  const suffix=' ('+tr('نسخة')+')';d.name=d.name.slice(0,65-suffix.length)+suffix;
  const offset=(axis,limit)=>{
    const values=d.keys.map(key=>key[axis]);
@@ -965,7 +1283,8 @@ $('projectName').onchange=e=>{const name=e.target.value.trim()||tr('مشروع �
 function swap(next){checkpoint();loaded(next);}
 $('newProject').onclick=()=>swap(blank());$('sample').onclick=()=>swap(sample());
 document.addEventListener('keydown',e=>{
- if($('exportDialog').open)return;
+ if($('exportDialog').open||$('planningDialog').open||$('presentation').open||$('projectsDialog').open)return;
+ if(e.key==='Escape'&&plannerMode){$('selectTool').click();return;}
  if(e.key==='Escape'&&tool){$('selectTool').click();return;}
  if(e.target.closest('input,textarea,select,dialog'))return;
  if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();togglePlay();}
@@ -992,8 +1311,19 @@ function parseProject(raw){
  const col=(v,f)=>typeof v==='string'&&/^#[\da-f]{6}$/i.test(v)?v:f;
  const string=(v,f,n)=>typeof v==='string'?v.slice(0,n):f;
  q.title=string(raw.title,q.title,60);q.duration=number(raw.duration,12,1,120);
+ if(Array.isArray(raw.chapters)){
+   const chapters=new Map();
+   for(const c of raw.chapters.slice(0,100)){
+     if(!c||!Number.isFinite(c.t))continue;
+     const t=round(clamp(c.t,0,120)),title=string(c.title,'',100),notes=string(c.notes,'',1200);
+     if(title.trim()||notes.trim())chapters.set(t,{t,title,notes,ink:validatedInk(c.ink)});
+   }
+   q.chapters=[...chapters.values()].sort((a,b)=>a.t-b.t);
+ }
+ const parsedIds=new Set(),refs=new Map();
  const a=q.arena,r=raw.arena;
  if(Object.hasOwn(shapeOptions,r.shape))a.shape=r.shape;
+ if(Object.hasOwn(arenaGuides,r.guide))a.guide=r.guide;
  for(const k of ['grid','coords'])if(typeof r[k]==='boolean')a[k]=r[k];
  for(const k of ['cols','rows'])a[k]=Math.round(number(r[k],6,1,20));
  for(const k of ['background','fill','line'])a[k]=col(r[k],a[k]);
@@ -1002,7 +1332,15 @@ function parseProject(raw){
  for(const v of raw.items){
    if(!v||!Object.hasOwn(types,v.type)||!Array.isArray(v.keys)||!v.keys.length||v.keys.length>500)throw Error(tr('في المشروع عنصر غير صالح.'));
    const o=item(v.type,W/2,H/2,0,q.duration);
+   if(typeof v.id==='string'&&v.id.length>0&&v.id.length<=80&&!parsedIds.has(v.id))o.id=v.id;
+   parsedIds.add(o.id);refs.set(o.id,v);
+   o.locked=v.locked===true;
    o.name=string(v.name,o.name,65);o.text=string(v.text,'',1000);
+   if(iconTypes.has(o.type)&&typeof v.icon==='string'&&v.icon.length<=480000&&/^data:image\/(?:png|webp);base64,[a-z\d+/]+=*$/i.test(v.icon))o.icon=v.icon;
+   if(o.type==='polygon'&&Array.isArray(v.points)&&v.points.length>=3&&v.points.length<=100&&
+     v.points.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(Number.isFinite))){
+     o.points=v.points.map(pair=>pair.map(x=>clamp(x,-.5,.5)));
+   }
    for(const k of ['color','effectColor'])o[k]=col(v[k],o[k]);
    for(const [k,min,max] of [['w',6,1600],['h',6,1200],['angle',-1080,1080],['opacity',0,100],['fill',0,100],['fontSize',8,110],['glow',1,40],['inner',5,95],['arc',5,360]])o[k]=number(v[k],o[k],min,max);
    for(const [k,values] of Object.entries({font:Object.keys(fonts),role:Object.keys(roles),weight:['400','700','900'],dir:['auto','rtl','ltr'],align:['center','left','right'],effect:['none','shadow','glow','outline'],ease:['smooth','linear','hold']}))if(values.includes(v[k]))o[k]=v[k];
@@ -1014,10 +1352,12 @@ function parseProject(raw){
      if(!k||!Number.isFinite(k.t)||!Number.isFinite(k.x)||!Number.isFinite(k.y))throw Error(tr('في المشروع نقطة حركة غير صالحة.'));
      const key=at(number(k.x,W/2,0,W),number(k.y,H/2,0,H),round(clamp(k.t,0,q.duration)));
      for(const [prop,min,max] of [['w',6,1600],['h',6,1200],['angle',-1080,1080],['opacity',0,100],['fontSize',8,110]])if(Number.isFinite(k[prop]))key[prop]=number(k[prop],o[prop],min,max);
+     if(['smooth','linear','hold'].includes(k.ease))key.ease=k.ease;
      keys.set(key.t,key);
    }
    o.keys=[...keys.values()].sort((a,b)=>a.t-b.t);q.items.push(o);
  }
+ restoreOrganization(q,raw,refs);
  return q;
 }
 function download(blob,ext){
@@ -1155,8 +1495,9 @@ async function makeVideo(canvas,g,fps,job){
 }
 const dialog=$('exportDialog');
 function exportHint(){
- const value=$('exportFormat').value;$('exportFPS').disabled=value==='png';
- $('exportHint').textContent=value==='video'?tr('صيغة MP4 عند توفرها في المتصفح، وإلا WebM. يستغرق التسجيل مدة المشهد.'):value==='gif'?tr('يستخدم GIF إعداد التكرار من الخط الزمني. المقاس الأصغر أسهل للمشاركة.'):tr('تصدير وقت المعاينة الحالي كصورة.');
+ const value=$('exportFormat').value;
+ $('exportFPS').disabled=value==='png'||value==='html';$('exportWidth').disabled=value==='html';
+ $('exportHint').textContent=value==='html'?tr('انتقل بين نقاط الشرح أو شغّل العرض.'):value==='video'?tr('صيغة MP4 عند توفرها في المتصفح، وإلا WebM. يستغرق التسجيل مدة المشهد.'):value==='gif'?tr('يستخدم GIF إعداد التكرار من الخط الزمني. المقاس الأصغر أسهل للمشاركة.'):tr('تصدير وقت المعاينة الحالي كصورة.');
 }
 $('exportFormat').onchange=exportHint;
 $('showExport').onclick=()=>{pause();renderInspector();draw();exportHint();$('exportStatus').textContent='';dialog.showModal();};
@@ -1164,11 +1505,15 @@ $('closeExport').onclick=()=>{if(exportJob){exportJob.cancelled=true;return;}dia
 dialog.oncancel=e=>{if(exportJob){e.preventDefault();exportJob.cancelled=true;}};
 $('runExport').onclick=async()=>{
  if(exportJob)return;
+ if($('exportFormat').value==='html'){
+   exportInteractive();$('exportStatus').textContent=tr('تم تنزيل الشرح التفاعلي.');return;
+ }
  const job={cancelled:false},kind=$('exportFormat').value,fps=Number($('exportFPS').value);
  exportJob=job;$('closeExport').textContent=tr('إلغاء');$('exportProgress').hidden=false;
  const controls=['runExport','exportFormat','exportWidth','exportFPS'];controls.forEach(key=>$(key).disabled=true);
  progress(0,tr('تجهيز المشهد…'));
  try{
+   await Promise.all([...elementIcons.values()].map(asset=>asset.ready));cancelled(job);
    const {canvas,g}=exportCanvas(Number($('exportWidth').value));let result;
    if(kind==='gif')result=await makeGIF(canvas,g,fps,job);
    else if(kind==='video')result=await makeVideo(canvas,g,fps,job);
@@ -1177,8 +1522,1130 @@ $('runExport').onclick=async()=>{
  }catch(e){progress(0,e.message||tr('تعذّر التصدير.'));}
  finally{exportJob=null;controls.forEach(key=>$(key).disabled=false);$('closeExport').textContent=tr('إغلاق');exportHint();}
 };
-try{const saved=localStorage.getItem(storageKey);if(saved)project=parseProject(JSON.parse(saved));}catch{}
-localize();refresh();requestAnimationFrame(animation);
+
+const planningDialog=$('planningDialog'),templateKey='raid-planner-templates-v1';
+let templates=[];
+
+function itemById(id,items=project.items){return items.find(o=>o.id===id);}
+function reaches(item,target,items,seen=new Set()){
+ if(!item||seen.has(item.id))return false;
+ if(item.id===target)return true;
+ seen.add(item.id);return (item.follows??[]).some(link=>reaches(itemById(link.parent,items),target,items,seen));
+}
+function restoreOrganization(q,raw,refs){
+ if(Array.isArray(raw.groups)){
+   q.groups=raw.groups.slice(0,100).flatMap(g=>{
+     if(!g||typeof g.name!=='string'||!g.name.trim()||!Array.isArray(g.members))return [];
+     const members=[...new Set(g.members.filter(id=>refs.has(id)))];
+     return members.length?[{name:g.name.slice(0,65),members}]:[];
+   });
+ }
+ if(Array.isArray(raw.phases)){
+   for(const phase of raw.phases.slice(0,100)){
+     if(!phase||typeof phase.name!=='string'||!phase.name.trim()||!Number.isFinite(phase.start)||!Number.isFinite(phase.end))continue;
+     const start=round(phase.start),end=round(phase.end);
+     if(start>=0&&end>start&&end<=120&&!q.phases.some(p=>p.start<end&&p.end>start))q.phases.push({id:id(),name:phase.name.slice(0,65),start,end});
+   }
+   q.phases.sort((a,b)=>a.start-b.start);
+ }
+ for(const o of q.items){
+   const source=refs.get(o.id).follows;
+   if(!Array.isArray(source))continue;
+   const accepted=[];
+   for(const link of source.slice(0,30)){
+     if(!link||!refs.has(link.parent)||!Number.isFinite(link.start)||!Number.isFinite(link.end))continue;
+     const start=round(link.start),end=round(link.end);
+     if(start<0||end>120||start>=end||reaches(itemById(link.parent,q.items),o.id,q.items))continue;
+     if(accepted.some(x=>x.start<end&&x.end>start))continue;
+     accepted.push({parent:link.parent,start,end});
+   }
+   o.follows=accepted.sort((a,b)=>a.start-b.start);
+ }
+}
+function worldPosition(o,t,cache){
+ let times=cache.get(o.id);
+ if(!times){times=new Map();cache.set(o.id,times);}
+ if(times.has(t))return times.get(t);
+ const s=movedByFollow(o,motionState(o,state(o,t),t),t,cache);
+ const p={x:s.x,y:s.y};times.set(t,p);return p;
+}
+function movedByFollow(o,s,t,cache=new Map()){
+ if(!o.follows?.length)return s;
+ let x=s.x,y=s.y;
+ for(const link of o.follows){
+   if(t<=link.start)continue;
+   const parent=itemById(link.parent);
+   if(!parent)continue;
+   const start=worldPosition(parent,link.start,cache),current=worldPosition(parent,Math.min(t,link.end),cache);
+   x+=current.x-start.x;y+=current.y-start.y;
+ }
+ return {...s,x,y};
+}
+function physicalState(o,t,cache){return movedByFollow(o,state(o,t),t,cache);}
+function openGroups(){
+ pause();prepareDialog('المجموعات','حدّد العناصر واحفظها باسم لكي تحددها لاحقًا بضغطة واحدة.');
+ const current=selectionItems(),input=planningInput('اسم المجموعة','text',{maxLength:65});
+ input.disabled=!current.length;
+ const select=document.createElement('select');
+ select.append(new Option(tr('اختر المجموعة'),''));
+ for(const [i,g] of project.groups.entries())select.append(new Option(g.name+' · '+g.members.length,String(i)));
+ planningLabel('المجموعات المحفوظة',select,true);
+ planningSubmit('احفظ التحديد كمجموعة',()=>{
+   const name=input.value.trim();
+   if(!current.length||!name)planningError('القيم غير صالحة. راجع الحقول وحاول مرة أخرى.');
+   const existing=project.groups.find(g=>g.name===name);
+   if(!existing&&project.groups.length>=100)planningError('القيم غير صالحة. راجع الحقول وحاول مرة أخرى.');
+   edit(()=>{
+     const members=current.map(o=>o.id);
+     if(existing)existing.members=members;else project.groups.push({name,members});
+   });
+   openGroups();
+ });
+ $('planningFooter').querySelector('[type=submit]').disabled=!current.length;
+ const selectGroup=planningButton('حدد عناصر المجموعة',()=>{
+   const g=project.groups[Number(select.value)];if(!g||select.value==='')return;
+   clearPlanning();tool=null;preview=false;
+   const matches=project.items.filter(o=>g.members.includes(o.id)),unlocked=matches.filter(o=>!o.locked);
+   selectMany(unlocked);planningDialog.close();refresh();
+   if(matches.length!==unlocked.length)notify(tr('المجموعة تحتوي على عناصر مقفلة؛ تم تحديد العناصر القابلة للتعديل فقط.'));
+ });
+ const remove=planningButton('حذف المجموعة',()=>{
+   if(select.value==='')return;
+   edit(()=>project.groups.splice(Number(select.value),1));openGroups();
+ });
+ const update=()=>{selectGroup.disabled=remove.disabled=select.value==='';};select.onchange=update;update();
+ planningButton('إغلاق',()=>planningDialog.close());showPlanningDialog();
+}
+$('groups').onclick=openGroups;
+function openFollow(o){
+ if(!o||o.locked)return;
+ pause();prepareDialog('ربط بعنصر','يتبع إزاحة الهدف أثناء النطاق، ثم يثبت عند آخر إزاحة.');
+ const select=document.createElement('select');
+ select.append(new Option(tr('العنصر المتبوع'),''));
+ for(const parent of project.items.filter(v=>v!==o))select.append(new Option(parent.name,parent.id));
+ select.required=true;planningLabel('العنصر المتبوع',select,true);
+ const start=planningInput('بداية التتبّع (ث)','number',{min:0,max:project.duration,step:.01,value:time,required:true});
+ const end=planningInput('نهاية التتبّع (ث)','number',{min:.01,max:120,step:.01,value:Math.min(120,round(time+2)),required:true});
+ const list=document.createElement('div');list.className='full link-list';
+ for(const link of o.follows??[]){
+   const row=document.createElement('div');row.className='row spread';
+   const text=document.createElement('span');text.textContent=(itemById(link.parent)?.name??'—')+' · '+link.start.toFixed(2)+'–'+link.end.toFixed(2)+' s';
+   const remove=document.createElement('button');remove.type='button';remove.textContent=tr('إزالة');
+   remove.onclick=()=>{edit(()=>o.follows=o.follows.filter(x=>x!==link));openFollow(o);};
+   row.append(text,remove);list.append(row);
+ }
+ if(!list.children.length)list.textContent=tr('لا توجد روابط لهذا العنصر.');
+ $('planningFields').append(list);
+ planningSubmit('إضافة تتبّع',()=>{
+   const parent=itemById(select.value),a=round(start.valueAsNumber),b=round(end.valueAsNumber);
+   if(!parent||reaches(parent,o.id,project.items))planningError('اربط عنصرين مختلفين بدون سلسلة دائرية.');
+   if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b>120||a>=b||(o.follows?.length??0)>=30)planningError('القيم غير صالحة. راجع الحقول وحاول مرة أخرى.');
+   if((o.follows??[]).some(link=>link.start<b&&link.end>a))planningError('نطاق التتبع يتداخل مع نطاق آخر لهذا العنصر.');
+   edit(()=>{
+     o.follows=[...(o.follows??[]),{parent:parent.id,start:a,end:b}].sort((x,y)=>x.start-y.start);
+     project.duration=Math.max(project.duration,b);o.end=Math.max(o.end,b);
+   });
+   openFollow(o);
+ });
+ planningButton('إغلاق',()=>planningDialog.close());showPlanningDialog();
+}
+$('follow').onclick=()=>openFollow(getSelected());
+
+
+
+const phaseLimit=100;
+function phaseContains(p,t){return t>=p.start&&t<p.end;}
+function phaseOwns(p,o){return o.start>=p.start&&o.end<=p.end;}
+function phaseName(name){return name.trim().slice(0,65);}
+function validPhase(p,ignore){
+ if(!Number.isFinite(p.start)||!Number.isFinite(p.end)||p.start<0||p.end>120||p.end<=p.start||!p.name)planningError('القيم غير صالحة. راجع الحقول وحاول مرة أخرى.');
+ if(project.phases.some(q=>q!==ignore&&q.start<p.end&&q.end>p.start))planningError('تتداخل المرحلة مع مرحلة أخرى.');
+}
+function sortPhases(){project.phases.sort((a,b)=>a.start-b.start);}
+function checkedKeys(keys){
+ const sorted=[...keys].sort((a,b)=>a.t-b.t);
+ if(sorted.length>500)planningError('الحركة تتجاوز 500 نقطة للعنصر الواحد.');
+ if(sorted.some((key,i)=>key.t<0||key.t>120||i&&key.t===sorted[i-1].t))planningError('التوقيت الجديد يصطدم بحركة أو علامة موجودة.');
+ return sorted;
+}
+function checkedLinks(links){
+ links.sort((a,b)=>a.start-b.start);
+ if(links.length>30||links.some((link,i)=>link.start<0||link.end>120||link.start>=link.end||i&&links[i-1].end>link.start))planningError('المرحلة تتجاوز المؤقتات أو النطاقات المدعومة.');
+ return links;
+}
+function checkedChapters(chapters){
+ chapters.sort((a,b)=>a.t-b.t);
+ if(chapters.length>100||chapters.some((c,i)=>c.t<0||c.t>120||i&&chapters[i-1].t===c.t))planningError('التوقيت الجديد يصطدم بحركة أو علامة موجودة.');
+ return chapters;
+}
+function phaseFinish(items,chapters,phases){
+ return Math.max(project.duration,plannedFinish(items),...chapters.map(c=>c.t),...phases.map(p=>p.end),
+   ...items.map(o=>Math.max(0,...(o.follows??[]).map(link=>link.end))));
+}
+function retimePhase(phase,target){
+ const delta=round(target-phase.start);
+ if(!delta)return;
+ const shift=t=>round(t+delta),contains=t=>phaseContains(phase,t);
+ const moved={...phase,start:shift(phase.start),end:shift(phase.end)};
+ validPhase(moved,phase);
+ const items=project.items.map(o=>{
+   if(o.locked)return o;
+   const all=phaseOwns(phase,o);
+   const start=all||contains(o.start)?shift(o.start):o.start;
+   const end=all||o.end>phase.start&&contains(o.end)?shift(o.end):o.end;
+   if(start<0||end>120||start>=end)planningError('المرحلة تتجاوز المؤقتات أو النطاقات المدعومة.');
+   const sharesEnd=project.phases.some(p=>p!==phase&&p.start===phase.end);
+   const keys=checkedKeys(o.keys.map(k=>all||contains(k.t)||k.t===phase.end&&!sharesEnd?{...k,t:shift(k.t)}:k));
+   const follows=checkedLinks((o.follows??[]).map(link=>({
+     ...link,start:all||contains(link.start)?shift(link.start):link.start,
+     end:all||link.end>phase.start&&contains(link.end)?shift(link.end):link.end
+   })));
+   return {...o,start,end,keys,follows};
+ });
+ const chapters=checkedChapters(project.chapters.map(c=>contains(c.t)?{...c,t:shift(c.t)}:c));
+ const phases=project.phases.map(p=>p===phase?moved:p);
+ const duration=phaseFinish(items,chapters,phases),previous=project.duration;
+ const placed=items.map(o=>o.end===previous&&duration>previous&&!phaseOwns(phase,o)?{...o,end:duration}:o);
+ edit(()=>{project.items=placed;project.chapters=chapters;project.phases=phases;project.duration=duration;sortPhases();});
+ seek(moved.start);notify(tr('تم تعديل توقيت المرحلة.'));
+}
+function phaseCloneKey(o,t,atTime){
+ const raw=o.keys.find(k=>k.t===t);
+ const easing=o.keys.findLast(k=>k.t<=t)?.ease??o.ease;
+ return raw?{...raw,t:atTime,ease:easing}:{t:atTime,...roundState(state(o,t)),ease:easing};
+}
+function copyPhase(phase,target,name){
+ if(project.phases.length>=phaseLimit)planningError('القيم غير صالحة. راجع الحقول وحاول مرة أخرى.');
+ const delta=round(target-phase.start),shift=t=>round(t+delta);
+ const added={id:id(),name:phaseName(name),start:shift(phase.start),end:shift(phase.end)};
+ validPhase(added);
+ const nested=project.items.filter(o=>!o.locked&&phaseOwns(phase,o));
+ if(project.items.length+nested.length>400)planningError('عدد العناصر يتجاوز الحد الأقصى البالغ 400 عنصر.');
+ const copies=nested.length?shiftedItems(nested,delta,0,0):[];
+ const idMap=new Map(nested.map((o,i)=>[o.id,copies[i].id]));
+ const shiftFollow=link=>({parent:idMap.get(link.parent)??link.parent,start:shift(link.start),end:shift(link.end)});
+ for(const copy of copies){
+   copy.keys=checkedKeys(copy.keys);
+   copy.follows=checkedLinks(copy.follows??[]);
+ }
+ const items=project.items.map(o=>{
+   if(o.locked||idMap.has(o.id))return o;
+   const source=o.keys.filter(k=>phaseContains(phase,k.t));
+   const links=(o.follows??[]).filter(link=>link.start>=phase.start&&link.end<=phase.end).map(shiftFollow);
+   const plays=o.start<phase.end&&o.end>phase.start;
+   if(!plays||(!source.length||o.keys.length<=1)&&!links.length)return o;
+   const a=Math.max(phase.start,o.start),b=Math.min(phase.end,o.end);
+   const from=shift(a),to=shift(b);
+   if(o.keys.some(k=>k.t>=from&&k.t<=to))planningError('التوقيت الجديد يصطدم بحركة أو علامة موجودة.');
+   const times=[...new Set([a,...source.filter(k=>k.t>a&&k.t<b).map(k=>k.t),b])];
+   const keys=checkedKeys([...o.keys,...times.map(t=>phaseCloneKey(o,t,shift(t)))]);
+   return {...o,keys,follows:checkedLinks([...(o.follows??[]),...links]),end:Math.max(o.end,to)};
+ });
+ const chapters=checkedChapters([...project.chapters,...project.chapters.filter(c=>phaseContains(phase,c.t)).map(c=>({...copy(c),t:shift(c.t)}))]);
+ const phases=[...project.phases,added];
+ const duration=phaseFinish([...items,...copies],chapters,phases),previous=project.duration;
+ const placed=items.map(o=>o.end===previous&&duration>previous?{...o,end:duration}:o);
+ edit(()=>{
+   project.items=[...placed,...copies];project.chapters=chapters;project.phases=phases;project.duration=duration;
+   for(const g of project.groups)for(const member of [...g.members])if(idMap.has(member))g.members.push(idMap.get(member));
+   sortPhases();
+ });
+ seek(added.start);notify(tr('تم نسخ المرحلة.'));
+}
+function phaseFields(title,name,start,end){
+ prepareDialog(title);
+ const label=planningInput('اسم المرحلة','text',{value:name,maxLength:65,required:true});
+ const from=planningInput('بداية المرحلة (ث)','number',{min:0,max:119.99,step:.01,value:start,required:true});
+ const to=planningInput('نهاية المرحلة (ث)','number',{min:.01,max:120,step:.01,value:end,required:true});
+ return ()=>({name:phaseName(label.value),start:round(from.valueAsNumber),end:round(to.valueAsNumber)});
+}
+function openNewPhase(){
+ pause();
+ const start=Math.min(round(time),119.99),end=Math.min(120,round(start+2));
+ const values=phaseFields('إضافة مرحلة','',''+start,''+end);
+ planningSubmit('حفظ المرحلة',()=>{
+   if(project.phases.length>=phaseLimit)planningError('القيم غير صالحة. راجع الحقول وحاول مرة أخرى.');
+   const p={...values(),id:id()};validPhase(p);
+   planningDialog.close();edit(()=>{project.phases.push(p);project.duration=Math.max(project.duration,p.end);sortPhases();});
+ });
+ planningButton('إغلاق',()=>planningDialog.close());showPlanningDialog();
+}
+function openPhaseEditor(phase){
+ pause();seek(phase.start);
+ const values=phaseFields('تعديل مرحلة',phase.name,phase.start,phase.end);
+ $('planningNote').textContent=tr('لتغيير التوقيت مع الأحداث، اسحب المرحلة أو اختر تقديم أو تأخير مرحلة.');
+ planningSubmit('حفظ المرحلة',()=>{
+   const next=values();validPhase(next,phase);planningDialog.close();
+   edit(()=>{Object.assign(phase,next);project.duration=Math.max(project.duration,phase.end);sortPhases();});
+ });
+ planningButton('تقديم أو تأخير مرحلة',()=>openPhaseTiming(phase,false));
+ planningButton('نسخ المرحلة',()=>openPhaseTiming(phase,true));
+ planningButton('حذف علامة المرحلة',()=>{
+   edit(()=>{project.phases=project.phases.filter(p=>p.id!==phase.id);});planningDialog.close();
+ });
+ planningButton('إغلاق',()=>planningDialog.close());showPlanningDialog();
+}
+function openPhaseTiming(phase,clone){
+ prepareDialog(clone?'نسخ المرحلة':'تقديم أو تأخير مرحلة',clone?'انسخ المرحلة بعد نهاية الأصليّة أو في مكان خالٍ.':'');
+ const from=planningInput('بداية جديدة (ث)','number',{min:0,max:round(120-(phase.end-phase.start)),step:.01,value:clone?round(project.duration+.01):phase.start,required:true});
+ const name=clone?planningInput('اسم المرحلة الجديدة','text',{value:(''+phase.name).slice(0,52)+' ('+tr('نسخة')+')',maxLength:65,required:true}):null;
+ planningSubmit(clone?'نسخ المرحلة':'تنفيذ',()=>{
+   const t=round(from.valueAsNumber);
+   if(clone)copyPhase(phase,t,name.value);else retimePhase(phase,t);
+   planningDialog.close();
+ });
+ planningButton('إغلاق',()=>openPhaseEditor(phase));showPlanningDialog();
+}
+$('addPhase').onclick=openNewPhase;
+function renderPhaseLane(line){
+ line.parentElement.classList.remove('ruler');
+ line.parentElement.classList.add('phase-row');
+ for(const p of project.phases){
+   if(p.start>=project.duration)continue;
+   const bar=document.createElement('button');bar.className='phase-bar';bar.type='button';bar.textContent=p.name;
+   bar.title=tr('اسحب لتغيير التوقيت، أو اضغط لخيارات المرحلة.')+' · '+p.start+'–'+p.end+' s';
+   bar.style.left=p.start/project.duration*100+'%';
+   bar.style.width=(Math.min(project.duration,p.end)-p.start)/project.duration*100+'%';
+   let action=null;
+   bar.onpointerdown=e=>{
+     if(e.button!==0)return;
+     e.stopPropagation();pause();bar.focus({preventScroll:true});
+     action={id:e.pointerId,x:e.clientX,width:line.getBoundingClientRect().width,target:p.start,dragged:false};
+     bar.setPointerCapture(e.pointerId);
+   };
+   bar.onpointermove=e=>{
+     if(action?.id!==e.pointerId)return;
+     const dx=e.clientX-action.x;
+     if(Math.abs(dx)<3&&!action.dragged)return;
+     action.dragged=true;bar.classList.add('dragging');
+     action.target=round(clamp(p.start+dx/action.width*project.duration,0,Math.min(120,project.duration)-(p.end-p.start)));
+     bar.style.left=action.target/project.duration*100+'%';
+   };
+   bar.onpointerup=e=>{
+     if(action?.id!==e.pointerId)return;
+     const {target,dragged}=action;action=null;
+     bar.classList.remove('dragging');
+     if(!dragged){openPhaseEditor(p);return;}
+     try{retimePhase(p,target);}
+     catch(error){notify(error.message,true);renderTracks();}
+   };
+   bar.onlostpointercapture=e=>{
+     if(action?.id===e.pointerId){action=null;bar.classList.remove('dragging');bar.style.left=p.start/project.duration*100+'%';}
+   };
+   bar.onclick=e=>{if(e.detail===0)openPhaseEditor(p);};
+   line.append(bar);
+ }
+}
+
+
+
+const projectsDialog=$('projectsDialog');
+let localDB=null,localBusy=false,localRecords=[],lastSavedId='',pendingDelete='';
+function openLocalDB(){
+ if(localDB)return localDB;
+ localDB=new Promise((resolve,reject)=>{
+   if(!globalThis.indexedDB){reject(Error(tr('تعذّر الوصول إلى تخزين المتصفح.')));return;}
+   let request;
+   try{request=indexedDB.open('mukhattat-plans',1);}catch(error){reject(error);return;}
+   request.onupgradeneeded=()=>request.result.createObjectStore('plans',{keyPath:'id'});
+   request.onsuccess=()=>resolve(request.result);
+   request.onerror=()=>reject(request.error);
+   request.onblocked=()=>reject(Error(tr('تعذّر الوصول إلى تخزين المتصفح.')));
+ }).catch(error=>{localDB=null;throw error;});
+ return localDB;
+}
+async function localOperation(method,value){
+ const db=await openLocalDB(),read=method==='getAll';
+ return new Promise((resolve,reject)=>{
+   const tx=db.transaction('plans',read?'readonly':'readwrite'),store=tx.objectStore('plans');
+   const req=value===undefined?store[method]():store[method](value);
+   tx.oncomplete=()=>resolve(req.result);
+   tx.onerror=()=>reject(tx.error??req.error);
+   tx.onabort=()=>reject(tx.error??Error(tr('تعذّر الوصول إلى تخزين المتصفح.')));
+ });
+}
+function updateLocalControls(){
+ const picked=$('savedPlans').value;
+ $('saveLocalCopy').disabled=localBusy;
+ for(const id of ['updateLocal','openLocal','deleteLocal'])$(id).disabled=localBusy||!picked;
+ $('openLocal').title=tr('سيتم استبدال المخطط المفتوح. يمكنك التراجع إذا احتجت.');
+}
+function populateLocalPlans(pick=''){
+ const select=$('savedPlans');
+ select.replaceChildren(new Option(tr('المخططات المحفوظة'),''));
+ for(const p of localRecords)select.append(new Option(p.name+' · '+new Intl.DateTimeFormat(language,{dateStyle:'short',timeStyle:'short'}).format(p.updated),p.id));
+ select.value=localRecords.some(x=>x.id===pick)?pick:'';
+ updateLocalControls();
+}
+async function refreshLocalPlans(pick){
+ localRecords=(await localOperation('getAll')).sort((a,b)=>b.updated-a.updated);
+ populateLocalPlans(pick);
+}
+async function withLocalStore(work){
+ if(localBusy)return;
+ localBusy=true;updateLocalControls();$('projectsStatus').textContent=tr('جاري تحميل المخططات…');
+ try{$('projectsStatus').textContent=await work()??'';}
+ catch{$('projectsStatus').textContent=tr('تعذّر الوصول إلى تخزين المتصفح.');}
+ finally{localBusy=false;updateLocalControls();}
+}
+function openLocalProjects(){
+ if(viewerMode)return;
+ pause();pendingDelete='';$('localPlanName').value=project.title;
+ populateLocalPlans(lastSavedId);
+ projectsDialog.showModal();
+ void withLocalStore(async()=>{
+   await refreshLocalPlans(lastSavedId);
+   return localRecords.length?'':tr('لا توجد مخططات محفوظة في هذا المتصفح.');
+ });
+}
+async function saveLocal(update){
+ const selected=$('savedPlans').value;
+ if(update&&!selected)return;
+ const name=$('localPlanName').value.trim()||project.title;
+ const entry={id:update?selected:id(),name:name.slice(0,65),updated:Date.now(),project:copy(project)};
+ await withLocalStore(async()=>{
+   await localOperation('put',entry);lastSavedId=entry.id;
+   await refreshLocalPlans(entry.id);
+   return tr('تم حفظ المخطط في مشاريعي.');
+ });
+}
+$('myProjects').onclick=openLocalProjects;
+$('savedPlans').onchange=()=>{pendingDelete='';$('projectsStatus').textContent='';updateLocalControls();};
+$('saveLocalCopy').onclick=()=>saveLocal(false);$('updateLocal').onclick=()=>saveLocal(true);
+$('openLocal').onclick=()=>{
+ const record=localRecords.find(r=>r.id===$('savedPlans').value);if(!record)return;
+ try{
+   const next=parseProject(record.project);
+   lastSavedId=record.id;swap(next);projectsDialog.close();notify(tr('تم فتح المشروع.'));
+ }catch(error){$('projectsStatus').textContent=error.message;}
+};
+$('deleteLocal').onclick=()=>{
+ const selected=$('savedPlans').value;if(!selected)return;
+ if(pendingDelete!==selected){pendingDelete=selected;$('projectsStatus').textContent=tr('اضغط مرة ثانية لتأكيد الحذف');return;}
+ pendingDelete='';
+ void withLocalStore(async()=>{
+   await localOperation('delete',selected);
+   if(lastSavedId===selected)lastSavedId='';
+   await refreshLocalPlans('');
+   return localRecords.length?'':tr('لا توجد مخططات محفوظة في هذا المتصفح.');
+ });
+};
+$('closeProjects').onclick=()=>projectsDialog.close();
+
+
+
+let inkSection=null;
+const inkDrafts=new Map();
+function validatedInk(value){
+ if(!Array.isArray(value))return [];
+ let limit=18000;
+ const ink=[];
+ for(const stroke of value.slice(0,200)){
+   if(!stroke||!Array.isArray(stroke.points)||typeof stroke.color!=='string'||!/^#[a-f0-9]{6}$/i.test(stroke.color)||!Number.isFinite(stroke.width)||!Number.isFinite(stroke.alpha))continue;
+   const points=stroke.points.slice(0,Math.min(1500,limit)).filter(p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)).map(clampPoint);
+   if(!points.length)continue;
+   limit-=points.length;
+   ink.push({color:stroke.color,width:clamp(stroke.width,1,54),alpha:clamp(stroke.alpha,.05,1),points});
+   if(limit<=0)break;
+ }
+ return ink;
+}
+function activeChapter(){return visibleChapters().findLast(c=>c.t<=speechTime);}
+function switchChapterInk(chapter,force=false){
+ const next=chapter?.t??'intro';
+ if(!force&&inkSection===next)return;
+ if(inkSection!==null)inkDrafts.set(inkSection,{strokes,undo:inkUndo});
+ const draft=inkDrafts.get(next);
+ inkSection=next;strokes=draft?.strokes??copy(chapter?.ink??[]);inkUndo=draft?.undo??[];
+ drawInk();
+}
+$('inkSaveChapter').onclick=()=>{
+ if(viewerMode)return;
+ const chapter=activeChapter();
+ if(!chapter){$('presentStatus').textContent=tr('حدّد نقطة شرح موجودة أو أضف واحدة لحفظ الرسم.');return;}
+ edit(()=>chapter.ink=validatedInk(strokes));
+ $('presentStatus').textContent=tr('تم حفظ رسم نقطة الشرح.');
+};
+function exportInteractive(){
+ const encode=data=>JSON.stringify(data).replaceAll('<','\\u003c');
+ const style=document.querySelector('style').textContent;
+ const html='<!doctype html><html lang="'+language+'" dir="'+(language==='ar'?'rtl':'ltr')+'"><head>'+
+   '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+
+   tr('الشرح التفاعلي')+'</title><style>'+style+'</style></head><body>'+
+   appMarkup+'<script id="embeddedPresentation" type="application/json">'+encode(project)+'</'+'script>'+
+   '<script>'+appSource+'</'+'script></body></html>';
+ download(new Blob([html],{type:'text/html;charset=utf-8'}),'html');
+}
+
+
+try{
+ const saved=viewerMode?[]:JSON.parse(localStorage.getItem(templateKey)??'[]');
+ if(Array.isArray(saved)){
+   for(const entry of saved.slice(0,60)){
+     if(typeof entry?.name!=='string'||!entry.name.trim())continue;
+     try{
+       const q=parseProject(entry.project);
+       if(q.items.length)templates.push({name:entry.name.slice(0,65),project:q});
+     }catch{}
+   }
+ }
+}catch{}
+function clearPlanning(){
+ plannerMode=null;boxDrag=null;waypoints=[];placingTemplate=null;pendingSprite=null;stage.style.cursor='';
+}
+function selectionItems(){
+ if(groupSelection.size)return project.items.filter(o=>groupSelection.has(o.id)&&!o.locked);
+ const o=getSelected();return o&&!o.locked?[o]:[];
+}
+function selectMany(items){
+ groupSelection.clear();
+ for(const o of items)groupSelection.add(o.id);
+ selected=items.length===1?items[0].id:null;
+}
+function updatePlanning(){
+ const items=selectionItems(),one=items.length===1;
+ $('groupMove').disabled=!items.length;
+ $('drawPath').disabled=!one;
+ $('stagger').disabled=!one;
+ $('boxFilter').hidden=plannerMode!=='box';
+ $('applyPath').hidden=plannerMode!=='path';
+ $('closePolygon').hidden=plannerMode!=='polygon';
+ $('closePolygon').disabled=waypoints.length<3;
+ $('undoWaypoint').hidden=!['path','polygon'].includes(plannerMode);
+ $('undoWaypoint').disabled=!waypoints.length;
+ $('applyPath').disabled=!waypoints.length;
+ for(const [id,mode] of [['boxSelect','box'],['groupMove','gather'],['drawPath','path']]){
+   $(id).setAttribute('aria-pressed',String(plannerMode===mode));
+ }
+ const text={
+   box:'اسحب مربعًا حول العناصر. استخدم Shift لإضافة عناصر للتحديد.',
+   gather:'اضغط على الوجهة. إذا اخترت منطقة آمنة، ستتوزع المجموعة داخلها.',
+   path:'اضغط نقاط الطريق بالترتيب ثم اضغط طبّق المسار.',
+   template:'اضغط في الساحة لوضع القالب.',
+   polygon:'اضغط لتحديد زوايا المنطقة ثم اختر إغلاق الشكل.',
+   sprite:'اضغط في الساحة لوضع الصورة.'
+ }[plannerMode];
+ const hint=$('planningHint');
+ hint.textContent=text?tr(text):groupSelection.size?tr('{count} عناصر محددة',{count:items.length}):'';
+ hint.hidden=!hint.textContent;
+ if(plannerMode)stage.style.cursor='crosshair';
+}
+function beginPlanning(mode){
+ pause();clearPlanning();tool=null;preview=false;plannerMode=mode;
+ toolPanel();updatePlanning();draw();
+}
+function paintPlanning(){
+ const g=ctx;
+ g.save();g.lineWidth=2;g.strokeStyle='#c7b6ff';g.setLineDash([6,4]);
+ if(groupSelection.size>1){
+   for(const o of selectionItems()){
+     const s=physicalState(o,time),h=boxHeight(o,s);
+     g.save();g.translate(s.x,s.y);g.rotate(s.angle*Math.PI/180);
+     g.strokeRect(-s.w/2-6,-h/2-6,s.w+12,h+12);g.restore();
+   }
+ }
+ if(boxDrag){
+   const {from,to}=boxDrag;
+   g.fillStyle='#9371ef35';g.fillRect(from.x,from.y,to.x-from.x,to.y-from.y);
+   g.strokeRect(from.x,from.y,to.x-from.x,to.y-from.y);
+ }
+ if((plannerMode==='path'&&getSelected()||plannerMode==='polygon')&&waypoints.length){
+   const start=plannerMode==='polygon'?waypoints[0]:physicalState(getSelected(),time);
+   g.beginPath();g.moveTo(start.x,start.y);
+   for(const p of waypoints)g.lineTo(p.x,p.y);
+   if(plannerMode==='polygon'&&waypoints.length>=3){
+     g.closePath();g.fillStyle='#8aaaff35';g.fill();
+   }
+   g.stroke();g.setLineDash([]);
+   for(const [i,p] of waypoints.entries()){
+     g.beginPath();g.arc(p.x,p.y,10,0,Math.PI*2);g.fillStyle='#d7c7ff';g.fill();
+     fillText(g,String(i+1),p.x,p.y,{size:11,color:'#281c43'});
+   }
+ }
+ g.restore();
+}
+function finishBox(p,shift){
+ const {from,add}=boxDrag;
+ boxDrag=null;
+ const l=Math.min(p.x,from.x),r=Math.max(p.x,from.x),top=Math.min(p.y,from.y),bottom=Math.max(p.y,from.y);
+ const candidates=project.items.filter(o=>!o.locked&&visible(o,time)&&(!$('playersOnly').checked||o.type==='player'));
+ const items=r-l<4&&bottom-top<4?[candidates.findLast(o=>hit(o,p))].filter(Boolean):candidates.filter(o=>{
+   const s=physicalState(o,time);
+   return s.x>=l&&s.x<=r&&s.y>=top&&s.y<=bottom;
+ });
+ selectMany(add||shift?[...new Set([...selectionItems(),...items])]:items);
+ refresh();
+}
+function plannerPointerDown(e,p){
+ if(plannerMode==='box'){
+   boxDrag={id:e.pointerId,from:p,to:p,add:e.shiftKey};stage.setPointerCapture(e.pointerId);draw();
+ }else if(plannerMode==='gather'){
+   openTravel(p);
+ }else if(plannerMode==='path'||plannerMode==='polygon'){
+   const max=plannerMode==='polygon'?100:Math.max(0,Math.min(500,Math.round((120-time)*100)));
+   if(waypoints.length>=max){
+     if(plannerMode==='polygon'&&waypoints.length>=3)finishPolygon();
+     else notify(tr('الحركة تتجاوز 500 نقطة للعنصر الواحد.'),true);
+     return;
+   }
+   const origin=waypoints.at(-1)??(plannerMode==='path'?physicalState(getSelected(),time):null),next=choosePosition(p.x,p.y);
+   if(plannerMode==='polygon'&&waypoints.length>=3&&Math.hypot(next.x-waypoints[0].x,next.y-waypoints[0].y)<12*screenUnit()){finishPolygon();return;}
+   if(origin&&Math.hypot(next.x-origin.x,next.y-origin.y)<1)return;
+   waypoints.push(next);updatePlanning();draw();
+ }else if(plannerMode==='template'){
+   try{placeTemplate(placingTemplate,choosePosition(p.x,p.y));}catch(error){notify(error.message,true);}
+ }else if(plannerMode==='sprite'){
+   if(!pendingSprite)return;
+   if(project.items.length>=400){notify(tr('عدد العناصر يتجاوز الحد الأقصى البالغ 400 عنصر.'),true);return;}
+   const {x,y}=choosePosition(p.x,p.y),{icon,w,h}=pendingSprite;
+   const o=item('sprite',x,y,Math.min(time,project.duration-.1),project.duration,{icon,w,h,fill:0});
+   edit(()=>{project.items.push(o);selected=o.id;});
+ }
+}
+function planningButton(label,action,primary=false){
+ const b=document.createElement('button');b.type='button';b.textContent=tr(label);
+ if(primary)b.className='primary';
+ b.onclick=action;$('planningFooter').append(b);return b;
+}
+function planningLabel(label,input,full=false){
+ const l=document.createElement('label');l.textContent=tr(label);if(full)l.className='full';
+ l.append(input);$('planningFields').append(l);return input;
+}
+function planningInput(label,type,attrs){
+ const input=document.createElement('input');input.type=type;Object.assign(input,attrs);
+ return planningLabel(label,input,type==='text');
+}
+function planningError(msg){throw Error(tr(msg));}
+function prepareDialog(title,note=''){
+ $('planningTitle').textContent=tr(title);$('planningNote').textContent=tr(note);
+ $('planningFields').replaceChildren();$('planningFooter').replaceChildren();$('planningStatus').textContent='';
+}
+function showPlanningDialog(){
+ if(!planningDialog.open)planningDialog.showModal();
+}
+function planningSubmit(label,action){
+ const b=planningButton(label,null,true);b.type='submit';
+ $('planningForm').onsubmit=e=>{
+   e.preventDefault();
+   if(!$('planningForm').reportValidity())return;
+   try{action();}catch(error){$('planningStatus').textContent=error.message;}
+ };
+}
+function travelEnd(start,duration,count=1){
+ const end=round(start+duration);
+ if(end>120)planningError('المدة المطلوبة تتجاوز الحد الأقصى للمشروع وهو 120 ثانية.');
+ if(!Number.isFinite(end)||duration<=0||Math.round((end-start)*100)<count)planningError('القيم غير صالحة. راجع الحقول وحاول مرة أخرى.');
+ return end;
+}
+function waypointsWithTimes(origin,destinations,start,end){
+ let total=0,from=origin;
+ const pieces=destinations.map(p=>{
+   total+=Math.hypot(p.x-from.x,p.y-from.y);
+   from=p;return {p,distance:total};
+ });
+ const ticks=Math.round((end-start)*100);
+ let previous=0;
+ return [origin,...pieces.map(({p,distance},i)=>{
+   const value=total?distance/total*ticks:(i+1)/pieces.length*ticks;
+   const tick=clamp(Math.round(value),previous+1,ticks-pieces.length+1+i);
+   previous=tick;return {...p,t:round(start+tick/100)};
+ })];
+}
+function applyTravel(o,destinations,start,end){
+ if(o.follows?.length){
+   const source=physicalState(o,start);
+   const timed=waypointsWithTimes({x:source.x,y:source.y,t:start},destinations,start,end).slice(1);
+   destinations=destinations.map((p,i)=>{
+     const t=timed[i].t,base=state(o,t),world=physicalState(o,t);
+     return {...p,...clampPoint({x:p.x-world.x+base.x,y:p.y-world.y+base.y}),t};
+   });
+ }
+ if(o.end<start)planningError('انتهت مدة العنصر قبل مؤشر الوقت الحالي.');
+ const current=state(o,start);
+ const origin={x:current.x,y:current.y,t:start};
+ const nodes=o.follows?.length?[origin,...destinations]:waypointsWithTimes(origin,destinations,start,end);
+ const cut=new Set([...nodes.map(k=>k.t),...o.keys.filter(k=>k.t>start&&k.t<end).map(k=>k.t)]);
+ const before=o.keys.filter(k=>k.t<start),after=o.keys.filter(k=>k.t>end);
+ if(before.length+after.length+cut.size>500)planningError('الحركة تتجاوز 500 نقطة للعنصر الواحد.');
+ const outgoing=o.keys.findLast(k=>k.t<=end)?.ease??o.ease;
+ const region=[...cut].sort((a,b)=>a-b).map(t=>{
+   const index=nodes.findIndex(k=>k.t>=t);
+   const a=nodes[Math.max(index-1,0)],b=nodes[index];
+   const f=b.t===a.t?0:(t-a.t)/(b.t-a.t);
+   return {t,...roundState(state(o,t)),x:round(a.x+(b.x-a.x)*f),y:round(a.y+(b.y-a.y)*f),ease:t===end?outgoing:'linear'};
+ });
+ const fit=destinations.at(-1).fit;
+ if(fit){
+   const last=region.at(-1);
+   const diameter=['player','boss','orb','circle'].includes(o.type)?Math.max(last.w,last.h):Math.hypot(last.w,last.h);
+   const f=Math.min(1,fit/diameter);
+   if(f<1){
+     last.w=round(Math.max(6,last.w*f));last.h=round(Math.max(6,last.h*f));
+     if(o.type==='text')last.fontSize=round(Math.max(8,last.fontSize*f));
+   }
+ }
+ return {...o,keys:[...before,...region,...after],end:Math.max(o.end,end)};
+}
+function clampPoint(p){return {x:round(clamp(p.x,0,W)),y:round(clamp(p.y,0,H))};}
+function gatherTargets(items,p,start){
+ const safe=project.items.findLast(o=>o.type==='safe'&&visible(o,start)&&hit(o,p));
+ const zone=safe?state(safe,start):{...p,angle:0,w:Math.max(120,Math.sqrt(items.length)*55),h:Math.max(120,Math.sqrt(items.length)*55)};
+ if(items.length===1)return [{...clampPoint(zone),fit:safe?Math.min(zone.w,zone.h)*.9:null}];
+ const ratio=clamp(zone.w/zone.h,.4,2.5);
+ const cols=Math.min(items.length,Math.ceil(Math.sqrt(items.length*ratio))),rows=Math.ceil(items.length/cols);
+ const cellW=Math.min(58,zone.w/(cols+0.35)),cellH=Math.min(58,zone.h/(rows+0.35));
+ const points=items.map((_,i)=>{
+   const row=Math.floor(i/cols),count=Math.min(cols,items.length-row*cols);
+   const v=rotate((i%cols-(count-1)/2)*cellW,(row-(rows-1)/2)*cellH,zone.angle);
+   return {x:zone.x+v.x,y:zone.y+v.y,fit:safe?Math.min(cellW,cellH)*.83:null};
+ });
+ const keepInside=(axis,limit)=>{
+   const lo=Math.min(...points.map(q=>q[axis])),hi=Math.max(...points.map(q=>q[axis]));
+   const shift=clamp(0,-lo,limit-hi);
+   for(const point of points)point[axis]=clamp(point[axis]+shift,0,limit);
+ };
+ keepInside('x',W);keepInside('y',H);
+ return items.map(o=>{
+   const s=state(o,start);
+   let nearest=0,best=Infinity;
+   for(const [i,q] of points.entries()){
+     const distance=(s.x-q.x)**2+(s.y-q.y)**2;
+     if(distance<best){nearest=i;best=distance;}
+   }
+   return points.splice(nearest,1)[0];
+ });
+}
+function openTravel(point){
+ const mode=plannerMode,items=selectionItems(),start=round(time);
+ if(!items.length||mode==='path'&&!waypoints.length)return;
+ const isPath=mode==='path';
+ const routes=isPath?[[...waypoints]]:gatherTargets(items,point,start).map(p=>[p]);
+ prepareDialog(isPath?'رسم مسار':'تحرّكوا إلى هنا','تبدأ الحركة عند مؤشر الوقت الحالي.');
+ const duration=planningInput('مدة الحركة (ث)','number',{min:.05,max:120,step:.01,value:2,required:true});
+ let fit=null;
+ if(!isPath&&routes.some(path=>path[0].fit)){
+   fit=document.createElement('input');fit.type='checkbox';fit.checked=true;
+   planningLabel('صغّر الرموز عند الحاجة لتتسع داخل المنطقة الآمنة',fit,true);
+ }
+ planningSubmit('تنفيذ',()=>{
+   const end=travelEnd(start,duration.valueAsNumber,Math.max(...routes.map(path=>path.length)));
+   const pairs=new Map(items.map((o,i)=>[o.id,applyTravel(o,fit&&!fit.checked?routes[i].map(({x,y})=>({x,y})):routes[i],start,end)]));
+   clearPlanning();planningDialog.close();
+   edit(()=>{
+     project.duration=Math.max(project.duration,end);
+     project.items=project.items.map(o=>pairs.get(o.id)??o);
+   });
+   notify(tr('تم إنشاء الحركة.'));
+ });
+ planningButton('إغلاق',()=>planningDialog.close());showPlanningDialog();
+}
+$('boxSelect').onclick=()=>plannerMode==='box'?$('selectTool').click():beginPlanning('box');
+$('groupMove').onclick=()=>{if(selectionItems().length)beginPlanning('gather');};
+$('drawPath').onclick=()=>{
+ const items=selectionItems();
+ if(items.length!==1)return;
+ selected=items[0].id;beginPlanning('path');
+};
+$('applyPath').onclick=()=>{if(plannerMode==='path')openTravel();};
+
+function shiftedItems(items,shiftTime,dx,dy,suffix=''){
+ const ids=new Map(items.map(o=>[o.id,id()]));
+ const all=items.flatMap(o=>o.keys);
+ // Loop rather than spreading key lists from large templates into function arguments.
+ const bounds=all.reduce((b,k)=>[Math.min(b[0],k.x),Math.max(b[1],k.x),Math.min(b[2],k.y),Math.max(b[3],k.y)],[Infinity,-Infinity,Infinity,-Infinity]);
+ const x=clamp(dx,-bounds[0],W-bounds[1]),y=clamp(dy,-bounds[2],H-bounds[3]);
+ return items.map(source=>{
+   const o=copy(source);
+   o.id=ids.get(source.id);o.name=o.name.slice(0,65-suffix.length)+suffix;
+   o.start=round(o.start+shiftTime);o.end=round(o.end+shiftTime);
+   for(const k of o.keys){k.t=round(k.t+shiftTime);k.x=round(k.x+x);k.y=round(k.y+y);}
+   if(o.follows)o.follows=o.follows.map(link=>({parent:ids.get(link.parent)??link.parent,start:round(link.start+shiftTime),end:round(link.end+shiftTime)}));
+   return o;
+ });
+}
+function plannedFinish(items){
+ let finish=0;
+ for(const o of items){
+   finish=Math.max(finish,o.end,o.keys.at(-1).t,...(o.follows??[]).map(link=>link.end));
+ }
+ return finish;
+}
+function addBatch(items,finish){
+ if(project.items.length+items.length>400)planningError('عدد العناصر يتجاوز الحد الأقصى البالغ 400 عنصر.');
+ if(finish>120)planningError('المدة المطلوبة تتجاوز الحد الأقصى للمشروع وهو 120 ثانية.');
+ pause();clearPlanning();tool=null;
+ edit(()=>{
+   project.duration=Math.max(project.duration,finish);
+   project.items.push(...items);selectMany(items);
+ });
+}
+$('stagger').onclick=()=>{
+ const o=selectionItems()[0];if(!o||selectionItems().length!==1)return;
+ pause();
+ prepareDialog('نسخ بتأخير','ابدأ النسخة الأولى بعد مدة التأخير، ثم أضف المدة نفسها لكل نسخة لاحقة.');
+ const count=planningInput('عدد النسخ الجديدة','number',{min:1,max:100,step:1,value:3,required:true});
+ const delay=planningInput('التأخير بين النسخ (ث)','number',{min:0,max:120,step:.01,value:.5,required:true});
+ const dx=planningInput('الإزاحة X لكل نسخة','number',{min:-W,max:W,step:1,value:0,required:true});
+ const dy=planningInput('الإزاحة Y لكل نسخة','number',{min:-H,max:H,step:1,value:0,required:true});
+ planningSubmit('نسخ بتأخير',()=>{
+   const n=count.valueAsNumber,gap=delay.valueAsNumber;
+   if(!Number.isInteger(n)||n<1||n>100||!Number.isFinite(gap))planningError('القيم غير صالحة. راجع الحقول وحاول مرة أخرى.');
+   if(project.items.length+n>400)planningError('عدد العناصر يتجاوز الحد الأقصى البالغ 400 عنصر.');
+   const finish=round(plannedFinish([o])+gap*n);
+   if(finish>120)planningError('المدة المطلوبة تتجاوز الحد الأقصى للمشروع وهو 120 ثانية.');
+   const copies=[];
+   for(let i=1;i<=n;i++)copies.push(...shiftedItems([o],round(gap*i),dx.valueAsNumber*i,dy.valueAsNumber*i,' ('+(i+1)+')'));
+   addBatch(copies,finish);planningDialog.close();notify(tr('تمت إضافة {count} نسخ.',{count:n}));
+ });
+ planningButton('إغلاق',()=>planningDialog.close());showPlanningDialog();
+};
+
+function persistTemplates(next){
+ try{localStorage.setItem(templateKey,JSON.stringify(next));}
+ catch{planningError('تعذّر حفظ القالب في هذا المتصفح.');}
+ templates=next;
+}
+function placeTemplate(entry,point){
+ if(!entry)return;
+ const source=entry.project.items;
+ const centers=source.map(o=>state(o,o.start));
+ const center={x:(Math.min(...centers.map(p=>p.x))+Math.max(...centers.map(p=>p.x)))/2,
+   y:(Math.min(...centers.map(p=>p.y))+Math.max(...centers.map(p=>p.y)))/2};
+ const frames=shiftedItems(source,round(time),point.x-center.x,point.y-center.y);
+ addBatch(frames,plannedFinish(frames));
+}
+function openTemplates(){
+ pause();
+ prepareDialog('القوالب','تُحفظ القوالب في هذا المتصفح. ضع القالب عند مؤشر الوقت الحالي.');
+ const items=selectionItems();
+ const input=planningInput('اسم القالب','text',{maxLength:65,placeholder:tr('اسم القالب')});
+ input.disabled=!items.length;
+ const select=document.createElement('select');
+ select.append(new Option(tr('اختر قالبًا'),''));
+ for(const [i,entry] of templates.entries())select.append(new Option(entry.name,String(i)));
+ planningLabel('القوالب المحفوظة',select,true);
+ planningSubmit('حفظ التحديد كقالب',()=>{
+   if(!items.length)return;
+   const name=input.value.trim();
+   if(!name)planningError('اكتب اسمًا للقالب.');
+   if(templates.length>=60||templates.some(t=>t.name===name))planningError('اختر اسمًا مختلفًا أو احذف القالب السابق.');
+   const sourceStart=Math.min(...items.map(o=>Math.min(o.start,o.keys[0].t,...(o.follows??[]).map(link=>link.start))));
+   const q=blank();q.items=shiftedItems(items,-sourceStart,0,0);
+   q.duration=Math.max(1,plannedFinish(q.items));
+   persistTemplates([...templates,{name,project:q}]);
+   openTemplates();$('planningStatus').textContent=tr('تم حفظ القالب.');
+ });
+ $('planningFooter').querySelector('[type=submit]').disabled=!items.length;
+ const place=planningButton('إضافة إلى الساحة',()=>{
+   if(select.value==='')return;
+   const entry=templates[Number(select.value)];
+   planningDialog.close();beginPlanning('template');placingTemplate=entry;
+ });
+ const remove=planningButton('حذف القالب',()=>{
+   if(select.value==='')return;
+   try{persistTemplates(templates.filter((_,i)=>i!==Number(select.value)));openTemplates();}
+   catch(error){$('planningStatus').textContent=error.message;}
+ });
+ const update=()=>{place.disabled=remove.disabled=select.value==='';};
+ select.onchange=update;update();
+ planningButton('إغلاق',()=>planningDialog.close());showPlanningDialog();
+}
+$('templates').onclick=openTemplates;
+
+
+
+function finishPolygon(){
+ const points=waypoints;
+ if(plannerMode!=='polygon'||points.length<3)return;
+ const xs=points.map(p=>p.x),ys=points.map(p=>p.y);
+ const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
+ const x=Math.min(...xs)+w/2,y=Math.min(...ys)+h/2;
+ const origin=points[0],axis=points[1];
+ const hasArea=points.slice(2).some(p=>Math.abs((axis.x-origin.x)*(p.y-origin.y)-(axis.y-origin.y)*(p.x-origin.x))>1);
+ if(!hasArea||w<6||h<6){notify(tr('أضف ثلاث زوايا غير متراصة على خط واحد.'),true);return;}
+ if(project.items.length>=400){notify(tr('عدد العناصر يتجاوز الحد الأقصى البالغ 400 عنصر.'),true);return;}
+ const o=item('polygon',x,y,Math.min(round(time),project.duration-.1),project.duration,
+   {w:round(w),h:round(h),points:points.map(p=>[(p.x-x)/w,(p.y-y)/h])});
+ clearPlanning();groupSelection.clear();
+ edit(()=>{project.items.push(o);selected=o.id;});
+}
+$('closePolygon').onclick=finishPolygon;
+$('undoWaypoint').onclick=()=>{waypoints.pop();updatePlanning();draw();};
+const arenaLayoutOptions={
+ blank:['فارغة',{shape:'none',guide:'none',grid:false,coords:false}],
+ grid:['شبكة 8 × 8',{shape:'rect',guide:'none',grid:true,coords:true,cols:8,rows:8}],
+ circle:['ساحة دائرية',{shape:'circle',guide:'rings',grid:false,coords:false}],
+ quadrants:['ساحة بأربع جهات',{shape:'octagon',guide:'quadrants',grid:false,coords:false}],
+ lanes:['ثلاثة مسارات',{shape:'rect',guide:'lanes',grid:false,coords:false}]
+};
+$('arenaLayouts').onclick=()=>{
+ pause();prepareDialog('قوالب الساحات','اختر هيكل الساحة.');
+ const select=document.createElement('select');
+ for(const [key,[name]] of Object.entries(arenaLayoutOptions))select.append(new Option(tr(name),key));
+ planningLabel('شكل الساحة',select,true);
+ planningSubmit('تنفيذ',()=>{
+   const [,options]=arenaLayoutOptions[select.value];
+   planningDialog.close();edit(()=>Object.assign(project.arena,options));
+ });
+ planningButton('إغلاق',()=>planningDialog.close());showPlanningDialog();
+};
+
+const presentation=$('presentation'),pScene=$('presentScene'),pInk=$('presentInk');
+const speechScene=pScene.getContext('2d'),inkCanvas=pInk.getContext('2d');
+let speechTime=0,speechPlaying=false,speechClock=0,speechFrame=0;
+let strokes=[],inkUndo=[],inkDrag=null,inkMode='pen';
+function resetPresentationInk(){
+ strokes=[];inkUndo=[];inkDrag=null;inkSection=null;inkDrafts.clear();
+}
+function drawPresentation(){
+ render(speechScene,speechTime);
+}
+function drawInk(){
+ inkCanvas.clearRect(0,0,W,H);
+ const g=inkCanvas;
+ g.lineCap='round';g.lineJoin='round';
+ for(const ink of strokes){
+   const [first,...rest]=ink.points;
+   g.globalAlpha=ink.alpha;g.strokeStyle=ink.color;g.fillStyle=ink.color;g.lineWidth=ink.width;
+   g.beginPath();
+   if(!rest.length){g.arc(first.x,first.y,ink.width/2,0,Math.PI*2);g.fill();continue;}
+   g.moveTo(first.x,first.y);for(const p of rest)g.lineTo(p.x,p.y);g.stroke();
+ }
+ g.globalAlpha=1;
+ $('inkUndo').disabled=!inkUndo.length;$('inkClear').disabled=!strokes.length;
+}
+function rememberInk(){inkUndo.push(strokes.slice());if(inkUndo.length>40)inkUndo.shift();}
+function setInkMode(mode){
+ inkMode=mode;
+ for(const [id,value] of [['inkPen','pen'],['inkHighlight','highlight'],['inkEraser','eraser']]){
+   $(id).setAttribute('aria-pressed',String(mode===value));
+ }
+ pInk.style.cursor=mode==='eraser'?'cell':'crosshair';
+}
+function segmentDistance(point,a,b){
+ const dx=b.x-a.x,dy=b.y-a.y;
+ const length=dx*dx+dy*dy;
+ const t=length?clamp(((point.x-a.x)*dx+(point.y-a.y)*dy)/length,0,1):0;
+ return Math.hypot(point.x-a.x-dx*t,point.y-a.y-dy*t);
+}
+function eraseInk(p){
+ const match=strokes.findLastIndex(ink=>ink.points.some((a,i)=>{
+   const b=ink.points[i+1]??a;
+   return segmentDistance(p,a,b)<Math.max(8,ink.width/2+3);
+ }));
+ if(match<0)return;
+ if(!inkDrag.changed){rememberInk();inkDrag.changed=true;}
+ strokes.splice(match,1);drawInk();
+}
+function inkPoint(e){
+ const rect=pInk.getBoundingClientRect();
+ return clampPoint({x:(e.clientX-rect.left)*W/rect.width,y:(e.clientY-rect.top)*H/rect.height});
+}
+pInk.onpointerdown=e=>{
+ if(e.button!==0||inkDrag)return;
+ if(inkMode!=='eraser'&&strokes.length>=400)return;
+ pausePresentation();pInk.focus({preventScroll:true});
+ const p=inkPoint(e);
+ inkDrag={id:e.pointerId,mode:inkMode,changed:false};pInk.setPointerCapture(e.pointerId);
+ if(inkMode==='eraser'){eraseInk(p);return;}
+ const marker=inkMode==='highlight';
+ rememberInk();
+ strokes.push({points:[p],color:$('inkColor').value,width:Number($('inkWidth').value)*(marker?3:1),alpha:marker?.34:1});
+ drawInk();
+};
+pInk.onpointermove=e=>{
+ if(inkDrag?.id!==e.pointerId)return;
+ const events=e.getCoalescedEvents?.()??[];
+ if(inkDrag.mode==='eraser'){
+   for(const sample of events.length?events:[e])eraseInk(inkPoint(sample));
+   return;
+ }
+ const points=strokes.at(-1).points;
+ for(const sample of events.length?events:[e]){
+   const p=inkPoint(sample),last=points.at(-1);
+   if(points.length<8000&&Math.hypot(last.x-p.x,last.y-p.y)>=1)points.push(p);
+ }
+ drawInk();
+};
+pInk.onlostpointercapture=e=>{if(inkDrag?.id===e.pointerId)inkDrag=null;};
+$('inkPen').onclick=()=>setInkMode('pen');$('inkHighlight').onclick=()=>setInkMode('highlight');$('inkEraser').onclick=()=>setInkMode('eraser');
+$('inkUndo').onclick=()=>{if(!inkDrag&&inkUndo.length){strokes=inkUndo.pop();drawInk();}};
+$('inkClear').onclick=()=>{if(!inkDrag&&strokes.length){rememberInk();strokes=[];drawInk();}};
+$('inkSnapshot').onclick=()=>{
+ const c=document.createElement('canvas');c.width=W;c.height=H;
+ const g=c.getContext('2d');g.drawImage(pScene,0,0);g.drawImage(pInk,0,0);
+ c.toBlob(blob=>{if(blob){download(blob,'png');$('presentStatus').textContent=tr('تم تنزيل {format}.',{format:'PNG'});}},'image/png');
+};
+const visibleChapters=()=>project.chapters.filter(c=>c.t<=project.duration);
+const exactChapter=()=>project.chapters.find(c=>c.t===round(speechTime));
+function populateChapters(){
+ const select=$('presentChapters');
+ select.replaceChildren(new Option(tr('قفز إلى نقطة شرح'),''));
+ for(const c of visibleChapters())select.append(new Option(c.t.toFixed(2)+' s · '+(c.title||tr('نقطة شرح')),String(c.t)));
+ select.disabled=select.options.length===1;
+}
+function showChapter(){
+ const chapter=activeChapter();switchChapterInk(chapter);
+ $('inkSaveChapter').disabled=!chapter||speechPlaying;
+ $('chapterCallout').hidden=!chapter;
+ $('chapterDisplayTitle').textContent=chapter?.title??'';
+ $('chapterDisplayNotes').textContent=chapter?.notes??'';
+ $('chapterDelete').disabled=!exactChapter()||speechPlaying;
+ $('chapterSave').disabled=speechPlaying;
+}
+function resetChapterFields(){
+ const chapter=exactChapter();
+ $('chapterTitle').value=chapter?.title??'';$('chapterNotes').value=chapter?.notes??'';
+}
+$('presentChapters').onchange=e=>{
+ if(e.target.value==='')return;
+ presentSeek(Number(e.target.value));resetChapterFields();e.target.value='';
+};
+$('chapterSave').onclick=()=>{
+ const title=$('chapterTitle').value.trim(),notes=$('chapterNotes').value.trim();
+ const t=round(speechTime);
+ if(!title&&!notes){$('presentStatus').textContent=tr('أضف عنوانًا أو ملاحظة لنقطة الشرح.');return;}
+ const old=exactChapter();
+ if(!old&&project.chapters.length>=100){$('presentStatus').textContent=tr('حد أقصى 100 نقطة شرح.');return;}
+ edit(()=>{
+   if(old)Object.assign(old,{title,notes});
+   else{project.chapters.push({t,title,notes,ink:validatedInk(strokes)});project.chapters.sort((a,b)=>a.t-b.t);inkDrafts.delete(t);}
+ });
+ $('presentStatus').textContent='';populateChapters();showChapter();
+};
+$('chapterDelete').onclick=()=>{
+ const chapter=exactChapter();if(!chapter)return;
+ edit(()=>{project.chapters=project.chapters.filter(c=>c!==chapter);});
+ inkDrafts.delete(chapter.t);inkSection=null;
+ populateChapters();resetChapterFields();showChapter();
+};
+function syncPresentation(){
+ $('presentSeek').value=speechTime;
+ $('presentTime').value=speechTime.toFixed(2)+' / '+project.duration.toFixed(2)+' s';
+ showChapter();drawPresentation();
+}
+function pausePresentation(){
+ speechPlaying=false;cancelAnimationFrame(speechFrame);
+ $('presentPlay').textContent=tr('▶ تشغيل');
+}
+function presentSeek(t){
+ pausePresentation();if(inkDrag)return;speechTime=round(clamp(t,0,project.duration));syncPresentation();
+}
+function presentTick(now){
+ if(!speechPlaying)return;
+ speechTime=Math.min(project.duration,speechTime+Math.min(.2,(now-speechClock)/1000)*Number($('presentSpeed').value));
+ speechClock=now;
+ if(speechTime>=project.duration)pausePresentation();
+ syncPresentation();
+ if(speechPlaying)speechFrame=requestAnimationFrame(presentTick);
+}
+function togglePresentation(){
+ if(inkDrag)return;
+ if(speechPlaying){pausePresentation();syncPresentation();return;}
+ if(speechTime>=project.duration)speechTime=0;
+ speechPlaying=true;speechClock=performance.now();$('presentPlay').textContent=tr('❚❚ إيقاف');
+ speechFrame=requestAnimationFrame(presentTick);
+}
+$('present').onclick=()=>{
+ pause();draw();speechTime=time;
+ $('presentSeek').max=project.duration;$('presentStatus').textContent='';
+ $('inkStorageHint').textContent=tr(viewerMode?'الرسومات مؤقتة أثناء الشرح. احفظ لقطة إذا تبيها مع المخطط.':'احفظ الرسم في نقطة الشرح لاسترجاعه لاحقًا، أو احفظ لقطة PNG.');
+ $('presentFullscreen').textContent=tr('ملء الشاشة');
+ for(const [id,seconds] of [['presentBack',-5],['presentForward',5]]){
+   const button=$(id),label=tr(seconds<0?'رجوع {seconds} ث':'تقديم {seconds} ث',{seconds:Math.abs(seconds)});
+   button.title=label;button.setAttribute('aria-label',label);
+ }
+ setInkMode(inkMode);pausePresentation();populateChapters();resetChapterFields();
+ presentation.showModal();syncPresentation();drawInk();
+};
+$('presentPlay').onclick=togglePresentation;
+$('presentStart').onclick=()=>presentSeek(0);$('presentEnd').onclick=()=>presentSeek(project.duration);
+$('presentBack').onclick=()=>presentSeek(speechTime-5);$('presentForward').onclick=()=>presentSeek(speechTime+5);
+$('presentSeek').oninput=e=>presentSeek(Number(e.target.value));
+$('presentClose').onclick=()=>presentation.close();
+$('presentFullscreen').onclick=async()=>{
+ try{
+   if(document.fullscreenElement===presentation)await document.exitFullscreen();
+   else await presentation.requestFullscreen();
+ }catch{$('presentStatus').textContent=tr('تعذّر تفعيل ملء الشاشة.');}
+};
+document.addEventListener('fullscreenchange',()=>{
+ $('presentFullscreen').textContent=tr(document.fullscreenElement===presentation?'خروج من ملء الشاشة':'ملء الشاشة');
+});
+presentation.oncancel=e=>{if(viewerMode)e.preventDefault();};
+presentation.onclose=()=>{
+ pausePresentation();inkDrag=null;
+ if(document.fullscreenElement===presentation)document.exitFullscreen().catch(()=>{});
+};
+presentation.onkeydown=e=>{
+ if(e.target.closest('input,select,textarea'))return;
+ if(e.code==='Space'&&!e.target.closest('button,summary')){e.preventDefault();togglePresentation();}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();presentSeek(speechTime+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?5:1));
+ }
+};
+
+
+
+const elementIcons=new Map();
+let iconTarget=null;
+function syncElementIcons(){
+ const needed=new Set(project.items.map(o=>o.icon).filter(Boolean));
+ for(const key of elementIcons.keys())if(!needed.has(key))elementIcons.delete(key);
+ for(const key of needed){
+   if(elementIcons.has(key))continue;
+   const image=new Image();
+   const ready=new Promise(resolve=>{
+     image.onload=()=>{resolve();draw();if(presentation.open)drawPresentation();};
+     image.onerror=()=>resolve();
+   });
+   elementIcons.set(key,{image,ready});image.src=key;
+ }
+}
+function pickIcon(target){
+ iconTarget={...target,project};$('iconFile').click();
+}
+function decodeIcon(file){
+ return new Promise((resolve,reject)=>{
+   const image=new Image(),url=URL.createObjectURL(file);
+   image.onload=()=>{
+     URL.revokeObjectURL(url);
+     const scale=Math.min(1,256/Math.max(image.naturalWidth,image.naturalHeight));
+     const canvas=document.createElement('canvas');
+     canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+     try{
+       canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+       const ratio=100/Math.max(canvas.width,canvas.height);
+       resolve({icon:canvas.toDataURL('image/webp',.87),w:Math.max(6,canvas.width*ratio),h:Math.max(6,canvas.height*ratio)});
+     }catch(e){reject(e);}
+   };
+   image.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Invalid image'));};
+   image.src=url;
+ });
+}
+$('iconFile').onchange=async e=>{
+ const file=e.target.files[0],target=iconTarget;e.target.value='';iconTarget=null;
+ if(!file||!target)return;
+ if(!/^image\/(png|jpeg|webp|gif|bmp)$/i.test(file.type)||file.size>6000000){notify(tr('اختر صورة مدعومة بحجم أقصاه 6 MB.'),true);return;}
+ try{
+   const result=await decodeIcon(file);
+   if(target.project!==project)return;
+   if(target.place){beginPlanning('sprite');pendingSprite=result;}
+   else{
+     const o=project.items.find(item=>item.id===target.id);
+     if(o)edit(()=>o.icon=result.icon);
+   }
+ }catch{notify(tr('تعذّرت قراءة أيقونة العنصر.'),true);}
+};
+
+
+try{
+ const saved=viewerMode?viewerData.textContent:localStorage.getItem(storageKey);
+ if(saved)project=parseProject(JSON.parse(saved));
+}catch{}
+localize();refresh();
+if(viewerMode){document.body.classList.add('viewer-only');$('present').click();}
+else requestAnimationFrame(animation);
 </script></body></html>
 
 
