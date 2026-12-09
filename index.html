@@ -4,7 +4,7 @@
 :root{--ink:#191f23;--muted:#606a70;--line:#dedfd8;--paper:#f5f5ef;--panel:#fbfbf7;--purple:#6144a8;--accent:#ece4ff;--dark:#151a25}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'Segoe UI',Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button,select,input[type=color]{cursor:pointer}.language-picker{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:3px 5px 3px 9px;background:#f2eff9;border:1px solid #d9cfe9;border-radius:9px}.language-picker label{font-size:12px;font-weight:700;color:#352654;cursor:pointer}.language-picker .globe{margin-inline-end:4px}#language{padding:4px 6px;font-size:12px;font-weight:600;border-color:#d9cfe9}button,input,select,textarea{border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}button{padding:7px 11px;font-weight:600;white-space:nowrap}button:hover{border-color:#8f7ab8;background:#f1ebfd}button.active,button[aria-pressed=true]{color:#50328f;background:var(--accent);border-color:#b9a3e8}.primary{background:#26213c;color:white;border-color:#26213c}.primary:hover{background:#443465;color:white}.subtle{background:transparent}.danger{color:#a52d47}.icon{min-width:33px;padding:6px}.row{display:flex;align-items:center;gap:7px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.muted,small{color:var(--muted)}[hidden]{display:none!important}:focus-visible{outline:2px solid #8b66cf;outline-offset:2px}
 header{min-height:68px;padding:11px 22px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{gap:10px}.brand b{display:block;font-size:21px;line-height:1.08}.brand small{font-size:11px}.mark{width:39px;height:39px;display:grid;place-items:center;color:#f0eaff;background:#2c2544;border-radius:11px;font-size:23px}.divider{border-inline-start:1px solid var(--line);height:29px;margin:0 7px}#projectName{background:transparent;font-weight:600;padding:7px;width:clamp(130px,18vw,250px)}
 .layout{display:grid;grid-template-columns:232px minmax(340px,1fr) 250px;height:calc(100dvh - 68px);min-height:580px;align-items:stretch}.side{background:var(--panel);min-width:0;overflow-y:auto}.tools{border-inline-end:1px solid var(--line);padding:16px 13px}.inspector{border-inline-start:1px solid var(--line);padding:16px 13px}.section{margin:0 0 16px}.section+.section{padding-top:14px;border-top:1px solid var(--line)}h2,h3{font-size:14px;margin:0 0 10px}h3{font-size:12px;color:#465057}.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.planning-tools button{justify-content:center;text-align:center;white-space:normal;min-height:32px}.toolgrid button{text-align:start;padding:5px 7px;font-size:12px;display:flex;align-items:center;gap:5px}.glyph{display:inline-grid;place-items:center;width:19px;font-size:16px;color:var(--purple);flex:none}.layers{display:grid;gap:3px;max-height:305px;overflow:auto}.layer{display:flex;align-items:center;gap:6px;text-align:start;font-size:12px;overflow:hidden;padding:5px 7px}.layer span:last-child{overflow:hidden;text-overflow:ellipsis}.dot{height:8px;width:8px;border-radius:50%;flex:none}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 7px}.fields label{font-size:11px;display:grid;gap:4px;color:#485258;min-width:0}.fields input,.fields select,.fields textarea{width:100%;min-width:0;padding:6px 7px;color:var(--ink)}.fields input[type=color]{padding:3px;min-height:31px}.fields textarea{resize:vertical;min-height:46px}.full{grid-column:1/-1}.note{font-size:11px;line-height:1.6;margin:8px 0}.inspector h2{display:inline;margin:0}.inspector .section:first-child .row{margin-bottom:9px}.inspector button{font-size:11px}.inspector .selection-actions{margin-top:10px}.inspector .section:last-child{margin-bottom:0}
-.workspace{min-width:0;display:flex;flex-direction:column}.stagebar{padding:10px 13px;min-height:47px;border-bottom:1px solid var(--line)}.stagebar strong{font-size:13px}.stagebar button,.stagebar select{font-size:11px;padding:5px 8px}.stage{background:#eaeae4;min-height:230px;display:grid;place-items:center;padding:15px;flex:1;position:relative}.stage canvas{width:min(100%, calc((100dvh - 340px) * 1.4545));min-width:min(100%,440px);height:auto;display:block;border-radius:11px;box-shadow:0 10px 28px #1b20342b;touch-action:none;outline-offset:4px}.stage canvas.placing{cursor:crosshair}.stage canvas.dragging{cursor:grabbing}.timeline{background:var(--panel);border-top:1px solid var(--line);padding:9px 12px 12px;min-width:0}.timeline button,.timeline select{font-size:11px;padding:5px 8px}.timeline input[type=number]{width:53px;padding:4px;direction:ltr}.timeline .controls{margin-bottom:8px}.time{font:12px Consolas,monospace;color:#51417c;min-width:84px;text-align:center}.tracks{direction:ltr;position:relative;max-height:152px;overflow:auto;border:1px solid var(--line);border-radius:7px;background:#fff;--label:110px}.trackrow{display:grid;grid-template-columns:var(--label) minmax(0,1fr);height:23px;border-bottom:1px solid #eeefe9}.trackrow.selected{background:#f3edff}.tracklabel{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;text-align:left;overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:500}.trackline{position:relative;cursor:crosshair;background:repeating-linear-gradient(90deg,#dcdde6 0 1px,transparent 1px 10%)}.ruler{position:sticky;top:0;z-index:3;background:#f2f1ee;font-size:10px}.tick{position:absolute;top:4px;transform:translateX(-50%);pointer-events:none;background:#f2f1ee;color:#676474}.clip{position:absolute;top:9px;height:5px;border-radius:10px;opacity:.35;pointer-events:none}.trackline .key{cursor:grab;touch-action:none;position:absolute;top:5px;width:13px;height:13px;min-width:0;padding:0;border-radius:3px;transform:translateX(-50%) rotate(45deg);background:#fff;border:2px solid #8364c1;z-index:2}.key.active,.key.dragging{background:#8364c1;z-index:4}.key.dragging{cursor:grabbing}.key:focus-visible{z-index:4}.trackline{touch-action:pan-y}.position{position:absolute;top:0;bottom:0;width:1px;background:#6f43cb;z-index:1;pointer-events:none}.ruler .position{width:2px}.empty{padding:10px}.modal{width:min(410px,92vw);border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:19px;box-shadow:0 15px 80px #26213c44}.modal::backdrop{background:#16152288}.modal footer{margin-top:15px}.toast{position:fixed;bottom:16px;left:16px;z-index:5;background:#29223d;color:white;padding:10px 14px;border-radius:8px;max-width:90vw;font-size:13px}.toast.error{background:#8d283d}progress{width:100%;accent-color:var(--purple)}#exportStatus{min-height:25px}
+.workspace{min-width:0;display:flex;flex-direction:column}.stagebar{padding:10px 13px;min-height:47px;border-bottom:1px solid var(--line)}.stagebar strong{font-size:13px}.stagebar button,.stagebar select{font-size:11px;padding:5px 8px}.stage{background:#eaeae4;min-height:230px;display:grid;place-items:center;padding:15px;flex:1;position:relative}.stage canvas{width:min(100%, calc((100dvh - 340px) * 1.4545));min-width:min(100%,440px);height:auto;display:block;border-radius:11px;box-shadow:0 10px 28px #1b20342b;touch-action:none;outline-offset:4px}.stage canvas.placing{cursor:crosshair}.stage canvas.dragging{cursor:grabbing}.timeline{background:var(--panel);border-top:1px solid var(--line);padding:9px 12px 12px;min-width:0}.timeline button,.timeline select{font-size:11px;padding:5px 8px}.timeline input[type=number]{width:53px;padding:4px;direction:ltr}.timeline .controls{margin-bottom:8px}.time{font:12px Consolas,monospace;color:#51417c;min-width:84px;text-align:center}.tracks{direction:ltr;position:relative;max-height:152px;overflow:auto;border:1px solid var(--line);border-radius:7px;background:#fff;--label:110px}.trackrow{display:grid;grid-template-columns:var(--label) minmax(0,1fr);height:23px;border-bottom:1px solid #eeefe9}.trackrow.selected{background:#e9dafa}.trackrow.selected .tracklabel{background:#ded0f7;color:#311a64;font-weight:700;box-shadow:inset 4px 0 #6844ba}.trackrow.selected .trackline{box-shadow:inset 0 1px #b798e4,inset 0 -1px #b798e4}.trackrow.selected .clip{opacity:.72}.tracklabel{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;text-align:left;overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:500}.trackline{position:relative;cursor:crosshair;background:repeating-linear-gradient(90deg,#dcdde6 0 1px,transparent 1px 10%)}.ruler{position:sticky;top:0;z-index:3;background:#f2f1ee;font-size:10px}.tick{position:absolute;top:4px;transform:translateX(-50%);pointer-events:none;background:#f2f1ee;color:#676474}.clip{position:absolute;top:9px;height:5px;border-radius:10px;opacity:.35;pointer-events:none}.trackline .key{cursor:grab;touch-action:none;position:absolute;top:5px;width:13px;height:13px;min-width:0;padding:0;border-radius:3px;transform:translateX(-50%) rotate(45deg);background:#fff;border:2px solid #8364c1;z-index:2}.key.active,.key.dragging{background:#8364c1;z-index:4}.key.dragging{cursor:grabbing}.key:focus-visible{z-index:4}.trackline{touch-action:pan-y}.position{position:absolute;top:0;bottom:0;width:1px;background:#6f43cb;z-index:1;pointer-events:none}.ruler .position{width:2px}.empty{padding:10px}.modal{width:min(410px,92vw);border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:19px;box-shadow:0 15px 80px #26213c44}.modal::backdrop{background:#16152288}.modal footer{margin-top:15px}.toast{position:fixed;bottom:16px;left:16px;z-index:5;background:#29223d;color:white;padding:10px 14px;border-radius:8px;max-width:90vw;font-size:13px}.toast.error{background:#8d283d}progress{width:100%;accent-color:var(--purple)}#exportStatus{min-height:25px}
 @media(max-width:1100px){.layout{grid-template-columns:188px minmax(300px,1fr) 215px}header{padding-inline:12px}.tools,.inspector{padding-inline:9px}}
 @media(max-width:850px){header{flex-wrap:wrap}.layout{grid-template-columns:1fr 1fr;height:auto;min-height:0}.workspace{grid-column:1/-1;grid-row:1}.tools,.inspector{grid-row:2;border-top:1px solid var(--line)}.stage canvas{width:min(100%,580px)}.stage{min-height:210px}.brand small,.divider{display:none}#projectName{width:140px}}
 
@@ -37,6 +37,18 @@ body:has(.presentation[open]){overflow:hidden}
 .viewer-only{background:#0f1423}.viewer-only .presentation{width:min(1320px,98vw)}.viewer-only .presentation::backdrop{background:#0f1423}
 
 
+/* The preview follows its available space as the timeline grows. */
+.workspace{min-height:0}
+.stagebar,.timeline{flex:0 0 auto}
+.stage{min-height:150px;flex:1 1 0;container-type:size;grid-template: minmax(0,1fr) / minmax(0,1fr)}
+.stage canvas{width:min(100%,calc(100cqh * 1.45454545));min-width:0}
+.tracks{height:var(--timeline-track-height,auto);max-height:var(--timeline-track-height,152px)}
+.timeline-resizer{flex:0 0 16px;display:grid;place-items:center;cursor:ns-resize;touch-action:none;user-select:none;background:var(--panel);border-block-start:1px solid var(--line)}
+.timeline-resizer::before{content:"";width:44px;height:4px;border-radius:5px;background:#a79bbd}
+.timeline-resizer:hover,.timeline-resizer.resizing{background:var(--accent)}
+.timeline-resizer:hover::before,.timeline-resizer.resizing::before,.timeline-resizer:focus-visible::before{background:var(--purple)}
+.timeline-resizer:focus-visible{outline-offset:-2px}
+@media(max-width:850px){.workspace{height:clamp(520px,82dvh,820px)}}
 </style></head><body>
 <header>
 <div class="row brand"><span class="mark" aria-hidden="true">▧</span><div><b><span data-copy="مخطّط">مخطّط</span></b><small><span data-copy="محرّر ميكانيكيات الريد">محرّر ميكانيكيات الريد</span></small></div><span class="divider"></span><input id="projectName" dir="auto" aria-label="اسم المشروع" data-copy-aria-label="اسم المشروع" maxlength="60"></div>
@@ -51,6 +63,7 @@ body:has(.presentation[open]){overflow:hidden}
 <section class="workspace">
 <div class="stagebar row spread wrap"><div class="row"><strong><span data-copy="معاينة الساحة">معاينة الساحة</span></strong><small id="modeLabel"></small></div><div class="row"><button id="undo" title="تراجع (Ctrl+Z)" data-copy-title="تراجع (Ctrl+Z)">↶</button><button id="redo" title="إعادة (Ctrl+Shift+Z)" data-copy-title="إعادة (Ctrl+Shift+Z)">↷</button><button id="snap" aria-pressed="false"><span data-copy="محاذاة للشبكة">محاذاة للشبكة</span></button><button type="button" id="present" class="primary" data-copy-title="الانتقال للشرح عند الوقت الحالي" title="الانتقال للشرح عند الوقت الحالي"><span data-copy="وضع الشرح">وضع الشرح</span></button><button id="preview"><span data-copy="عرض فقط">عرض فقط</span></button></div></div>
 <div class="stage"><canvas id="stage" width="960" height="660" tabindex="0" aria-label="ساحة الريد التفاعلية" data-copy-aria-label="ساحة الريد التفاعلية"></canvas></div>
+<div id="timelineResizer" class="timeline-resizer" role="separator" tabindex="0" aria-orientation="horizontal" aria-controls="tracks" aria-label="تغيير ارتفاع الخط الزمني" data-copy-aria-label="تغيير ارتفاع الخط الزمني" title="اسحب لتغيير مساحة المسارات. انقر مرتين لإعادة الحجم." data-copy-title="اسحب لتغيير مساحة المسارات. انقر مرتين لإعادة الحجم."></div>
 <div class="timeline"><div class="row spread wrap controls"><div class="row wrap"><strong><span data-copy="الخط الزمني">الخط الزمني</span></strong><button type="button" id="addPhase" ><span data-copy="إضافة مرحلة">إضافة مرحلة</span></button><button id="timelineRemoveKey" title="حدّد نقطة حركة لحذفها" data-copy-title="حدّد نقطة حركة لحذفها" disabled><span data-copy="حذف النقطة">حذف النقطة</span></button><button id="play" aria-label="تشغيل أو إيقاف" data-copy-aria-label="تشغيل أو إيقاف"><span data-copy="▶ تشغيل">▶ تشغيل</span></button><button id="reset" title="العودة للبداية" data-copy-title="العودة للبداية">↺</button><span class="time" dir="ltr"><input id="currentTime" type="number" min="0" step=".01" aria-label="وقت المعاينة بالثواني" data-copy-aria-label="وقت المعاينة بالثواني"> <span id="clock"></span></span><select id="speed" aria-label="سرعة المعاينة" data-copy-aria-label="سرعة المعاينة"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="loop" aria-pressed="true"><span data-copy="تكرار">تكرار</span></button></div><div class="row"><label for="duration"><span data-copy="المدة">المدة</span></label><input type="number" id="duration" min="1" max="120" step=".1" aria-label="مدة المشروع بالثواني" data-copy-aria-label="مدة المشروع بالثواني"><small><span data-copy="ث">ث</span></small></div></div><div id="tracks" class="tracks" tabindex="0" aria-label="مسارات الحركة" data-copy-aria-label="مسارات الحركة"></div></div>
 </section>
 <aside class="side inspector">
@@ -115,6 +128,8 @@ const english={
  "عرض فقط": "Preview only",
  "ساحة الريد التفاعلية": "Interactive raid arena",
  "الخط الزمني": "Timeline",
+ "تغيير ارتفاع الخط الزمني": "Resize timeline",
+ "اسحب لتغيير مساحة المسارات. انقر مرتين لإعادة الحجم.": "Drag to resize tracks. Double-click to reset.",
  "حدّد نقطة حركة لحذفها": "Select a keyframe to delete it",
  "حذف النقطة": "Delete keyframe",
  "تشغيل أو إيقاف": "Play or pause",
@@ -928,7 +943,19 @@ function choose(o,atTime){
  clearPlanning();groupSelection.clear();
  selected=o?.id??null;tool=null;
  if(atTime!=null)seek(atTime,false);
- renderLayers();renderTracks();renderInspector();toolPanel();updatePlanning();draw();
+ renderLayers();renderTracks();
+ if(o)revealSelectedTrack();
+ renderInspector();toolPanel();updatePlanning();draw();
+}
+function revealSelectedTrack(){
+ const row=tracks.querySelector('.trackrow.selected');
+ if(!row)return;
+ const area=tracks.getBoundingClientRect(),ruler=tracks.querySelector('.ruler');
+ const viewTop=area.top+tracks.clientTop+(ruler?.offsetHeight??0);
+ const viewBottom=area.top+tracks.clientTop+tracks.clientHeight;
+ const selected=row.getBoundingClientRect();
+ if(selected.top<viewTop)tracks.scrollTop+=selected.top-viewTop;
+ else if(selected.bottom>viewBottom)tracks.scrollTop+=selected.bottom-viewBottom;
 }
 function renderLayers(){
  const root=$('layers');root.replaceChildren();$('layerCount').textContent=project.items.length;
@@ -966,7 +993,11 @@ function syncClock(){
 function selectTrack(o,line){
  clearPlanning();groupSelection.clear();
  selected=o.id;tool=null;renderLayers();toolPanel();updatePlanning();
- for(const row of tracks.querySelectorAll('.trackrow'))row.classList.toggle('selected',row===line.parentElement);
+ for(const row of tracks.querySelectorAll('.trackrow[data-item]')){
+   const active=row===line.parentElement;
+   row.classList.toggle('selected',active);
+   row.querySelector('.tracklabel').setAttribute('aria-pressed',String(active));
+ }
 }
 function freeKeyTime(o,key,target,direction){
  const occupied=new Set(o.keys.filter(k=>k!==key).map(k=>Math.round(k.t*100)));
@@ -1023,8 +1054,10 @@ function renderTracks(){
  const top=tracks.scrollTop;tracks.replaceChildren();
  function row(label,o){
    const r=document.createElement('div'),l=document.createElement(o?'button':'span'),t=document.createElement('div'),p=document.createElement('span');
-   r.className='trackrow'+(!o?' ruler':o.id===selected||groupSelection.has(o.id)?' selected':'');
+   const active=!!o&&(o.id===selected||groupSelection.has(o.id));
+   r.className='trackrow'+(!o?' ruler':active?' selected':'');
    l.className='tracklabel';l.textContent=label;l.dir='auto';l.title=label;
+   if(o){r.dataset.item=o.id;l.setAttribute('aria-pressed',String(active));}
    t.className='trackline';p.className='position';t.append(p);r.append(l,t);tracks.append(r);
    let scrubbing=false;
    const seekPointer=e=>{const box=t.getBoundingClientRect();seek((e.clientX-box.left)/box.width*project.duration,false);};
@@ -2643,7 +2676,77 @@ try{
  const saved=viewerMode?viewerData.textContent:localStorage.getItem(storageKey);
  if(saved)project=parseProject(JSON.parse(saved));
 }catch{}
+// The splitter resizes the track viewport instead of its rows.
+function setupTimelineResizer(){
+ const splitter=$('timelineResizer'),panel=tracks.closest('.timeline'),workspace=panel.closest('.workspace');
+ const stageBar=workspace.querySelector('.stagebar'),previewArea=stage.parentElement,controls=panel.querySelector('.controls');
+ const preference='raid-planner-timeline-height';
+ let requested=null,drag=null;
+ try{
+   const saved=Number(localStorage.getItem(preference));
+   if(saved>0&&Number.isFinite(saved))requested=saved;
+ }catch{}
+ function bounds(){
+   const previewMin=parseFloat(getComputedStyle(previewArea).minHeight);
+   const timelineChrome=panel.offsetHeight-tracks.offsetHeight;
+   const maximum=Math.max(1,workspace.clientHeight-stageBar.offsetHeight-splitter.offsetHeight-timelineChrome-previewMin-1);
+   return {minimum:Math.min(70,maximum),maximum};
+ }
+ function apply(){
+   const {minimum,maximum}=bounds();
+   if(requested===null)panel.style.removeProperty('--timeline-track-height');
+   else panel.style.setProperty('--timeline-track-height',Math.round(clamp(requested,minimum,maximum))+'px');
+   splitter.setAttribute('aria-valuemin',String(minimum));
+   splitter.setAttribute('aria-valuemax',String(maximum));
+   splitter.setAttribute('aria-valuenow',String(clamp(tracks.offsetHeight,minimum,maximum)));
+ }
+ function persist(){
+   try{
+     if(requested===null)localStorage.removeItem(preference);
+     else localStorage.setItem(preference,String(requested));
+   }catch{}
+ }
+ splitter.onpointerdown=e=>{
+   if(e.button!==0||drag)return;
+   e.preventDefault();splitter.focus({preventScroll:true});
+   drag={id:e.pointerId,y:e.clientY,height:tracks.offsetHeight,previous:requested,moved:false};
+   splitter.setPointerCapture(e.pointerId);splitter.classList.add('resizing');
+ };
+ splitter.onpointermove=e=>{
+   if(drag?.id!==e.pointerId)return;
+   const delta=drag.y-e.clientY;
+   if(!drag.moved&&Math.abs(delta)<2)return;
+   drag.moved=true;
+   const {minimum,maximum}=bounds();
+   requested=clamp(drag.height+delta,minimum,maximum);apply();
+ };
+ function finish(e,cancel=false){
+   if(drag?.id!==e.pointerId)return;
+   if(cancel){requested=drag.previous;apply();}
+   else if(drag.moved)persist();
+   drag=null;splitter.classList.remove('resizing');
+ }
+ splitter.onpointerup=e=>finish(e);
+ splitter.onpointercancel=e=>finish(e,true);
+ splitter.onlostpointercapture=e=>finish(e,true);
+ function reset(){requested=null;apply();persist();}
+ splitter.ondblclick=reset;
+ splitter.onkeydown=e=>{
+   if(!['ArrowUp','ArrowDown','Home','End','Enter'].includes(e.key))return;
+   e.preventDefault();
+   if(e.key==='Enter'){reset();return;}
+   const {minimum,maximum}=bounds();
+   requested=e.key==='Home'?minimum:e.key==='End'?maximum:
+     clamp(tracks.offsetHeight+(e.key==='ArrowUp'?1:-1)*(e.shiftKey?92:23),minimum,maximum);
+   apply();persist();
+ };
+ const layoutObserver=new ResizeObserver(apply);
+ for(const el of [workspace,stageBar,controls])layoutObserver.observe(el);
+ new ResizeObserver(()=>{if(!playing)draw();}).observe(stage);
+ apply();
+}
 localize();refresh();
+if(!viewerMode)setupTimelineResizer();
 if(viewerMode){document.body.classList.add('viewer-only');$('present').click();}
 else requestAnimationFrame(animation);
 </script></body></html>
